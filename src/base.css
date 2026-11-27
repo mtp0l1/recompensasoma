@@ -1,0 +1,54 @@
+/* Estrutura da página sobre os tokens do Campana (campana-tokens.css). */
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{margin:0;background:var(--background-primary);color:var(--text-primary);font:400 16px/1.55 var(--font-sans);font-variant-numeric:tabular-nums}
+.wrap{max-width:1344px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media(max-width:480px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+h1,h2,h3,h4,h5{margin:0;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+h3{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+@media(pointer:coarse){.notes li a,.moment li a{display:flex;align-items:center;min-height:44px}.index a{min-height:44px}}
+a{color:var(--text-link);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--text-primary);outline-offset:2px}
+.muted{color:var(--text-secondary)}
+.small{font-size:14px;line-height:1.5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* marca e topo */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0 8px}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.logo i{font-style:normal;color:var(--icon-brand-strong)}
+.brand span:last-child{font-size:14px;color:var(--text-secondary)}
+.toplink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--border-strong);color:var(--text-primary);text-decoration:none;font-size:14px;font-weight:500;background:var(--surface-primary)}
+
+/* bilhete: usado só em objetos de recompensa (resumo, alerta, revisão) */
+.ticket{--behind:var(--background-primary);display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--surface-primary);border:1px solid var(--border-primary);border-radius:16px;overflow:hidden}
+.ticket>.body{padding:24px;min-width:0}
+.ticket>.stub{position:relative;padding:24px;border-left:2px dashed var(--indicator-inactive);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.ticket>.stub::before,.ticket>.stub::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:var(--behind);border:1px solid var(--border-primary)}
+.ticket>.stub::before{top:-11px}.ticket>.stub::after{bottom:-11px}
+@media(max-width:700px){
+  .ticket{grid-template-columns:minmax(0,1fr)}
+  .ticket>.stub{border-left:0;border-top:2px dashed var(--indicator-inactive)}
+  .ticket>.stub::before,.ticket>.stub::after{top:-11px;bottom:auto}
+  .ticket>.stub::before{left:-11px}.ticket>.stub::after{left:auto;right:-11px}
+}
+
+/* carimbo numerado: os mesmos 5 números ligam fluxo, PRD e requisitos */
+.stamp{display:inline-grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;border:2px solid var(--feedback-text-negative);box-shadow:inset 0 0 0 2px var(--surface-primary),inset 0 0 0 3px var(--feedback-text-negative);color:var(--feedback-text-negative);background:var(--surface-primary);font-size:14px;font-weight:700;transform:rotate(-8deg)}
+.stamp.sm{flex-basis:24px;width:24px;height:24px;font-size:12px;box-shadow:none}
+.rid{display:inline-block;min-width:40px;padding:2px 8px;border-radius:8px;background:var(--surface-inverse);color:var(--text-inverse);font:600 12px/16px var(--font-sans);text-align:center}
+.tag{display:inline-block;padding:2px 12px;border-radius:999px;font-size:12px;line-height:20px;font-weight:600;white-space:nowrap}
+.t-bad{background:var(--feedback-fill-negative);color:var(--feedback-text-negative)}.t-warn{background:var(--surface-accent);color:var(--text-link)}.t-good{background:var(--feedback-fill-positive);color:var(--feedback-text-positive)}.t-mute{background:var(--surface-secondary);color:var(--text-primary)}.t-ink{background:var(--surface-inverse);color:var(--text-inverse)}
+
+/* tabelas: linhas finas, rótulo em caixa de frase */
+.sheet{background:var(--surface-primary);border:1px solid var(--border-primary);border-radius:16px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th{text-align:left;font-weight:500;color:var(--text-secondary);padding:12px 16px;border-bottom:2px solid var(--text-primary)}
+td{padding:16px;border-bottom:1px solid var(--border-primary);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+.sheet table{min-width:640px}
+footer{margin-top:48px;padding:24px 0 48px;border-top:2px dashed var(--indicator-inactive);font-size:14px;color:var(--text-secondary)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
