@@ -14,24 +14,22 @@ python3 src/build.py
 
 O resultado é o `index.html` da raiz, que é o arquivo publicado.
 
-| Arquivo | O que guarda |
+| Pasta ou arquivo | O que guarda |
 |---|---|
-| `src/central.html` | Conteúdo, estilos da página e comportamento do conceito |
-| `src/base.css` | Estrutura compartilhada |
-| `src/campana-tokens.css` | Tokens do Campana, o design system da So+ma (gerado de `tokens.json`) |
+| `src/app.js` | Conteúdo e comportamento, em React sem JSX |
+| `src/layout.css` | Layout e as peças que o sistema não tem |
+| `campana/` | Arquivos do Campana usados pela página: tokens, estilos, componentes, React e fontes |
 
 ## Design
 
-A página segue o Campana: Lexend, cores por papel, grade de 4 px, escala de texto de 12 a 32 px, superfícies sem sombra, um botão principal por tela e status sempre com ícone e palavra.
+A página é montada com os componentes do [Campana](https://p0-criticos-soma.vercel.app/design-system/#/), o design system da So+ma, lidos de `window.Soma`. Os arquivos em `campana/` são cópia da versão publicada em 27/11/2026. Para atualizar, copie de novo da pasta `assets/` do site do Campana.
+
+Componentes usados: Header, PillTabs, SegmentedControl, Button, Card, Table, Badge, StatusChip, Message, Accordion, TextField, NativeSelect, Textarea, Input, Label, Checkbox, Sheet, AlertDialog, Progress e Icon.
 
 Peças novas, que o sistema ainda não tem:
 
 | Peça | Tarefa | Por que não coube no que existe | Origem |
 |---|---|---|---|
 | `##MedidorDeEstoque##` | Mostrar unidades disponíveis, a distribuir e o mínimo | `Progress` não marca mínimo nem unidades | Conceito da Central |
-| `##Bilhete##` | Destacar objetos de recompensa (resumo, alerta, revisão) | `Card` não tem canhoto com ação | Conceito da Central |
-| `##CarimboDeDor##` | Ligar cada dor ao fluxo, ao requisito e à tela | `Badge` é de estado, não de referência | PRD |
 | `##FluxoEmRaias##` | Desenhar o processo por responsável | Não há diagrama no sistema | Apresentação do processo |
-| `##ContaDeCadastros##` | Comparar o volume de cadastros por número de programas | Usa número de 96 px, acima da escala | Apresentação do problema |
-
-Ícones de status baseados no [Lucide](https://lucide.dev) (licença ISC).
+| `##ContaDeCadastros##` | Comparar o volume de cadastros por número de programas | Não há gráfico de unidades no sistema | Apresentação do problema |
