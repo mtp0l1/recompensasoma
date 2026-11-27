@@ -4,7 +4,7 @@
 "use strict";
 var h = React.createElement, F = React.Fragment, useState = React.useState, useEffect = React.useEffect, useRef = React.useRef;
 var S = window.Soma;
-var Header = S.Header, PillTabs = S.PillTabs, SegmentedControl = S.SegmentedControl, Button = S.Button, Icon = S.Icon,
+var Header = S.Header, ListRow = S.ListRow, PillTabs = S.PillTabs, SegmentedControl = S.SegmentedControl, Button = S.Button, Icon = S.Icon,
   Card = S.Card, CardHeader = S.CardHeader, CardTitle = S.CardTitle, CardContent = S.CardContent,
   Table = S.Table, THead = S.TableHeader, TBody = S.TableBody, TR = S.TableRow, TH = S.TableHead, TD = S.TableCell,
   Badge = S.Badge, StatusChip = S.StatusChip, Message = S.Message, EmptyState = S.EmptyState,
@@ -80,7 +80,8 @@ function Prd(props) {
         T('p', 'subtitle regular', null, 'Levar o CBS (controle de benefícios) para o portal Soma Negócios como a ', B('Central de Recompensas'), ': cadastrar uma vez, distribuir aos programas e controlar o estoque em um só lugar.'),
         h('dl', { className: 'facts' }, [['Problema', 'A Soma vende gestão de recompensas, mas opera à mão: Excel e cadastro em cada sistema.'], ['Impacto', 'Cada programa novo repete o trabalho. Vender mais tende a exigir mais gente.'], ['Ganho esperado', 'Escala para vender, custos visíveis e um responsável por recompensa.']].map(function (f) { return h('div', { key: f[0] }, h('dt', { className: 'label' }, f[0]), h('dd', { className: 'body' }, f[1])); })))),
       h(Card, { variant: 'accent', className: 'decision' }, h(CardHeader, null, h(CardTitle, null, 'Decisão pedida')), h(CardContent, { className: 'stack' }, T('p', 'screen-title', null, 'Aprovar o diagnóstico técnico e prever a Central no plano do portal.'), Muted('A construção só começa com a viabilidade definida.')))),
-    h('nav', { className: 'index', 'aria-label': 'Neste documento' }, PRD_SECTIONS.map(function (s) { return h(Button, { key: s[0], hierarchy: 'transparent', size: 'compact', onClick: jump(s[0]) }, s[1]); })),
+    h('nav', { className: 'index stack', 'aria-labelledby': 'indice' }, h('p', { id: 'indice', className: 'subtitle' }, 'Neste documento'),
+      h('ol', null, PRD_SECTIONS.map(function (s) { return h('li', { key: s[0] }, h(ListRow, { title: s[1], onClick: jump(s[0]) })); }))),
 
     h('section', { id: 'problema', tabIndex: -1 }, H2('O problema'), P('Soma e cliente administram o estoque no mesmo sistema, e a operação é manual.'),
       h(DataTable, { label: 'Como cada recompensa funciona hoje', head: ['Recompensa digital', 'Hoje', 'Limitação'], rows: [
