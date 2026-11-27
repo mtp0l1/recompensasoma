@@ -1,0 +1,1571 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Proposta da Central de Recompensas: PRD, fluxos e conceito navegável.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F2A545'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%231E2A3B' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Central de Recompensas so+ma</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+/* Campana, design system da So+ma. Gerado de project/tokens.json (versão 1795806147). Não editar à mão. */
+:root{
+  color-scheme:light;
+  --orange:#F2A545;
+  --orange-deep:#A64B00;
+  --orange-hover:#E8962F;
+  --orange-pressed:#DB8A2A;
+  --navy:#1E2A3B;
+  --ink-secondary:#5C7089;
+  --white:#FFFFFF;
+  --surface-tile:#F1F5F8;
+  --surface-warm:#FDF5EA;
+  --warm-pressed:#FAE9D2;
+  --tile-pressed:#E7EDF2;
+  --line:#DDE4EE;
+  --line-strong:#7A808A;
+  --scrim:#00000080;
+  --danger:#F80000;
+  --danger-ax:#D92D20;
+  --danger-soft:#FBE4E4;
+  --danger-ink:#9B1C1C;
+  --success-soft:#E3F3D9;
+  --success-ink:#2A6A1B;
+  --ink:#21344E;
+  --paper:#FDFEFF;
+  --highlight:#FFA125;
+  --mist:#ACBDD2;
+  --sky-soft:#E0ECFF;
+  --sky-ink:#1D4ED8;
+  --gold:#E2AF35;
+  --gold-bright:#E8C43A;
+  --gold-wash:#FFFBF0;
+  --silver:#C1BEBC;
+  --bronze:#8D6045;
+  --danger-ax-hover:#B42318;
+  --danger-ax-pressed:#912018;
+  --background-primary:var(--paper);
+  --background-secondary:var(--surface-tile);
+  --surface-primary:var(--paper);
+  --surface-secondary:var(--surface-tile);
+  --surface-accent:var(--surface-warm);
+  --surface-inverse:var(--navy);
+  --surface-brand:var(--orange);
+  --overlay:var(--scrim);
+  --text-primary:var(--ink);
+  --text-secondary:var(--ink-secondary);
+  --text-inverse:var(--white);
+  --text-link:var(--orange-deep);
+  --text-on-loud:var(--navy);
+  --icon-brand:var(--orange);
+  --icon-brand-strong:var(--orange-deep);
+  --icon-primary:var(--ink);
+  --icon-secondary:var(--ink-secondary);
+  --interactive-fill-loud:var(--orange);
+  --interactive-fill-loud-hover:var(--orange-hover);
+  --interactive-fill-loud-active:var(--orange-pressed);
+  --interactive-fill-quiet-hover:var(--surface-warm);
+  --interactive-fill-quiet-active:var(--warm-pressed);
+  --surface-secondary-hover:var(--tile-pressed);
+  --surface-accent-hover:var(--warm-pressed);
+  --interactive-border-quiet:var(--orange);
+  --interactive-fill-disabled:var(--surface-tile);
+  --interactive-text-disabled:var(--ink-secondary);
+  --selected-indicator:var(--highlight);
+  --focus-ring:var(--navy);
+  --border-primary:var(--line);
+  --border-strong:var(--line-strong);
+  --feedback-fill-positive:var(--success-soft);
+  --feedback-text-positive:var(--success-ink);
+  --feedback-fill-negative:var(--danger-soft);
+  --feedback-text-negative:var(--danger-ink);
+  --feedback-fill-negative-loud:var(--danger-ax);
+  --feedback-fill-caution:var(--surface-warm);
+  --feedback-text-caution:var(--orange-deep);
+  --feedback-fill-informative:var(--surface-tile);
+  --feedback-text-informative:var(--ink);
+  --border-highlight:var(--highlight);
+  --surface-track:var(--line);
+  --indicator-inactive:var(--mist);
+  --surface-info:var(--sky-soft);
+  --icon-info:var(--sky-ink);
+  --award-gold:var(--gold);
+  --award-silver:var(--silver);
+  --award-bronze:var(--bronze);
+  --tier-gold-surface:var(--gold-wash);
+  --tier-gold-border:var(--gold-bright);
+  --interactive-fill-destructive-hover:var(--danger-ax-hover);
+  --interactive-fill-destructive-active:var(--danger-ax-pressed);
+  --background:var(--background-primary);
+  --foreground:var(--text-primary);
+  --card:var(--surface-primary);
+  --card-foreground:var(--text-primary);
+  --popover:var(--surface-primary);
+  --popover-foreground:var(--text-primary);
+  --primary:var(--interactive-fill-loud);
+  --primary-foreground:var(--text-on-loud);
+  --secondary:var(--surface-secondary);
+  --secondary-foreground:var(--text-primary);
+  --muted:var(--surface-secondary);
+  --muted-foreground:var(--text-secondary);
+  --accent:var(--surface-accent);
+  --accent-foreground:var(--text-primary);
+  --destructive:var(--feedback-fill-negative-loud);
+  --destructive-foreground:var(--text-inverse);
+  --border:var(--border-primary);
+  --input:var(--border-strong);
+  --ring:var(--focus-ring);
+  --space-xnano:4px;
+  --space-nano:8px;
+  --space-micro:12px;
+  --space-mini:16px;
+  --space-xsmall:20px;
+  --space-small:24px;
+  --space-medium:32px;
+  --space-large:40px;
+  --space-xlarge:48px;
+  --radius-xsmall:4px;
+  --radius-small:8px;
+  --radius-medium:12px;
+  --radius-large:16px;
+  --radius-xlarge:24px;
+  --radius-full:999px;
+  --size-touch:44px;
+  --size-button:48px;
+  --size-input:48px;
+  --size-header:56px;
+  --size-icon:24px;
+  --size-tile:80px;
+  --size-tabbar:64px;
+  --size-icon-small:16px;
+  --size-thumb:48px;
+  --size-medal:40px;
+  --size-avatar:96px;
+  --size-qr:200px;
+  --shadow-high:0 8px 24px rgba(30,42,59,0.16);
+  --font-sans:"Lexend", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Estrutura da página sobre os tokens do Campana (campana-tokens.css). */
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{margin:0;background:var(--background-primary);color:var(--text-primary);font:400 16px/1.55 var(--font-sans);font-variant-numeric:tabular-nums}
+.wrap{max-width:1344px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media(max-width:480px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+h1,h2,h3,h4,h5{margin:0;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+h3{font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+@media(pointer:coarse){.notes li a,.moment li a{display:flex;align-items:center;min-height:44px}.index a{min-height:44px}}
+a{color:var(--text-link);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--text-primary);outline-offset:2px}
+.muted{color:var(--text-secondary)}
+.small{font-size:14px;line-height:1.5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* marca e topo */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0 8px}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.logo i{font-style:normal;color:var(--icon-brand-strong)}
+.brand span:last-child{font-size:14px;color:var(--text-secondary)}
+.toplink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--border-strong);color:var(--text-primary);text-decoration:none;font-size:14px;font-weight:500;background:var(--surface-primary)}
+
+/* bilhete: usado só em objetos de recompensa (resumo, alerta, revisão) */
+.ticket{--behind:var(--background-primary);display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--surface-primary);border:1px solid var(--border-primary);border-radius:16px;overflow:hidden}
+.ticket>.body{padding:24px;min-width:0}
+.ticket>.stub{position:relative;padding:24px;border-left:2px dashed var(--indicator-inactive);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.ticket>.stub::before,.ticket>.stub::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:var(--behind);border:1px solid var(--border-primary)}
+.ticket>.stub::before{top:-11px}.ticket>.stub::after{bottom:-11px}
+@media(max-width:700px){
+  .ticket{grid-template-columns:minmax(0,1fr)}
+  .ticket>.stub{border-left:0;border-top:2px dashed var(--indicator-inactive)}
+  .ticket>.stub::before,.ticket>.stub::after{top:-11px;bottom:auto}
+  .ticket>.stub::before{left:-11px}.ticket>.stub::after{left:auto;right:-11px}
+}
+
+/* carimbo numerado: os mesmos 5 números ligam fluxo, PRD e requisitos */
+.stamp{display:inline-grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;border:2px solid var(--feedback-text-negative);box-shadow:inset 0 0 0 2px var(--surface-primary),inset 0 0 0 3px var(--feedback-text-negative);color:var(--feedback-text-negative);background:var(--surface-primary);font-size:14px;font-weight:700;transform:rotate(-8deg)}
+.stamp.sm{flex-basis:24px;width:24px;height:24px;font-size:12px;box-shadow:none}
+.rid{display:inline-block;min-width:40px;padding:2px 8px;border-radius:8px;background:var(--surface-inverse);color:var(--text-inverse);font:600 12px/16px var(--font-sans);text-align:center}
+.tag{display:inline-block;padding:2px 12px;border-radius:999px;font-size:12px;line-height:20px;font-weight:600;white-space:nowrap}
+.t-bad{background:var(--feedback-fill-negative);color:var(--feedback-text-negative)}.t-warn{background:var(--surface-accent);color:var(--text-link)}.t-good{background:var(--feedback-fill-positive);color:var(--feedback-text-positive)}.t-mute{background:var(--surface-secondary);color:var(--text-primary)}.t-ink{background:var(--surface-inverse);color:var(--text-inverse)}
+
+/* tabelas: linhas finas, rótulo em caixa de frase */
+.sheet{background:var(--surface-primary);border:1px solid var(--border-primary);border-radius:16px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th{text-align:left;font-weight:500;color:var(--text-secondary);padding:12px 16px;border-bottom:2px solid var(--text-primary)}
+td{padding:16px;border-bottom:1px solid var(--border-primary);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+.sheet table{min-width:640px}
+footer{margin-top:48px;padding:24px 0 48px;border-top:2px dashed var(--indicator-inactive);font-size:14px;color:var(--text-secondary)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* layout: topo + abas sublinhadas; abre pela "conta do cadastro"; conceito = app (esq.) + anotações na margem (dir.) */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--background-primary);display:flex;gap:32px;overflow-x:auto;border-bottom:1px solid var(--border-primary);margin-top:8px}
+.tabs a{flex:0 0 auto;display:flex;align-items:center;min-height:56px;color:var(--text-secondary);text-decoration:none;font-weight:500;border-bottom:4px solid transparent;border-top:4px solid transparent}
+.tabs a:focus-visible{outline-offset:-4px}
+.tabs a[aria-current="page"]{color:var(--text-primary);font-weight:600;border-bottom-color:var(--icon-brand-strong)}
+@media(max-width:700px){.tabs{gap:24px}}
+.view{display:none}.view.on{display:block}
+.block{margin-top:48px}
+.block>p{margin-top:8px;color:var(--text-secondary)}
+.block>h2+*:not(p),.block>p+*{margin-top:24px}
+
+/* conta do cadastro (ponto focal) */
+.count{margin-top:40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+@media(max-width:960px){.count{grid-template-columns:minmax(0,1fr);gap:32px}}
+.count h1{font-size:32px;line-height:1.12;font-weight:600;letter-spacing:-.01em}
+.count h1 b{display:block;font-size:clamp(72px,10vw,96px);line-height:.95;letter-spacing:-.01em;font-weight:700}
+.count h1 b.is-pain{color:var(--feedback-text-negative)}
+.count .lede{margin-top:16px;color:var(--text-secondary)}
+.switches{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
+.switches .lbl{display:block;font-size:14px;font-weight:500;margin-bottom:8px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--surface-secondary);border-radius:16px}
+.seg button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:transparent;color:var(--text-secondary);font:500 14px var(--font-sans);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface-inverse);color:var(--text-inverse)}
+.board{background:var(--surface-primary);border:1px solid var(--border-primary);border-radius:var(--radius-large);padding:24px}
+.origin{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:16px;border-bottom:2px dashed var(--indicator-inactive);font-size:14px;font-weight:500}
+.origin .units{display:grid;grid-template-columns:repeat(10,16px);gap:4px}
+.origin .units i{height:24px;border-radius:4px;background:var(--surface-secondary);box-shadow:inset 0 0 0 1px var(--border-strong)}
+.board.central .origin .units i{background:var(--icon-brand-strong);box-shadow:none}
+.progs{display:grid;gap:12px;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.prog{display:grid;grid-template-columns:repeat(var(--tc),minmax(0,1fr));gap:2px}
+.prog i{aspect-ratio:3/4;border-radius:var(--radius-xsmall);background:var(--feedback-text-negative);transition:background-color .2s var(--ease),box-shadow .2s var(--ease)}
+.board.central .prog i{background:transparent;box-shadow:inset 0 0 0 1px var(--border-strong)}
+.prog span{grid-column:1/-1;font-size:12px;color:var(--text-secondary);text-align:center;margin-top:4px}
+.legend{display:flex;gap:24px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:var(--text-secondary)}
+.legend i{display:inline-block;width:12px;height:16px;border-radius:var(--radius-xsmall);margin-right:8px;vertical-align:-3px}
+
+/* diagramas */
+.flow{background:var(--surface-primary);border:1px solid var(--border-primary);border-radius:var(--radius-large);padding:16px;overflow-x:auto}
+.flow svg{display:block;width:100%;min-width:960px;height:auto;font-family:var(--font-sans)}
+.swipe{display:none}
+@media(max-width:1000px){.swipe{display:block;margin-top:8px;font-size:14px;color:var(--text-secondary)}}
+
+/* dores: livro-razão, dor à esquerda e resposta à direita */
+.ledger{border-top:2px solid var(--text-primary)}
+.ledger>div{display:grid;grid-template-columns:32px minmax(0,4fr) minmax(0,6fr) minmax(0,5fr);gap:8px 24px;padding:24px 0;border-bottom:1px solid var(--border-primary);align-items:start}
+.ledger .res{border-left:2px dashed var(--indicator-inactive);padding-left:24px}
+.ledger .res b{display:block;font-size:12px;font-weight:600;color:var(--text-link)}
+@media(max-width:860px){.ledger>div{grid-template-columns:32px minmax(0,1fr)}.ledger>div>*:nth-child(n+3){grid-column:2}.ledger .res{border-left:0;padding-left:0}}
+td .was{color:var(--text-secondary)}
+.opps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+@media(max-width:860px){.opps{grid-template-columns:minmax(0,1fr)}}
+.opps>div{border-top:2px solid var(--text-primary);padding-top:16px}
+.opps dl{margin:0}.opps dt{font-weight:600;margin-top:16px}.opps dd{margin:4px 0 0;font-size:14px;color:var(--text-secondary)}
+
+/* conceito */
+.route{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0;padding:0;list-style:none}
+.route button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 8px;border:1px solid var(--border-primary);border-radius:999px;background:var(--surface-primary);color:var(--text-primary);font:500 14px var(--font-sans);cursor:pointer}
+.route button i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--surface-secondary);font-style:normal;font-size:12px;font-weight:700}
+.route button[aria-current="step"]{border-color:var(--text-primary);box-shadow:inset 0 0 0 1px var(--text-primary)}
+.route button[aria-current="step"] i{background:var(--surface-inverse);color:var(--text-inverse)}
+.route .reset{padding:0 16px;border-style:dashed;border-color:var(--border-strong)}
+.concept{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:32px;align-items:start}
+@media(max-width:1200px){.concept{grid-template-columns:minmax(0,1fr)}}
+.app{position:relative;display:grid;grid-template-columns:208px minmax(0,1fr);min-height:720px;background:var(--surface-secondary);border:1px solid var(--border-primary);border-radius:var(--radius-large);overflow:hidden;padding:8px;gap:8px}
+.side{display:flex;flex-direction:column;gap:4px;padding:16px 8px}
+.side .logo{padding:0 12px}
+.side .where{padding:0 12px 16px;font-size:14px;color:var(--text-secondary)}
+.side .group{padding:16px 12px 4px;font-size:12px;font-weight:600;color:var(--text-secondary)}
+.nav{min-height:44px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:var(--text-primary);text-align:left;font:500 14px var(--font-sans);cursor:pointer}
+.nav.on{background:var(--surface-inverse);color:var(--text-inverse)}
+.side .off{padding:8px 12px;font-size:14px;color:var(--text-secondary)}
+.main{background:var(--background-primary);border-radius:16px;padding:24px;min-width:0}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;padding:0}.side .logo,.side .where,.side .group,.side .off{display:none}.nav{flex:0 0 auto}.main{padding:16px}}
+.main h4{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.main .sub{margin:4px 0 24px;font-size:14px;color:var(--text-secondary)}
+.main h5{font-size:16px;font-weight:600}
+.box{background:var(--surface-primary);border:1px solid var(--border-primary);border-radius:16px;padding:16px;margin-bottom:16px;min-width:0}
+.sect{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.queue{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.queue .ticket{--behind:var(--background-primary);box-shadow:none}
+.queue .body{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px;align-items:center}
+@media(max-width:960px){.queue .body{grid-template-columns:minmax(0,1fr)}}
+.queue .stub{padding:16px 20px}
+.queue strong{display:block;font-weight:600}
+.queue .rw{font-size:14px;color:var(--text-secondary)}
+/* medidor de estoque: uma marca por unidade */
+.meter{position:relative;display:flex;gap:2px;height:20px;min-width:96px}
+.meter i{flex:1 1 0;min-width:0;border-radius:var(--radius-xsmall);box-shadow:inset 0 0 0 1px var(--border-strong)}
+.meter i.a{background:var(--surface-inverse);box-shadow:none}
+.meter i.s{background:var(--icon-brand-strong);box-shadow:none}
+.meter u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--feedback-text-negative)}
+.mcap{margin-top:8px;font-size:12px;line-height:1.4;color:var(--text-secondary)}
+.mcap b{color:var(--text-primary);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-primary);color:var(--text-primary);font:500 14px var(--font-sans);cursor:pointer;transition:transform .1s var(--ease),background-color .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--interactive-fill-loud);border-color:var(--interactive-fill-loud);color:var(--text-primary);font-weight:700}
+.btn:disabled{background:var(--surface-secondary);border-color:var(--surface-secondary);color:var(--text-secondary);font-weight:500;cursor:not-allowed;transform:none}
+@media(hover:hover) and (pointer:fine){.btn:not(:disabled):hover{background:var(--interactive-fill-quiet-hover)}.btn.pri:not(:disabled):hover{background:#E8962F}.nav:not(.on):hover,.route button:hover{background:var(--interactive-fill-quiet-hover)}.seg button[aria-pressed="false"]:hover{color:var(--text-primary)}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+.l{display:block;margin-bottom:8px;font-size:14px;font-weight:500}
+.field{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-primary);color:var(--text-primary);font:400 16px var(--font-sans)}
+textarea.field{min-height:176px;resize:vertical;font:400 14px/1.7 var(--font-sans)}
+.qty{width:88px;text-align:right}
+.field.err{border:2px solid var(--feedback-text-negative)}
+.help{margin-top:8px;font-size:14px;line-height:1.5;color:var(--text-secondary)}
+.msg{margin:12px 0 0;padding:12px 16px;border-radius:12px;font-size:14px;line-height:1.5}
+.msg.bad{background:var(--feedback-fill-negative);color:var(--feedback-text-negative)}.msg.good{background:var(--feedback-fill-positive);color:var(--feedback-text-positive);margin-bottom:16px}.msg.warn{background:var(--surface-accent);color:var(--text-primary)}
+.codes{margin:8px 0 0;padding:0;list-style:none;font-size:14px}.codes li{padding:4px 0}.codes code{font-family:var(--font-sans);font-weight:500}
+.stat{display:flex;gap:32px;flex-wrap:wrap}
+.stat b{display:block;font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.02em}
+.stat span{font-size:12px;color:var(--text-secondary)}
+.stat .neg b{color:var(--feedback-text-negative)}
+.main table th{padding:8px 12px 8px 0}
+.main table td{padding:12px 12px 12px 0;vertical-align:middle}
+.num{white-space:nowrap}
+.drawer{position:absolute;top:8px;right:8px;bottom:8px;width:min(384px,calc(100% - 16px));overflow:auto;z-index:5;padding:24px;background:var(--surface-primary);border-radius:16px;box-shadow:var(--shadow-high)}
+.drawer.enter{animation:in .2s var(--ease)}
+@keyframes in{from{transform:translateX(24px);opacity:0}}
+.veil{position:absolute;inset:0;z-index:8;display:flex;align-items:flex-start;justify-content:center;padding:64px 16px 16px;background:var(--overlay)}
+/* canhoto da distribuição */
+.receipt{width:min(420px,100%);background:var(--surface-primary);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-high)}
+.receipt .head{padding:24px 24px 16px}
+.receipt .line{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--border-primary);font-size:14px}
+.receipt .tear{position:relative;border-top:2px dashed var(--indicator-inactive);padding:16px 24px 24px}
+.receipt .tear::before,.receipt .tear::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:#78797C}
+.receipt .tear::before{left:-10px}.receipt .tear::after{right:-10px}
+.toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 8px 8px 16px;border-radius:16px;background:var(--surface-inverse);color:var(--text-inverse);font-size:14px;box-shadow:var(--shadow-high)}
+.toast button{min-height:44px;padding:0 12px;border:1px solid var(--text-inverse);border-radius:8px;background:transparent;color:var(--text-inverse);font:600 14px var(--font-sans);cursor:pointer}
+.toast button:focus-visible{outline-color:var(--interactive-fill-loud)}
+.notes{border-top:2px solid var(--text-primary)}
+.notes section{padding:16px 0;border-bottom:1px solid var(--border-primary)}
+.notes h3{font-size:14px;margin-bottom:8px}
+.notes ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.5}
+.notes li{margin-bottom:12px}
+.notes li a{display:inline-block;font-size:12px;margin-top:2px;padding:4px 0}
+.notes .rid{margin-right:8px}
+@media(max-width:760px){
+  .main table,.main tbody,.main tr,.main td{display:block;width:100%}
+  .main thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .main tr{padding:12px 0;border-bottom:1px solid var(--border-primary)}
+  .main table td{border:0;padding:4px 0}
+  .main td[data-l]::before{content:attr(data-l) ": ";font-size:12px;font-weight:600;color:var(--text-secondary)}
+  .main td:empty{display:none}
+}
+
+/* por que */
+.receipts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
+@media(max-width:700px){.receipts{grid-template-columns:minmax(0,1fr)}}
+.slip{background:var(--surface-primary);border:1px solid var(--border-primary);border-radius:16px 16px 0 0;border-bottom:2px dashed var(--indicator-inactive);padding:24px}
+.slip ol{margin:16px 0 0;padding:0;list-style:none;counter-reset:s}
+.slip li{counter-increment:s;display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--border-primary)}
+.slip li::before{content:counter(s);flex:0 0 24px;font:500 14px/24px var(--font-sans);color:var(--text-secondary)}
+.moment{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:8px 32px;padding:32px 0;border-top:2px solid var(--text-primary)}
+.moment ul{margin:0;padding:0;list-style:none}
+.moment li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 32px;padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--border-primary)}
+.moment li:last-child{border:0;margin:0;padding:0}
+.moment li b{display:block;font-weight:600}
+.moment li a{display:inline-block;font-size:14px;padding:4px 0}
+@media(max-width:860px){.moment,.moment li{grid-template-columns:minmax(0,1fr)}}
+@media(pointer:coarse){.notes li a,.moment li a{display:flex;align-items:center;min-height:44px}}
+.plain{margin:0;padding-left:24px}.plain li{margin-bottom:8px;max-width:68ch}
+#v-prd .cover{padding:48px 0 32px}
+#v-prd .cover h1{font-size:32px;line-height:1.08;font-weight:600;letter-spacing:-.01em;max-width:18ch}
+#v-prd .meta{display:flex;flex-wrap:wrap;gap:8px 48px;margin:24px 0 0}
+#v-prd .meta dt{font-size:12px;color:var(--text-secondary)}
+#v-prd .meta dd{margin:2px 0 0;font-size:14px;font-weight:500}
+#v-prd .summary .body{padding:32px}
+#v-prd .summary h2{font-size:18px;margin-bottom:12px}
+#v-prd .summary .big{font-size:20px;line-height:1.45;letter-spacing:-.01em}
+#v-prd .summary dl{margin:24px 0 0}
+#v-prd .summary dl div{display:grid;grid-template-columns:136px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--border-primary)}
+#v-prd .summary dt{font-weight:600}
+#v-prd .summary dd{margin:0}
+#v-prd .summary .stub{width:288px;background:var(--surface-accent);padding:32px}
+#v-prd .summary .stub h3{font-size:14px}
+#v-prd .summary .stub p{font-size:20px;line-height:1.35;font-weight:600;letter-spacing:-.015em}
+@media(max-width:700px){
+#v-prd .summary .stub{width:auto}
+#v-prd .summary .body,#v-prd .summary .stub{padding:24px}
+#v-prd .summary dl div{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+#v-prd .layout{display:grid;grid-template-columns:192px minmax(0,1fr);gap:40px;margin-top:48px;align-items:start}
+#v-prd .index{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);border-top:2px solid var(--text-primary);padding-top:8px}
+#v-prd .index a{display:flex;align-items:center;min-height:40px;color:var(--text-primary);text-decoration:none;font-size:14px;line-height:1.35}
+@media(hover:hover) and (pointer:fine){
+#v-prd .index a:hover{text-decoration:underline}
+}
+@media(max-width:960px){
+#v-prd .layout{grid-template-columns:minmax(0,1fr);gap:0}
+#v-prd .index{display:none}
+}
+#v-prd article>section{padding-top:8px;margin-bottom:48px;scroll-margin-top:24px}
+#v-prd article h2{padding-top:16px;border-top:2px solid var(--text-primary);margin-bottom:16px}
+#v-prd article h3{margin:40px 0 12px}
+#v-prd article h2+h3{margin-top:24px}
+#v-prd article p+.sheet,#v-prd article h3+.sheet{margin-top:12px}
+#v-prd article p+p{margin-top:12px}
+#v-prd article .sheet table{min-width:560px}
+#v-prd .list{margin:0;padding-left:24px}
+#v-prd .list li{margin-bottom:8px;max-width:68ch}
+#v-prd .dores{margin:0;padding:0;list-style:none;border-top:1px solid var(--border-primary)}
+#v-prd .dores li{display:grid;grid-template-columns:32px 176px minmax(0,1fr);gap:8px 24px;align-items:start;padding:16px 0;border-bottom:1px solid var(--border-primary)}
+#v-prd .dores b{font-weight:600;line-height:1.4;padding-top:4px}
+#v-prd .dores span:last-child{padding-top:4px}
+@media(max-width:700px){
+#v-prd .dores li{grid-template-columns:32px minmax(0,1fr)}
+#v-prd .dores li>span:last-child{grid-column:2;padding-top:0}
+}
+#v-prd .scale{margin:16px 0 0;padding:24px;background:var(--surface-primary);border:1px solid var(--border-primary);border-radius:16px}
+#v-prd .scale svg{display:block;width:100%;height:auto;font-family:var(--font-sans)}
+#v-prd .scale figcaption{max-width:72ch;margin-top:16px;padding-top:16px;border-top:2px dashed var(--indicator-inactive);font-size:14px;color:var(--text-secondary)}
+#v-prd .goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+#v-prd .goals h3{margin-top:0}
+#v-prd .goals ol{margin:0;padding-left:24px}
+#v-prd .goals li{margin-bottom:8px}
+@media(max-width:700px){
+#v-prd .goals{grid-template-columns:minmax(0,1fr)}
+}
+#v-prd .formula{margin-top:24px;padding:24px;border-radius:16px;background:var(--surface-accent)}
+#v-prd .formula .eq{margin:8px 0;font:500 16px/1.7 var(--font-sans);max-width:none}
+#v-prd .principle{font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.01em;margin:8px 0 12px}
+#v-prd .phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 0;padding:0;list-style:none}
+#v-prd .phases li{position:relative;padding:32px 24px 0 0;border-top:4px solid var(--text-primary)}
+#v-prd .phases li::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--background-primary);border:4px solid var(--text-primary);box-sizing:border-box}
+#v-prd .phases li:first-child::before{background:var(--interactive-fill-loud);}
+#v-prd .phases b{display:block;font-size:18px;line-height:1.35;margin-bottom:8px}
+#v-prd .phases p{font-size:14px}
+#v-prd .phases .gate{margin-top:16px;padding-top:12px;border-top:2px dashed var(--indicator-inactive)}
+#v-prd .phases .gate span{display:block;font-size:12px;font-weight:600;color:var(--text-link)}
+@media(max-width:700px){
+#v-prd .phases{grid-template-columns:minmax(0,1fr)}
+#v-prd .phases li{border-top:0;border-left:4px solid var(--text-primary);padding:0 0 32px 24px}
+#v-prd .phases li::before{top:4px;left:-12px}
+}
+#v-prd .journey{display:flex;flex-wrap:wrap;gap:8px 0;margin:12px 0 0;padding:0;list-style:none}
+#v-prd .journey li{display:flex;align-items:center;font-size:14px;font-weight:500}
+#v-prd .journey li span{padding:8px 16px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface-primary)}
+#v-prd .journey li:not(:last-child)::after{content:"";width:24px;border-top:2px dashed var(--indicator-inactive)}
+#v-prd .pains{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#v-prd .reqs td:first-child{width:72px}
+#v-prd .reqs .why{width:168px}
+#v-prd .steps{margin:16px 0 0;padding:0;list-style:none}
+#v-prd .steps li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:4px 16px;align-items:start;padding-bottom:24px}
+#v-prd .steps li:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:0;border-left:2px dashed var(--indicator-inactive)}
+#v-prd .steps i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--text-primary);background:var(--surface-primary);font:500 14px var(--font-sans);font-style:normal}
+#v-prd .steps li.done i{background:var(--surface-inverse);color:var(--text-inverse)}
+#v-prd .steps li.review i{background:var(--interactive-fill-loud)}
+#v-prd .steps b{display:block;font-weight:600;line-height:32px}
+#v-prd .steps small{font-size:14px;color:var(--text-secondary)}
+#v-prd .steps .tag{margin-top:6px}
+@media(max-width:520px){
+#v-prd .steps li{grid-template-columns:32px minmax(0,1fr)}
+#v-prd .steps .tag{grid-column:2;justify-self:start}
+}
+#v-prd .todo{margin:0;padding:0;list-style:none}
+#v-prd .todo li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--border-primary)}
+#v-prd .todo li::before{content:"";width:20px;height:20px;margin-top:2px;border:2px solid var(--border-strong);border-radius:6px}
+#v-prd .todo li.ok::before{content:"✓";display:grid;place-items:center;border-color:var(--text-primary);background:var(--surface-inverse);color:var(--text-inverse);font-size:14px;line-height:1}
+@media(max-width:700px){
+#v-prd .reqs.sheet{background:transparent;border:0;border-radius:0}
+#v-prd .reqs table{min-width:0!important}
+#v-prd .reqs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#v-prd .reqs table,#v-prd .reqs tbody,#v-prd .reqs tr,#v-prd .reqs td{display:block;width:100%!important}
+#v-prd .reqs tr{background:var(--surface-primary);border:1px solid var(--border-primary);border-radius:16px;padding:16px;margin-bottom:12px}
+#v-prd .reqs td{border:0;padding:4px 0}
+#v-prd .reqs td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--text-secondary)}
+}
+/* página única: PRD como primeira aba */
+.skip{position:absolute;left:16px;top:-80px;z-index:40;min-height:44px;padding:0 16px;display:flex;align-items:center;border-radius:12px;background:var(--surface-inverse);color:var(--text-inverse);font-size:14px}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + 8px)}
+main:focus{outline:none}
+h1.h2{font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.block>h1.h2+p{margin-top:8px;color:var(--text-secondary)}
+.main h4:focus-visible{outline-offset:4px}
+@media(max-width:480px){.count h1{font-size:32px;overflow-wrap:anywhere}}
+/* fluxo em texto: alternativa ao desenho e versão do celular */
+.flowtext{margin-top:12px}
+.flowtext summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-size:14px;font-weight:500;color:var(--text-link);text-decoration:underline;text-underline-offset:3px}
+.flowtext ol{margin:8px 0 0;padding:0;list-style:none;background:var(--surface-primary);border:1px solid var(--border-primary);border-radius:16px}
+.flowtext li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 12px;padding:12px 16px;border-bottom:1px solid var(--border-primary);font-size:14px}
+.flowtext li:last-child{border-bottom:0}
+.flowtext li small{display:block;font-size:12px;font-weight:600;color:var(--text-secondary)}
+.flowtext li.hot{background:var(--interactive-fill-quiet-hover)}
+.flowtext li.loop{border-top:2px dashed var(--indicator-inactive);font-weight:500}
+.flowtext .n{font:500 12px/24px var(--font-sans);color:var(--text-secondary);text-align:center}
+.flowtext .dot{width:8px;height:8px;margin:6px 0 0 8px;border-radius:50%;background:var(--surface-inverse)}
+@media(max-width:760px){.flow,.swipe{display:none}.flowtext summary{display:none}}
+.next{display:flex;flex-wrap:wrap;gap:8px;margin-top:48px}
+.next a{text-decoration:none}
+.next a.go{background:var(--surface-inverse);border-color:var(--text-primary);color:var(--text-inverse)}
+.ask{margin-top:48px}
+.ask .body{padding:32px}.ask .body p{margin-top:8px;font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-.015em;max-width:40ch}
+.ask .stub{padding:32px}.ask .stub a{text-decoration:none}
+@media(max-width:700px){.ask .body,.ask .stub{padding:24px}.ask .body p{font-size:18px}}
+#v-prd .terms{margin:12px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;border-top:1px solid var(--border-primary)}
+#v-prd .terms div{padding:12px 0;border-bottom:1px solid var(--border-primary)}
+#v-prd .terms dt{font-weight:600;font-size:14px}
+#v-prd .terms dd{margin:4px 0 0;font-size:14px;color:var(--text-secondary)}
+@media(max-width:700px){#v-prd .terms{grid-template-columns:minmax(0,1fr)}}
+.tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+@media(max-width:700px){#v-prd .summary .big{font-size:18px}}
+#v-prd{max-width:1104px;margin:0 auto}
+#v-prd .index{top:calc(env(safe-area-inset-top,0px) + 88px)}
+#v-prd article>section{scroll-margin-top:72px}
+#v-prd .cover{padding-top:40px}
+#v-prd .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#v-prd .jump a{text-decoration:none}
+#v-prd .see{display:inline-flex;align-items:center;min-height:32px;margin-top:4px;font-size:12px;font-weight:600}
+#v-prd tr.hit td{background:var(--surface-accent)}
+@media(pointer:coarse){#v-prd .see{min-height:44px}}
+.notes button.rid{border:0;cursor:pointer;min-height:24px;text-decoration:underline;text-underline-offset:3px}
+@media(pointer:coarse){.notes button.rid{min-width:44px;min-height:44px}}
+
+/* ===== Campana: componentes ===== */
+:root{--ease:cubic-bezier(.23,1,.32,1);--ico-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");--ico-x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m15 9-6 6'/%3E%3Cpath d='m9 9 6 6'/%3E%3C/svg%3E");--ico-alert:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");--ico-clock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");--ico-info:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");}
+/* abre espaço para o aviso não cobrir o botão principal */
+.main.with-toast{padding-bottom:96px}
+@media(max-width:760px){.main.with-toast{padding-bottom:144px}}
+/* plano: sombra só no que flutua */
+.ticket,.board,.box,.slip,.scale{box-shadow:none}
+/* títulos: page-title, section-title, subtitle */
+h2,h1.h2{font-size:24px;line-height:32px;font-weight:700;letter-spacing:0}
+h3,#v-prd h3{font-size:18px;line-height:24px;font-weight:600;letter-spacing:0}
+.main h4{font-size:20px;line-height:28px;font-weight:700;letter-spacing:0}
+.main h5{font-size:16px;line-height:24px;font-weight:600}
+#v-prd .cover h1{font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.01em;max-width:24ch}
+.count h1{font-size:32px;line-height:40px;font-weight:700}
+.count h1 b{font-size:clamp(72px,10vw,96px);line-height:1;font-weight:700;margin-bottom:8px}
+.summary .big,#v-prd .summary .big{font-size:18px;line-height:28px;letter-spacing:0}
+#v-prd .summary .stub p,.ask .body p{font-size:20px;line-height:28px;font-weight:700;letter-spacing:0}
+#v-prd .principle{font-size:24px;line-height:32px;font-weight:700}
+.stat b{font-size:32px;line-height:36px;font-weight:600}
+.logo{font-size:20px;font-weight:700}.logo i{color:var(--icon-brand-strong)}
+/* navegação: item ativo em text-link, peso 600 */
+.tabs a{font-size:14px;line-height:20px;border-bottom-width:3px;border-top-width:3px}
+.tabs a[aria-current="page"]{color:var(--text-link);font-weight:600;border-bottom-color:var(--selected-indicator)}
+.nav{font-weight:400}
+.nav.on{background:var(--surface-accent);color:var(--text-link);font-weight:600;box-shadow:inset 0 0 0 1px var(--border-highlight)}
+/* botão: loud, quiet, transparent */
+.btn,.toplink{min-height:44px;border:1.5px solid var(--interactive-border-quiet);border-radius:var(--radius-medium);background:var(--surface-primary);color:var(--text-primary);font:600 14px/20px var(--font-sans)}
+.btn.pri,#v-prd .jump a:first-child{min-height:48px;border-color:transparent;background:var(--primary);color:var(--primary-foreground);font-size:16px;line-height:24px;font-weight:600}
+.btn:disabled,.btn.pri:disabled{border-color:transparent;background:var(--interactive-fill-disabled);color:var(--interactive-text-disabled)}
+.btn.flat{border-color:transparent;background:transparent;color:var(--text-link)}
+@media(hover:hover) and (pointer:fine){.btn:not(:disabled):hover,.toplink:hover{background:var(--interactive-fill-quiet-hover)}.btn.pri:not(:disabled):hover,#v-prd .jump a:first-child:hover{background:var(--interactive-fill-loud-hover)}tbody tr:hover td{background:var(--interactive-fill-quiet-hover)}}
+.btn:not(:disabled):active{background:var(--interactive-fill-quiet-active)}
+.btn.pri:not(:disabled):active{background:var(--interactive-fill-loud-active)}
+/* "A seguir" é ação secundária: um só botão principal por tela */
+.next a.go{background:var(--surface-primary);border-color:var(--interactive-border-quiet);color:var(--text-primary)}
+/* controle segmentado */
+.seg{background:var(--surface-primary);border:1px solid var(--border-primary);border-radius:var(--radius-medium);padding:var(--space-xnano);gap:var(--space-xnano)}
+.seg button{border-radius:var(--radius-small);color:var(--text-primary);font-size:14px;min-width:72px}
+.seg button[aria-pressed="true"]{background:var(--interactive-fill-loud);color:var(--text-on-loud);font-weight:600}
+/* roteiro */
+.route button{font-weight:400}
+.route button i{background:var(--surface-secondary);color:var(--text-primary)}
+.route button[aria-current="step"]{border-color:var(--border-highlight);box-shadow:inset 0 0 0 1px var(--border-highlight);font-weight:600}
+.route button[aria-current="step"] i{background:var(--interactive-fill-loud);color:var(--text-on-loud)}
+/* cartões e tela de painel */
+.app{background:var(--background-secondary);border-radius:var(--radius-large)}
+.main{background:var(--background-secondary);border-radius:var(--radius-medium)}
+.side{background:var(--surface-primary);border-radius:var(--radius-medium)}
+.box,.queue .ticket{background:var(--surface-primary)}
+.queue .ticket{--behind:var(--background-secondary)}
+.queue .stub{min-width:120px}
+.flow{border-radius:var(--radius-large)}
+/* tabela: cabeçalho em surface-secondary, números à direita */
+th,.main table th{font-size:12px;line-height:16px;font-weight:600;color:var(--text-primary);background:var(--surface-secondary);border-bottom:1px solid var(--border-primary)}
+.main table th{padding:12px}.main table td{padding:12px}
+td.n,th.n{text-align:right}
+@media(max-width:760px){.main td.n{text-align:left}}
+/* campos */
+.l{font-weight:400}
+.field{min-height:var(--size-input);border-radius:var(--radius-medium)}
+textarea.field{font:400 14px/24px var(--font-sans)}
+.codes code{font-family:var(--font-sans);font-weight:600}
+.rid{font:600 12px/16px var(--font-sans);border-radius:var(--radius-xsmall);background:var(--surface-inverse);padding:4px 8px}
+/* chip de status: sempre ícone e palavra */
+.tag{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:2px 8px;border-radius:var(--radius-full);font-size:12px;line-height:16px;font-weight:500}
+.t-good,.t-warn,.t-bad,.t-mute{}
+.t-good{background:var(--feedback-fill-positive);color:var(--feedback-text-positive)}
+.t-warn{background:var(--feedback-fill-caution);color:var(--feedback-text-caution)}
+.t-bad{background:var(--feedback-fill-negative);color:var(--feedback-text-negative)}
+.t-mute{background:var(--feedback-fill-informative);color:var(--feedback-text-informative)}
+.t-ink{background:var(--surface-inverse);color:var(--text-inverse)}
+.tag.st::before,.msg::before{content:"";flex:0 0 16px;width:16px;height:16px;background:currentColor;-webkit-mask:var(--ico) center/16px no-repeat;mask:var(--ico) center/16px no-repeat}
+.t-good{--ico:var(--ico-check)}.t-warn{--ico:var(--ico-alert)}.t-bad{--ico:var(--ico-x)}.t-mute{--ico:var(--ico-clock)}.t-ink{--ico:var(--ico-info)}
+.t-warn.wait{--ico:var(--ico-clock)}.t-warn.info{--ico:var(--ico-info)}
+/* mensagem em linha */
+.msg{display:grid;grid-template-columns:16px minmax(0,1fr);column-gap:8px;border-radius:var(--radius-medium);padding:var(--space-micro) var(--space-mini)}
+.msg::before{margin-top:2px;grid-column:1;grid-row:1 / span 4}
+.msg>*{grid-column:2}
+.msg.bad{--ico:var(--ico-x);background:var(--feedback-fill-negative);color:var(--feedback-text-negative)}
+.msg.good{--ico:var(--ico-check);background:var(--feedback-fill-positive);color:var(--feedback-text-positive)}
+.msg.warn{--ico:var(--ico-alert);background:var(--feedback-fill-caution);color:var(--text-primary)}
+/* aviso passageiro: surface-inverse, raio small */
+.toast{background:var(--surface-inverse);border-radius:var(--radius-small);font-size:14px;line-height:20px;font-weight:600}
+.toast::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--ico-check) center/16px no-repeat;mask:var(--ico-check) center/16px no-repeat}
+.toast.info::before{-webkit-mask-image:var(--ico-info);mask-image:var(--ico-info)}
+.toast button{border-radius:var(--radius-small)}
+.toast button:focus-visible{outline-color:var(--interactive-fill-loud)}
+/* diálogo: até 340px, ações empilhadas, principal em cima */
+.receipt{width:min(340px,100%);border-radius:var(--radius-large);box-shadow:var(--shadow-high)}
+.receipt .tear .row{flex-direction:column;align-items:stretch}
+.drawer{border-radius:var(--radius-large);box-shadow:var(--shadow-high)}
+.summary .stub,#v-prd .summary .stub,.formula,#v-prd .formula{background:var(--surface-accent)}
+#v-prd .formula .eq{font:600 16px/24px var(--font-sans)}
+#v-prd .steps i,.slip li::before{font-family:var(--font-sans)}
+#v-prd .steps li.done i{background:var(--surface-inverse);color:var(--text-inverse)}
+#v-prd .steps li.review i{background:var(--interactive-fill-loud);color:var(--text-on-loud)}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff}
+  body{font-size:12.5px;line-height:1.45}
+  .wrap{max-width:none;padding:0}
+  .tabs,.skip,.next,.view:not(#v-prd),#v-prd .index,#v-prd .jump,#v-prd .see{display:none!important}
+  #v-prd{display:block!important;max-width:none}
+  .top{padding-top:0}
+  #v-prd .cover{padding:16px 0 20px}#v-prd .cover h1{font-size:34px}
+  .ticket{box-shadow:none;--behind:#fff}
+  #v-prd .summary .body,#v-prd .summary .stub{padding:20px}#v-prd .summary .big{font-size:15px}#v-prd .summary .stub{width:200px}#v-prd .summary .stub p{font-size:16px}
+  #v-prd .summary dl{margin-top:12px}#v-prd .summary dl div{grid-template-columns:96px minmax(0,1fr);padding:8px 0}
+  #v-prd .layout{display:block;margin-top:24px}
+  #v-prd article>section{margin-bottom:28px}
+  #v-prd h2{font-size:20px}#v-prd h3{font-size:14px}
+  #v-prd article h3{margin:20px 0 8px}
+  table{font-size:12px}td{padding:8px 10px}th{padding:6px 10px}
+  .sheet{overflow:visible}.sheet table,#v-prd article .sheet table{min-width:0}
+  h2,h3{break-after:avoid}
+  tr,li,.ticket,.scale,.formula,.phases{break-inside:avoid}
+  #v-prd .principle{font-size:20px;line-height:28px}
+  h2{font-size:20px!important;line-height:28px!important}#v-prd h3{font-size:14px;line-height:20px}.summary .big,#v-prd .summary .big{font-size:14px;line-height:21px}#v-prd .summary .stub p{font-size:16px;line-height:22px}#v-prd .cover h1{font-size:32px}
+  #v-prd .terms dt,#v-prd .terms dd{font-size:12px}#v-prd .terms div{padding:6px 0}#v-prd .terms{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #v-prd .principle{break-after:avoid}
+  #v-prd #proposta{break-before:page}
+  #v-prd .journey{break-inside:avoid}
+  #v-prd #requisitos,#v-prd #tech{break-before:page}
+  #v-prd .small,#v-prd figcaption,#v-prd .steps small,#v-prd .phases p,footer p{font-size:12px}
+  #v-prd .steps li{padding-bottom:10px}#v-prd .steps b{line-height:20px}#v-prd .steps i{width:24px;height:24px;font-size:12px}#v-prd .steps li{grid-template-columns:24px minmax(0,1fr) auto}#v-prd .steps li:not(:last-child)::before{left:11px;top:24px}
+  #v-prd .scale{padding:16px}#v-prd .scale svg{width:80%}
+  #v-prd .dores li{padding:8px 0}#v-prd .todo li{padding:5px 0}#v-prd .todo li::before{width:14px;height:14px}
+  footer{margin-top:16px;padding-bottom:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="logo">so<i>+</i>ma</span><span>Central de Recompensas: PRD e conceito para discussão</span></div>
+  </header>
+  <nav class="tabs" aria-label="Seções">
+    <a href="#prd">Proposta (PRD)</a>
+    <a href="#hoje">Como é hoje</a>
+    <a href="#futuro">Como deve ser</a>
+    <a href="#conceito">Testar o conceito</a>
+    <a href="#porque">Por que assim</a>
+  </nav>
+
+  <main id="conteudo" tabindex="-1">
+  <!-- PRD -->
+  <section class="view" id="v-prd">
+  <div class="cover">
+    <h1>Gestão central de recompensas digitais</h1>
+    <dl class="meta"><div><dt>Data</dt><dd>27/11/2026</dd></div><div><dt>Autor</dt><dd>Matheus Policarpo</dd></div><div><dt>Situação</dt><dd>Em revisão</dd></div></dl>
+  </div>
+
+  <section class="ticket summary" aria-labelledby="resumo-t">
+    <div class="body">
+      <h2 id="resumo-t">Resumo em 1 minuto</h2>
+      <p class="big">Levar o CBS, o módulo de controle de benefícios, para o portal Soma Negócios e transformá-lo na <strong>Central de Recompensas</strong>. A Soma cadastra cada recompensa uma vez, distribui para os programas e acompanha o estoque em um só lugar.</p>
+      <dl>
+        <div><dt>Problema</dt><dd>A Soma vende a gestão de recompensas digitais, mas faz o trabalho à mão: controla no Excel e cadastra sistema por sistema.</dd></div>
+        <div><dt>Impacto</dt><dd>Cada programa novo repete o trabalho. Vender mais gestão tende a exigir mais gente.</dd></div>
+        <div><dt>Ganho esperado</dt><dd>Vender gestão e pacotes com escala, ver os custos e ter um único responsável por cada recompensa.</dd></div>
+      </dl>
+    </div>
+    <div class="stub"><h3>Decisão pedida</h3><p>Aprovar o diagnóstico técnico e prever a Central no plano do portal.</p><span class="small">A construção só começa com a viabilidade definida.</span></div>
+  </section>
+
+  <div class="jump"><a class="toplink" href="#hoje">Ver o fluxo de hoje</a><a class="toplink" href="#conceito">Testar o conceito</a></div>
+
+  <div class="layout">
+    <nav class="index" aria-label="Neste documento">
+      <a href="#problema">O problema</a><a href="#objetivos">Objetivos e métricas</a><a href="#proposta">Proposta e escopo</a><a href="#requisitos">Requisitos</a><a href="#tech">Caminho até Tecnologia</a><a href="#time">Equipe, riscos e passos</a>
+    </nav>
+    <article>
+      <section id="problema">
+        <h2>O problema</h2>
+        <p>A Soma passou a administrar recompensas por dentro do sistema de cada cliente. Com isso, o mesmo estoque ficou com dois administradores, e a operação ficou manual.</p>
+        <div class="sheet" style="margin-top:16px"><table>
+          <thead><tr><th>Recompensa digital</th><th>Como a operação funciona hoje</th><th>Limitação</th></tr></thead>
+          <tbody>
+            <tr><td>Cupom comprado de fornecedor (ex.: Shopee; fornecedores como Carpe Diem e Smash)</td><td>Controle no Excel e, em cada sistema, cadastro ou envio de planilha (CSV)</td><td><strong>Repete a cada programa</strong></td></tr>
+            <tr><td>QR code de parceiro local fechado pela Soma (ex.: Espaço Laser)</td><td>CBS, com um estoque comum aos programas</td><td><strong>Sem cota: quem resgata primeiro leva</strong></td></tr>
+            <tr><td>Pacote com limite de consumo (um cliente)</td><td>Soma sobe as recompensas no CBS e o cliente usa até o limite</td><td><strong>Formato usado com um só cliente</strong></td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>As 5 dores</h3>
+        <ol class="dores">
+          <li><span class="stamp">1</span><b>Retrabalho</b><span>Cada compra é cadastrada programa por programa, hoje em cerca de 7 sistemas.</span></li>
+          <li><span class="stamp">2</span><b>Conflito</b><span>Soma e cliente administram o estoque no mesmo sistema, que é do cliente.</span></li>
+          <li><span class="stamp">3</span><b>Alerta no lugar errado</b><span>A Soma recebe o aviso de estoque pelo sistema do cliente. Há relatos de falha no disparo.</span></li>
+          <li><span class="stamp">4</span><b>Custo invisível</b><span>Quantidades e valores são controlados só em planilha.</span></li>
+          <li><span class="stamp">5</span><b>Dependência</b><span>Para usar o CBS, Tecnologia precisa ativar e desativar o acesso. Sem essa ativação, o cadastro no CBS não acontece.</span></li>
+        </ol>
+
+        <h3>Por que resolver agora</h3>
+        <ul class="list">
+          <li>São <strong>7 programas</strong> hoje, e a ambição é chegar a <strong>100</strong>. Mudar agora, com poucos programas, é mais simples do que mudar depois.</li>
+          <li>O <strong>portal Soma Negócios</strong> está em desenvolvimento: é a janela para trazer o CBS junto.</li>
+        </ul>
+        <figure class="scale">
+          <div id="scale"></div>
+          <figcaption>Conta ilustrativa: 10 recompensas diferentes oferecidas em todos os programas. Cada quadrado é um cadastro. Com a Central, são 10 entradas, uma por recompensa, e a distribuição.</figcaption>
+        </figure>
+      </section>
+
+      <section id="objetivos">
+        <h2>Objetivos e como medir</h2>
+        <div class="goals" style="margin-top:24px">
+          <div><h3>Objetivos de negócio</h3><ol>
+            <li>Vender mais gestão de recompensas, por gestão ou por pacote, sem travar a operação.</li>
+            <li>Aumentar o número de programas sem aumentar a equipe na mesma proporção.</li>
+            <li>Saber quanto custa e quanto é consumido por cliente.</li>
+            <li>Evoluir a base que o CBS já tem, sem começar do zero.</li></ol></div>
+          <div><h3>Objetivos de experiência</h3><ol>
+            <li>Cadastrar uma vez e distribuir para vários programas.</li>
+            <li>Ver o que precisa de ação sem entrar em cada sistema.</li>
+            <li>Ter um único responsável por cada recompensa.</li>
+            <li>Impedir erros antes que aconteçam.</li>
+            <li>Operar no dia a dia sem depender de Tecnologia.</li></ol></div>
+        </div>
+        <h3>Métricas</h3>
+        <div class="sheet"><table>
+          <thead><tr><th>Métrica</th><th>Hoje</th><th>Meta proposta</th></tr></thead>
+          <tbody>
+            <tr><td>Sistemas acessados para distribuir uma compra</td><td>Até 7 (um por programa)</td><td><strong>1</strong></td></tr>
+            <tr><td>Cadastros de uma recompensa que vai para vários programas</td><td>1 por programa</td><td><strong>1 no total</strong></td></tr>
+            <tr><td>Controle de estoque e custo</td><td>Excel</td><td><strong>Na Central</strong></td></tr>
+            <tr><td>Pedidos a Tecnologia para usar o CBS</td><td>A cada uso (ativar e desativar)</td><td><strong>0</strong></td></tr>
+            <tr><td>Horas por mês em gestão de recompensas</td><td><span class="tag st t-mute">A medir</span></td><td>Definir após a linha de base</td></tr>
+            <tr><td>Vezes que um programa fica sem estoque por mês</td><td><span class="tag st t-mute">A medir</span></td><td>Definir após a linha de base</td></tr>
+            <tr><td>Tempo entre o alerta e a reposição</td><td><span class="tag st t-mute">A medir</span></td><td>Definir após a linha de base</td></tr>
+          </tbody>
+        </table></div>
+        <div class="formula">
+          <strong>Impacto em dinheiro</strong>
+          <p class="eq">horas por mês = (cadastros e reposições no mês × programas por item × minutos por cadastro) ÷ 60</p>
+          <p class="small">Multiplicando pelo custo da hora, temos o custo atual. Os números ainda não foram levantados: a proposta é medir com a operação antes de estimar o retorno.</p>
+        </div>
+      </section>
+
+      <section id="proposta">
+        <h2>Proposta e escopo</h2>
+        <p class="principle">Uma recompensa, um dono.</p>
+        <p>O que a Soma administra fica na Central, no portal Soma Negócios. O que o cliente administra continua no sistema dele. Para o participante, o resgate segue igual.</p>
+        <h3>Oportunidades</h3>
+        <div class="sheet"><table>
+          <thead><tr><th style="width:42%">Oportunidade</th><th>O que destrava</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cadastro único com distribuição por programa</strong></td><td>Fim do retrabalho. O CBS já tem uma tela que lista os programas e as quantidades</td></tr>
+            <tr><td><strong>Estoque e alertas de todos os programas juntos</strong></td><td>Reposição planejada, sem entrar em cada sistema</td></tr>
+            <tr><td><strong>Gestão fora do sistema do cliente</strong></td><td>Um único administrador para cada recompensa</td></tr>
+            <tr><td><strong>Pacotes (ex.: 5, 10 ou 100 recompensas)</strong></td><td>Uma oferta que o comercial pode vender com regra clara</td></tr>
+            <tr><td><strong>Custo e consumo por cliente</strong></td><td>Base para precificar e calcular margem</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Fases</h3>
+        <ol class="phases">
+          <li><b>0. Entender</b><p>Telas atuais, linha de base das métricas e diagnóstico técnico.</p><p class="gate"><span>Avança quando</span>A viabilidade e o caminho técnico estiverem definidos.</p></li>
+          <li><b>1. Central essencial</b><p>Catálogo, lotes, distribuição por programa, estoque, alertas, acesso do time Soma e o pacote já vendido.</p><p class="gate"><span>Avança quando</span>Um piloto operar sem Excel e sem cadastrar no sistema do cliente.</p></li>
+          <li><b>2. Escala e receita</b><p>Pacotes como produto, custo e relatórios, reposição por regra.</p><p class="gate"><span>Começa quando</span>A Fase 1 estiver em uso em todos os programas.</p></li>
+        </ol>
+        <h3>Fora do escopo</h3>
+        <ul class="list">
+          <li>Recompensas físicas.</li>
+          <li>Recompensas que o próprio cliente cadastra e administra no sistema dele.</li>
+          <li>Jornada de resgate do participante.</li>
+          <li>Melhorias no alerta usado pelo cliente (trilha separada).</li>
+          <li>Travas de edição e remoção de campanhas (demanda separada).</li>
+        </ul>
+      </section>
+
+      <section id="requisitos">
+        <h2>Experiência esperada e requisitos</h2>
+        <p>A operação faz tudo em um lugar:</p>
+        <ol class="journey"><li><span>Comprar</span></li><li><span>Dar entrada no lote</span></li><li><span>Distribuir por programa</span></li><li><span>Acompanhar alertas</span></li><li><span>Repor</span></li></ol>
+        <h3>Termos usados</h3>
+        <p class="small muted">Os mesmos nomes valem para o documento, as telas e a conversa com Tecnologia.</p>
+        <dl class="terms">
+          <div><dt>Recompensa</dt><dd>O benefício cadastrado, como o cupom Shopee de R$ 10. O cadastro é feito uma vez.</dd></div>
+          <div><dt>Código</dt><dd>Cada unidade de uma recompensa que pode ser resgatada.</dd></div>
+          <div><dt>Lote</dt><dd>Os códigos que entram de uma vez, a cada compra.</dd></div>
+          <div><dt>Saldo da Central</dt><dd>Códigos que ainda não foram para nenhum programa.</dd></div>
+          <div><dt>Estoque do programa</dt><dd>Códigos disponíveis para resgate em um programa.</dd></div>
+          <div><dt>Distribuir e repor</dt><dd>Distribuir leva códigos do saldo aos programas. Repor é distribuir a partir de um alerta.</dd></div>
+          <div><dt>Cota ou compartilhado</dt><dd>Na cota, cada programa tem a sua quantidade. No compartilhado, quem resgata primeiro leva.</dd></div>
+          <div><dt>Mínimo e alvo</dt><dd>O mínimo dispara o alerta. O alvo é a quantidade ideal no programa (proposta do conceito).</dd></div>
+          <div><dt>Pacote</dt><dd>Limite de recompensas contratado pelo cliente.</dd></div>
+        </dl>
+        <h3>Fase 1: requisitos essenciais</h3>
+        <p class="small muted">Os carimbos são os mesmos números das 5 dores.</p>
+        <div class="sheet reqs"><table>
+          <thead><tr><th>ID</th><th>Requisito</th><th class="why">Dor que resolve</th><th>Pronto quando</th></tr></thead>
+          <tbody>
+            <tr id="req-R1"><td><span class="rid">R1</span></td><td><strong>Catálogo único</strong> (parceiro, tipo, validade e regras)</td><td data-p="1">Retrabalho</td><td>A recompensa é salva uma vez e pode ir para qualquer programa<br><a class="see" href="#conceito" data-see="entrada">Ver na tela</a></td></tr>
+            <tr id="req-R2"><td><span class="rid">R2</span></td><td><strong>Entrada de lote</strong> com códigos e custo unitário</td><td data-p="1,4">Retrabalho e custo invisível</td><td>Duplicados e erros aparecem antes de salvar<br><a class="see" href="#conceito" data-see="entrada">Ver na tela</a></td></tr>
+            <tr id="req-R3"><td><span class="rid">R3</span></td><td><strong>Distribuição</strong> por cota ou estoque compartilhado</td><td data-p="1">Retrabalho</td><td>As quantidades de todos os programas são definidas na mesma tela<br><a class="see" href="#conceito" data-see="distribuir">Ver na tela</a></td></tr>
+            <tr id="req-R4"><td><span class="rid">R4</span></td><td><strong>Prévia e trava de saldo</strong></td><td>Prevenção de erro</td><td>Não é possível distribuir acima do saldo, e o saldo final aparece antes de confirmar<br><a class="see" href="#conceito" data-see="distribuir">Ver na tela</a></td></tr>
+            <tr id="req-R5"><td><span class="rid">R5</span></td><td><strong>Estoque mínimo e fila de alertas</strong> na Central</td><td data-p="3">Alerta no lugar errado</td><td>O programa que chega ao mínimo aparece na fila<br><a class="see" href="#conceito" data-see="estoque">Ver na tela</a></td></tr>
+            <tr id="req-R6"><td><span class="rid">R6</span></td><td><strong>Repor a partir do alerta</strong></td><td data-p="3">Alerta no lugar errado</td><td>Programa e recompensa já vêm preenchidos, com quantidade sugerida e editável<br><a class="see" href="#conceito" data-see="estoque">Ver na tela</a></td></tr>
+            <tr id="req-R7"><td><span class="rid">R7</span></td><td><strong>Um dono por recompensa</strong></td><td data-p="2">Conflito</td><td>O administrador do cliente não edita o que a Soma administra<br><a class="see" href="#conceito" data-see="cliente">Ver na tela</a></td></tr>
+            <tr id="req-R8"><td><span class="rid">R8</span></td><td><strong>Acesso por perfil</strong> para o time Soma</td><td data-p="5">Dependência</td><td>Quem tem permissão entra sem ativação manual a cada uso</td></tr>
+            <tr id="req-R9"><td><span class="rid">R9</span></td><td><strong>Histórico de movimentações</strong></td><td data-p="4">Custo invisível</td><td>Cada entrada, distribuição e reposição mostra quem, quando e quanto<br><a class="see" href="#conceito" data-see="historico">Ver na tela</a></td></tr>
+            <tr id="req-R10"><td><span class="rid">R10</span></td><td><strong>Devolver ao saldo</strong> o que não foi resgatado</td><td>Prevenção de erro</td><td>Uma distribuição errada pode ser corrigida (viabilidade a confirmar)<br><a class="see" href="#conceito" data-see="historico">Ver na tela</a></td></tr>
+            <tr id="req-R11"><td><span class="rid">R11</span></td><td><strong>Manter o pacote já vendido</strong></td><td>Continuidade</td><td>O cliente atual segue com a mesma regra de limite<br><a class="see" href="#conceito" data-see="distribuir">Ver na tela</a></td></tr>
+          </tbody>
+        </table></div>
+        <h3>Fase 2: escala e receita</h3>
+        <div class="sheet reqs"><table>
+          <thead><tr><th>ID</th><th>Requisito</th></tr></thead>
+          <tbody>
+            <tr id="req-R12"><td><span class="rid">R12</span></td><td>Pacotes como produto, com limite e consumo visíveis.</td></tr>
+            <tr id="req-R13"><td><span class="rid">R13</span></td><td>Custo e consumo por cliente, com exportação.</td></tr>
+            <tr id="req-R14"><td><span class="rid">R14</span></td><td>Reposição automática por regra, a partir do saldo da Central.</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Regras de negócio propostas (validar com a operação)</h3>
+        <ul class="list">
+          <li>No modo cota, cada código pertence a um único programa por vez.</li>
+          <li>A soma das cotas nunca passa do saldo da Central.</li>
+          <li>Código resgatado não volta ao saldo.</li>
+          <li>No pacote, qualquer recompensa conta para o limite. Ao atingir o limite, o consumo para.</li>
+          <li>A Central é de uso exclusivo do time Soma.</li>
+        </ul>
+      </section>
+
+      <section id="tech">
+        <h2>Como isso segue para Tecnologia</h2>
+        <p>Cada requisito nasce de uma dor, aparece no fluxo conceito e tem um critério de pronto. Assim, o refinamento com Tecnologia começa com o mesmo entendimento.</p>
+        <ol class="steps">
+          <li class="done"><i>1</i><div><b>Descoberta</b><small>Reunião com a operação em 26/11/2026</small></div><span class="tag st t-good">Feita</span></li>
+          <li class="review"><i>2</i><div><b>Problema e requisitos</b><small>Este PRD</small></div><span class="tag st t-warn wait">Em revisão</span></li>
+          <li class="review"><i>3</i><div><b>Fluxos e conceito</b><small>Fluxo atual, fluxo proposto e telas conceito</small></div><span class="tag st t-warn wait">Em revisão</span></li>
+          <li><i>4</i><div><b>Validação com a operação</b><small>Telas atuais, demonstração e linha de base</small></div><span class="tag st t-mute">Próxima</span></li>
+          <li><i>5</i><div><b>Refinamento com Tecnologia</b><small>Viabilidade, integrações e estimativa</small></div><span class="tag st t-mute">A agendar</span></li>
+          <li><i>6</i><div><b>Design final e entrega ao desenvolvimento</b><small>Protótipo, estados, regras e critérios de aceite</small></div><span class="tag st t-mute">Depois da etapa 5</span></li>
+          <li><i>7</i><div><b>Revisão de design</b><small>Conferência do que foi desenvolvido</small></div><span class="tag st t-mute">Depois da entrega</span></li>
+        </ol>
+      </section>
+
+      <section id="time">
+        <h2>Equipe, riscos e próximos passos</h2>
+        <h3>Equipe</h3>
+        <div class="sheet"><table>
+          <thead><tr><th style="width:32%">Quem</th><th>Papel</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Tatiana Leonelli</strong></td><td>Lidera a iniciativa, define as regras da operação e leva a proposta ao comitê</td></tr>
+            <tr><td><strong>Stefany Barreto</strong></td><td>Opera as recompensas hoje e será a principal usuária da Central</td></tr>
+            <tr><td><strong>Matheus Policarpo</strong></td><td>Design e produto: PRD, fluxos e protótipo</td></tr>
+            <tr><td><strong>Marco (Tecnologia)</strong></td><td>CBS e portal: viabilidade e implementação</td></tr>
+            <tr><td><strong>Comitê</strong></td><td>Decide a prioridade</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Riscos</h3>
+        <div class="sheet"><table>
+          <thead><tr><th style="width:50%">Risco</th><th>Como reduzir</th></tr></thead>
+          <tbody>
+            <tr><td>A distribuição por programa exigir mais do que o CBS suporta hoje</td><td>Reavaliar no contexto do portal, com alternativas, na Fase 0</td></tr>
+            <tr><td>Integração entre a Central e o sistema de cada programa</td><td>Mapear antes de estimar e começar com um programa piloto</td></tr>
+            <tr><td>Visão incompleta do fluxo atual (o passo a passo de junho de 2025 não cobre a distribuição por programa)</td><td>Capturas e demonstração do cadastro</td></tr>
+            <tr><td>Perder saldo ou afetar o pacote atual na mudança</td><td>Plano de migração com conferência de saldo</td></tr>
+            <tr><td>O alerta não chegar</td><td>Testar o disparo e manter a fila visível na Central, sem depender só de e-mail</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Perguntas em aberto</h3>
+        <div class="goals">
+          <div><p><strong>Para Tecnologia</strong></p><ol style="margin-top:8px">
+            <li>Como a Central entrega a recompensa ao sistema de cada programa?</li>
+            <li>O que hoje impede a distribuição por programa?</li>
+            <li>Códigos não resgatados podem voltar ao saldo da Central?</li></ol></div>
+          <div><p><strong>Para negócio e operação</strong></p><ol style="margin-top:8px">
+            <li>Vamos cobrar por gestão, por pacote ou pelos dois?</li>
+            <li>O cliente deve ver, sem editar, as recompensas administradas pela Soma?</li>
+            <li>O que fazer com cupons que vencem sem resgate?</li>
+            <li>Quem mais precisa de acesso à Central?</li></ol></div>
+        </div>
+        <h3>Próximos passos</h3>
+        <ul class="todo">
+          <li class="ok"><div><span class="sr">Feito. </span><strong>Tatiana:</strong> compartilhar o passo a passo do CBS de junho de 2025.</div></li>
+          <li><div><strong>Stefany:</strong> enviar capturas das telas e demonstrar o cadastro (depende da liberação do acesso).</div></li>
+          <li><div><strong>Matheus:</strong> atualizar o fluxo com as telas reais.</div></li>
+          <li><div><strong>Tatiana e Matheus:</strong> revisar o PRD e o conceito.</div></li>
+          <li><div><strong>Operação:</strong> medir a linha de base das métricas.</div></li>
+          <li><div><strong>Time e Tecnologia:</strong> agendar o diagnóstico técnico.</div></li>
+        </ul>
+      </section>
+    </article>
+  </div>
+    <p class="next"><a class="toplink go" href="#hoje">A seguir: como é hoje</a></p>
+  </section>
+
+  <!-- HOJE -->
+  <section class="view" id="v-hoje">
+    <div class="count">
+      <div>
+        <h1 id="count-h"></h1>
+        <p class="lede" id="count-p"></p>
+        <div class="switches">
+          <div><span class="lbl" id="lbl-n">Programas (hoje são 7, a ambição é 100)</span><div class="seg" role="group" aria-labelledby="lbl-n"><button data-n="7">7</button><button data-n="20">20</button><button data-n="100">100</button></div></div>
+          <div><span class="lbl" id="lbl-m">Cenário</span><div class="seg" role="group" aria-labelledby="lbl-m"><button data-mode="hoje">Hoje</button><button data-mode="central">Central</button></div></div>
+        </div>
+      </div>
+      <figure class="board" id="board" style="margin:0">
+        <div class="origin"><span class="units" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="origin-t"></span></div>
+        <div class="progs" id="progs" role="img"></div>
+        <div class="legend" id="legend"></div>
+        <figcaption class="help small muted" style="margin-top:12px">Conta ilustrativa: 10 recompensas diferentes oferecidas em todos os programas.</figcaption>
+      </figure>
+    </div>
+
+    <div class="block">
+      <h2>Cupom comprado: o trabalho se repete a cada programa</h2>
+      <p>Os carimbos marcam as 5 dores. Os mesmos números aparecem na aba Proposta (PRD).</p>
+      <div class="flow" id="flowA"></div>
+      <span class="swipe">Arraste para o lado para ver o fluxo inteiro.</span>
+    </div>
+    <div class="block">
+      <h2>Parceiro local no CBS (controle de benefícios): estoque comum e acesso liberado por Tecnologia</h2>
+      <p>É o caso de parceiros que a Soma fecha, como o Espaço Laser. Há ainda um pacote, vendido a um cliente: ele usa qualquer recompensa até o limite.</p>
+      <div class="flow" id="flowB"></div>
+      <span class="swipe">Arraste para o lado para ver o fluxo inteiro.</span>
+    </div>
+    <div class="block">
+      <h2>As 5 dores e o que a Central faz com cada uma</h2>
+      <div class="ledger">
+        <div><span class="stamp">1</span><h3>Retrabalho</h3><p>A mesma compra é cadastrada em cada programa, hoje em cerca de 7 sistemas.</p><p class="res small"><b>Na Central</b>Entrada única e distribuição em uma tela.</p></div>
+        <div><span class="stamp">2</span><h3>Conflito</h3><p>Soma e cliente administram o estoque no mesmo sistema.</p><p class="res small"><b>Na Central</b>Cada recompensa tem um único dono.</p></div>
+        <div><span class="stamp">3</span><h3>Alerta no lugar errado</h3><p>A Soma recebe o aviso pelo sistema do cliente. Há relatos de falha no disparo.</p><p class="res small"><b>Na Central</b>Uma fila de alertas que fica até ser resolvida.</p></div>
+        <div><span class="stamp">4</span><h3>Custo invisível</h3><p>Quantidade e valor ficam só no Excel.</p><p class="res small"><b>Na Central</b>Custo registrado em cada lote.</p></div>
+        <div><span class="stamp">5</span><h3>Dependência</h3><p>O acesso ao CBS precisa ser ativado e desativado por Tecnologia.</p><p class="res small"><b>Na Central</b>Acesso por perfil para o time Soma.</p></div>
+      </div>
+    </div>
+    <p class="next"><a class="toplink go" href="#futuro">A seguir: como deve ser</a></p>
+  </section>
+
+  <!-- FUTURO -->
+  <section class="view" id="v-futuro">
+    <div class="block" style="margin-top:40px">
+      <h1 class="h2">Uma recompensa, um dono</h1>
+      <p>O que a Soma administra fica na Central. O que o cliente administra continua no sistema dele. A faixa laranja mostra o que passa a acontecer na Central.</p>
+      <div class="flow" id="flowC"></div>
+      <span class="swipe">Arraste para o lado para ver o fluxo inteiro.</span>
+      <p class="small">A entrega da Central para cada programa depende de integração, a confirmar com Tecnologia.</p>
+    </div>
+    <div class="block">
+      <h2>O que precisa mudar</h2>
+      <div class="sheet">
+        <table>
+          <thead><tr><th>Frente</th><th>Hoje</th><th>Como deve ser</th><th>Mudança necessária</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Processo</strong></td><td><span class="was">Comprar, controlar no Excel e cadastrar em cada sistema</span></td><td>Comprar, dar entrada uma vez e distribuir</td><td>Definir a nova rotina da operação e quem faz cada etapa</td></tr>
+            <tr><td><strong>CBS</strong></td><td><span class="was">Módulo no sistema antigo, usado só em parte dos casos</span></td><td>Central dentro do portal Soma Negócios</td><td>Levar e evoluir o CBS no portal</td></tr>
+            <tr><td><strong>Distribuição</strong></td><td><span class="was">Estoque comum no CBS ou cadastro repetido</span></td><td>Cota por programa, com opção compartilhada</td><td>Reavaliar a viabilidade da cota por programa</td></tr>
+            <tr><td><strong>Integração</strong></td><td><span class="was">Entrada manual em cada sistema</span></td><td>A Central abastece os programas</td><td>Definir como cada programa recebe os códigos</td></tr>
+            <tr><td><strong>Alertas</strong></td><td><span class="was">Aviso do sistema do cliente chega à Soma</span></td><td>Fila única na Central</td><td>Estoque mínimo por programa e disparo verificado</td></tr>
+            <tr><td><strong>Sistema do cliente</strong></td><td><span class="was">Dois administradores</span></td><td>Só o cliente administra o que é dele</td><td>Bloquear a edição do que a Soma administra</td></tr>
+            <tr><td><strong>Acesso</strong></td><td><span class="was">Ativação e desativação a cada uso</span></td><td>Perfil de acesso do time Soma</td><td>Criar permissões por perfil</td></tr>
+            <tr><td><strong>Financeiro</strong></td><td><span class="was">Custo em planilha</span></td><td>Custo registrado em cada lote</td><td>Guardar o custo desde a entrada e depois gerar relatórios</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="block">
+      <h2>Oportunidades que a mudança abre</h2>
+      <div class="opps">
+        <div><h3>Receita</h3><dl><dt>Vender com escala</dt><dd>O comercial pode oferecer gestão a mais clientes sem criar um novo trabalho manual para cada um.</dd><dt>Pacote como produto</dt><dd>Limites como 5, 10 ou 100 recompensas, com consumo visível. A forma de cobrar segue em aberto.</dd><dt>Margem por cliente</dt><dd>Com custo e consumo no mesmo lugar, dá para precificar com base em dados.</dd></dl></div>
+        <div><h3>Operação</h3><dl><dt>Reposição por regra</dt><dd>Depois do básico, o sistema pode repor sozinho quando um programa chegar ao mínimo.</dd><dt>Cobertura de ausências</dt><dd>Outra pessoa autorizada consegue operar seguindo a própria tela.</dd></dl></div>
+        <div><h3>Plataforma</h3><dl><dt>Portal mais completo</dt><dd>Cadastro de programas, resultados e recompensas no mesmo ambiente.</dd><dt>Base aproveitada</dt><dd>O CBS já tem uma tela com os programas e as quantidades, que serve de ponto de partida.</dd></dl></div>
+      </div>
+    </div>
+    <p class="next"><a class="toplink go" href="#conceito">A seguir: testar o conceito</a></p>
+  </section>
+
+  <!-- CONCEITO -->
+  <section class="view" id="v-conceito">
+    <div class="block" style="margin-top:40px">
+      <h1 class="h2">Teste a Central</h1>
+      <p>Use os botões e os campos. Todos os dados são <strong>de exemplo</strong>. As anotações de cada tela mostram a dor que ela resolve, o motivo do desenho e os requisitos.</p>
+    </div>
+    <ol class="route" aria-label="Roteiro de teste">
+      <li><button data-go="estoque"><i>1</i>Ver o que precisa de ação</button></li>
+      <li><button data-go="entrada"><i>2</i>Dar entrada em um lote</button></li>
+      <li><button data-go="distribuir"><i>3</i>Distribuir</button></li>
+      <li><button data-go="historico"><i>4</i>Conferir e corrigir</button></li>
+      <li><button data-go="cliente"><i>5</i>Ver o lado do cliente</button></li>
+      <li><button class="reset" id="reset">Reiniciar exemplo</button></li>
+    </ol>
+    <div class="concept">
+      <div class="app" id="app">
+        <div class="side">
+          <span class="logo">so<i>+</i>ma</span><span class="where">Soma Negócios<br><span class="tag st t-warn info">Dados de exemplo</span></span>
+          <span class="group">Recompensas</span>
+          <button class="nav" data-go="estoque">Estoque e alertas</button>
+          <button class="nav" data-go="entrada">Entrada de lote</button>
+          <button class="nav" data-go="distribuir">Distribuir</button>
+          <button class="nav" data-go="historico">Histórico</button>
+          <span class="group">Para comparar</span>
+          <button class="nav" data-go="cliente">Visão do cliente</button>
+          <span class="group">Fora deste conceito</span>
+          <span class="off">Programas</span><span class="off">Resultados</span>
+        </div>
+        <div class="main" id="main"></div>
+        <div id="overlay"></div>
+        <p class="sr" id="status" role="status"></p>
+      </div>
+      <aside class="notes" id="notes" aria-label="Anotações de design"></aside>
+    </div>
+    <p class="next"><a class="toplink go" href="#porque">A seguir: por que assim</a></p>
+  </section>
+
+  <!-- PORQUE -->
+  <section class="view" id="v-porque">
+    <div class="block" style="margin-top:40px">
+      <h1 class="h2">Uma recompensa nova, antes e depois</h1>
+      <p>A mesma recompensa precisa chegar a 7 programas.</p>
+      <div class="receipts">
+        <div class="slip"><span class="tag st t-bad">Hoje</span>
+          <ol><li>Anotar a compra no Excel</li><li>Entrar no sistema do programa 1</li><li>Cadastrar ou subir o arquivo</li><li>Sair e repetir nos outros 6</li><li>Esperar o alerta de cada sistema</li><li>Voltar ao sistema certo para repor</li><li>Atualizar o Excel</li></ol></div>
+        <div class="slip"><span class="tag st t-good">Com a Central</span>
+          <ol><li>Cadastrar a recompensa e dar entrada no lote</li><li>Definir a quantidade de cada programa em uma tela</li><li>Revisar e confirmar</li><li>Repor direto da fila de alertas</li></ol>
+          <p class="small muted" style="margin-top:12px">O custo e o histórico são registrados nas próprias ações.</p></div>
+      </div>
+    </div>
+    <div class="block">
+      <h2>Por que cada tela foi desenhada assim</h2>
+      <p>Cada decisão parte de um princípio de usabilidade ou de psicologia. Eles orientam o desenho, mas não substituem o teste com quem opera.</p>
+      <div id="principles"></div>
+    </div>
+    <div class="block">
+      <h2>Como validar antes de desenvolver</h2>
+      <p>Um teste moderado com a operação, usando o conceito. Se possível, com mais uma pessoa que nunca usou o CBS.</p>
+      <div class="sheet"><table>
+        <thead><tr><th>Tarefa</th><th>O que observar</th><th>Sinal de que precisa ajustar</th></tr></thead>
+        <tbody>
+          <tr><td>Descobrir quem precisa de reposição</td><td>Se acha a fila sem ajuda</td><td>Procura programa por programa</td></tr>
+          <tr><td>Dar entrada em um lote com erros</td><td>Se entende o que foi rejeitado e por quê</td><td>Salva sem perceber os rejeitados</td></tr>
+          <tr><td>Distribuir seguindo os contratos</td><td>Se usa a sugestão ou digita</td><td>Falta informação de contrato na tela</td></tr>
+          <tr><td>Repor quando o saldo não cobre</td><td>Se entende o próximo passo</td><td>Não sabe que precisa dar entrada em um lote</td></tr>
+          <tr><td>Corrigir uma distribuição errada</td><td>Se encontra o desfazer</td><td>Tenta entrar no sistema do cliente</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="block">
+      <h2>O que ainda não sabemos</h2>
+      <ul class="plain">
+        <li>Se a cota por programa é viável e como a Central entrega os códigos a cada sistema.</li>
+        <li>Se códigos não resgatados podem voltar ao saldo.</li>
+        <li>Se o cliente verá as recompensas da Soma como leitura ou não verá.</li>
+        <li>Se a cobrança será por gestão, por pacote ou pelos dois.</li>
+        <li>Quanto tempo e dinheiro o fluxo atual consome. Falta medir a linha de base.</li>
+      </ul>
+    </div>
+    <section class="ticket ask" aria-labelledby="ask-t">
+      <div class="body"><h2 id="ask-t" style="font-size:18px">Decisão pedida</h2><p>Aprovar o diagnóstico técnico e prever a Central no plano do portal.</p></div>
+      <div class="stub"><a class="toplink" href="#prd">Voltar à proposta</a></div>
+    </section>
+  </section>
+
+  </main>
+  <footer><p>Base: reunião “Alinhamentos sobre Fluxo de Recompensas”, 26/11/2026, e fontes de usabilidade consultadas em 27/11/2026. Os fluxos de hoje seguem o relato da reunião e serão ajustados com as telas atuais.</p></footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+function $(s){return document.querySelector(s)}
+function all(s){return [].slice.call(document.querySelectorAll(s))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function plural(n,s,p){return n+' '+(n===1?s:p)}
+
+/* ---------- conta do cadastro ---------- */
+var cN=7,cMode='hoje';
+function count(){
+ var central=cMode==='central',total=cN*10;
+ var fmt=total.toLocaleString('pt-BR');
+ $('#count-h').innerHTML=central?'<b>10</b> entradas na Central, uma por recompensa.':'<b class="is-pain">'+fmt+'</b> cadastros à mão para 10 recompensas diferentes.';
+ $('#count-p').textContent=central?'O número não muda com 7 nem com 100 programas. A quantidade de cada um é definida na própria Central.':'Cada uma precisa ser cadastrada em cada sistema. Um programa novo soma mais 10 cadastros.';
+ $('#origin-t').textContent=central?'Central: cada recompensa entra uma vez':'10 recompensas anotadas no Excel, ainda fora dos sistemas';
+ var wide=window.innerWidth>700;
+ var cols=cN===7?(wide?7:4):cN===20?(wide?10:5):(wide?10:5);
+ var el=$('#progs');el.style.setProperty('--cols',cols);el.style.setProperty('--tc',cN===100?5:cN===20?2:2);
+ var o='';
+ for(var i=0;i<cN;i++){o+='<div class="prog">';for(var j=0;j<10;j++)o+='<i></i>';if(cN===7)o+='<span>Prog. '+(i+1)+'</span>';o+='</div>'}
+ el.innerHTML=o;
+ el.setAttribute('aria-label',central?cN+' programas recebem as recompensas pela Central, sem cadastro repetido':fmt+' cadastros manuais distribuídos entre '+cN+' programas');
+ $('#board').classList.toggle('central',central);
+ $('#legend').innerHTML=central?'<span><i style="background:var(--icon-brand-strong)"></i>Entrada feita pela operação</span><span><i style="box-shadow:inset 0 0 0 1px var(--border-strong)"></i>Recebido pela Central, sem recadastrar</span>':'<span><i style="background:var(--feedback-text-negative)"></i>Cadastro feito à mão, em cada sistema</span>';
+ all('[data-n]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-n')===cN))});
+ all('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-mode')===cMode))});
+}
+$('#v-hoje').addEventListener('click',function(e){var b=e.target.closest('[data-n],[data-mode]');if(!b)return;if(b.hasAttribute('data-n'))cN=+b.getAttribute('data-n');else cMode=b.getAttribute('data-mode');count()});
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(count,150)});
+
+/* ---------- diagramas: raias com picote, dores carimbadas, repetição desenhada como pilha ---------- */
+function flow(id,cfg){
+ var LW=128,CW=150,W=132,H=80,LH=112,TOP=8,P={};
+ var width=LW+cfg.cols*CW+16,height=TOP+cfg.lanes.length*LH+(cfg.extra||8);
+ var o='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+esc(cfg.label)+'">';
+ o+='<defs><marker id="'+id+'-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#21344E"/></marker><marker id="'+id+'-l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+(cfg.loopColor||'#9B1C1C')+'"/></marker></defs>';
+ cfg.lanes.forEach(function(l,i){
+  var y=TOP+i*LH;
+  if(cfg.hot===i)o+='<rect x="0" y="'+(y+2)+'" width="'+width+'" height="'+(LH-4)+'" rx="12" fill="#FDF5EA"/>';
+  if(i&&cfg.hot!==i&&cfg.hot!==i-1)o+='<path d="M0 '+y+'H'+width+'" stroke="#ACBDD2" stroke-width="1.5" stroke-dasharray="6 6"/>';
+  l.split('|').forEach(function(t,k,a){o+='<text x="12" y="'+(y+LH/2+5+(k-(a.length-1)/2)*18)+'" font-size="13" font-weight="600" fill="#21344E">'+esc(t)+'</text>'});
+ });
+ cfg.nodes.forEach(function(n){P[n.id]={x:LW+n.c*CW,y:TOP+n.l*LH+(LH-H)/2,n:n}});
+ cfg.edges.forEach(function(e){
+  var a=P[e[0]],b=P[e[1]],d,mode=e[2]||'auto',ax=a.x+W+(a.n.stack?8:0),ay=a.y+H/2,bx=b.x,by=b.y+H/2,loop=mode==='loop';
+  if(mode==='v'){var down=b.y>a.y;d='M'+(a.x+W/2)+' '+(down?a.y+H:a.y)+'V'+(down?b.y-(b.n.stack?8:0):b.y+H)}
+  else if(loop){var yy=height-12;d='M'+(a.x+W/2)+' '+(a.y+H)+'V'+(yy-12)+'Q'+(a.x+W/2)+' '+yy+' '+(a.x+W/2-12)+' '+yy+'H'+(b.x+4)+'Q'+(b.x-10)+' '+yy+' '+(b.x-10)+' '+(yy-12)+'V'+(by+22)+'H'+(b.x)}
+  else if(a.n.l===b.n.l)d='M'+ax+' '+ay+'H'+bx;
+  else{var mx=bx-9,r=8,s=by>ay?1:-1;d='M'+ax+' '+ay+'H'+(mx-r)+'Q'+mx+' '+ay+' '+mx+' '+(ay+s*r)+'V'+(by-s*r)+'Q'+mx+' '+by+' '+(mx+r)+' '+by+'H'+bx}
+  o+='<path d="'+d+'" fill="none" stroke="'+(loop?(cfg.loopColor||'#9B1C1C'):'#21344E')+'" stroke-width="'+(loop?2:1.5)+'"'+(loop?' stroke-dasharray="6 5"':'')+' marker-end="url(#'+id+'-'+(loop?'l':'a')+')"/>';
+ });
+ (cfg.notes||[]).forEach(function(t){var w=t.t.length*6.9+24;o+='<rect x="'+(t.x-12)+'" y="'+(t.y-17)+'" width="'+w+'" height="26" rx="13" fill="#FFFFFF" stroke="'+(cfg.loopColor||'#9B1C1C')+'"/><text x="'+t.x+'" y="'+t.y+'" font-size="12" font-weight="600" fill="'+(cfg.loopColor||'#9B1C1C')+'">'+esc(t.t)+'</text>'});
+ cfg.nodes.forEach(function(n){
+  var p=P[n.id],pain=n.k==='pain',hub=n.k==='hub';
+  var fill=pain?'#FBE4E4':hub?'#1E2A3B':'#FFFFFF',st=pain?'#9B1C1C':hub?'#1E2A3B':'#7A808A',ink=hub?'#FFFFFF':'#21344E';
+  if(n.stack){[8,4].forEach(function(k){o+='<rect x="'+(p.x+k)+'" y="'+(p.y-k)+'" width="'+W+'" height="'+H+'" rx="12" fill="#FFFFFF" stroke="'+st+'" stroke-width="1.2"/>'})}
+  o+='<rect x="'+p.x+'" y="'+p.y+'" width="'+W+'" height="'+H+'" rx="12" fill="'+fill+'" stroke="'+st+'" stroke-width="'+(pain?1.6:1.2)+'"/>';
+  var L=n.t.split('|');
+  L.forEach(function(t,k){o+='<text x="'+(p.x+W/2)+'" y="'+(p.y+H/2+4+(k-(L.length-1)/2)*17)+'" text-anchor="middle" font-size="12.5" font-weight="'+(hub?600:500)+'" fill="'+ink+'">'+esc(t)+'</text>'});
+  if(n.stack)o+='<rect x="'+(p.x+W-34)+'" y="'+(p.y+H-10)+'" width="44" height="22" rx="11" fill="#9B1C1C"/><text x="'+(p.x+W-12)+'" y="'+(p.y+H+5)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">×7</text>';
+  if(n.p){var sx=p.x+6,sy=p.y;o+='<g transform="rotate(-8 '+sx+' '+sy+')"><circle cx="'+sx+'" cy="'+sy+'" r="14" fill="#FFFFFF" stroke="#9B1C1C" stroke-width="2"/><circle cx="'+sx+'" cy="'+sy+'" r="10.5" fill="none" stroke="#9B1C1C" stroke-width="1"/><text x="'+sx+'" y="'+(sy+4.5)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9B1C1C">'+n.p+'</text></g>'}
+ });
+ var box=document.getElementById(id);box.innerHTML=o+'</svg>';
+ box.setAttribute('tabindex','0');box.setAttribute('role','region');box.setAttribute('aria-label','Desenho do fluxo. Use as setas para rolar.');
+ /* o mesmo fluxo em lista, na ordem das colunas */
+ var items=cfg.nodes.slice().sort(function(a,b){return a.c-b.c||a.l-b.l}).map(function(n,i){
+  return '<li'+(cfg.hot===n.l?' class="hot"':'')+'>'+(n.p?'<span class="stamp sm" aria-label="Dor '+n.p+'">'+n.p+'</span>':'<span class="dot" aria-hidden="true"></span>')+'<span><small>'+esc(cfg.lanes[n.l].replace('|',' '))+'</small>'+esc(n.t.replace(/\|/g,' '))+(n.stack?' (repete em cada um dos cerca de 7 sistemas)':'')+'</span></li>'}).join('');
+ (cfg.notes||[]).forEach(function(t){items+='<li class="loop"><span class="n" aria-hidden="true">↺</span><span>'+esc(t.t)+'.</span></li>'});
+ var d=document.createElement('details');d.className='flowtext';d.innerHTML='<summary>Ver este fluxo em texto</summary><ol aria-label="'+esc(cfg.label)+'">'+items+'</ol>';
+ box.parentNode.appendChild(d);
+}
+flow('flowA',{label:'Fluxo atual de cupons comprados: planilha, cadastro repetido em cerca de sete sistemas, alerta e reposição manual. O cliente edita o mesmo sistema.',cols:7,extra:40,
+ lanes:['Cliente','Operação|Soma','Sistemas dos|clientes (≈7)','Participante'],
+ nodes:[
+  {id:'a',c:0,l:0,t:'Contrata a|gestão'},{id:'b',c:1,l:1,t:'Compra cupons|no fornecedor'},
+  {id:'c',c:2,l:1,t:'Controla|quantidade e|custo no Excel',k:'pain',p:4},
+  {id:'k',c:3,l:0,t:'Também edita|recompensas no|mesmo sistema',k:'pain',p:2},
+  {id:'d',c:3,l:2,t:'Cadastro ou|planilha, um|programa por vez',k:'pain',p:1,stack:true},
+  {id:'e',c:4,l:3,t:'Vê e resgata'},{id:'f',c:5,l:2,t:'Estoque baixa|e o sistema|avisa',k:'pain',p:3},
+  {id:'g',c:6,l:1,t:'Recebe o aviso|e volta ao|sistema'}],
+ edges:[['a','b'],['b','c'],['c','d'],['k','d','v'],['d','e'],['e','f'],['f','g'],['g','d','loop']],
+ notes:[{x:650,y:480,t:'Para repor, volta ao sistema daquele programa'}]});
+flow('flowB',{label:'Fluxo atual de parceiro local: Tecnologia ativa o CBS, a operação cadastra em estoque comum e Tecnologia desativa',cols:7,
+ lanes:['Operação|Soma','Tecnologia','CBS','Participante'],
+ nodes:[
+  {id:'a',c:0,l:0,t:'Fecha o|parceiro local'},{id:'b',c:1,l:0,t:'Pede acesso|ao CBS'},
+  {id:'c',c:2,l:1,t:'Ativa o acesso',k:'pain',p:5},{id:'d',c:3,l:2,t:'Operação|cadastra a|recompensa'},
+  {id:'e',c:4,l:2,t:'Estoque comum,|sem cota por|programa'},{id:'f',c:5,l:3,t:'Quem resgata|primeiro, leva'},
+  {id:'g',c:6,l:1,t:'Desativa o|acesso',k:'pain',p:5}],
+ edges:[['a','b'],['b','c'],['c','d'],['d','e'],['e','f'],['f','g']]});
+flow('flowC',{label:'Fluxo proposto: entrada única na Central, distribuição por programa, resgate igual e fila de alertas para reposição',cols:7,extra:40,hot:2,loopColor:'#A64B00',
+ lanes:['Cliente','Operação|Soma','Central','Programas dos|clientes','Participante'],
+ nodes:[
+  {id:'a',c:0,l:0,t:'Contrata gestão|ou pacote'},{id:'b',c:0,l:1,t:'Compra cupons|ou fecha|parceiro'},
+  {id:'c',c:1,l:2,t:'Entrada única|do lote, com|checagem',k:'hub'},{id:'d',c:2,l:2,t:'Distribui por|programa em|uma tela',k:'hub'},
+  {id:'e',c:3,l:3,t:'Recebem os|códigos|(integração)'},{id:'k',c:3,l:0,t:'Administra só|o que é dele'},
+  {id:'f',c:4,l:4,t:'Vê e resgata,|como hoje'},{id:'g',c:5,l:2,t:'Mínimo atingido:|entra na fila|de alertas',k:'hub'},
+  {id:'h',c:6,l:1,t:'Repõe a partir|do alerta'}],
+ edges:[['a','b','v'],['b','c'],['c','d'],['d','e'],['k','e','v'],['e','f'],['f','g'],['g','h'],['h','d','loop']],
+ notes:[{x:520,y:592,t:'A reposição volta à distribuição, sem entrar no sistema do cliente'}]});
+
+var mq=window.matchMedia('(max-width:760px)');
+function syncFlow(){all('.flowtext').forEach(function(d){d.open=mq.matches})}
+if(mq.addEventListener)mq.addEventListener('change',syncFlow);syncFlow();
+
+/* ---------- princípios, por momento de uso ---------- */
+var S={
+ h:['NN/g: 10 heurísticas','https://www.nngroup.com/articles/ten-usability-heuristics/'],
+ slips:['NN/g: prevenção de deslizes','https://www.nngroup.com/articles/slips/'],
+ prog:['NN/g: revelação progressiva','https://www.nngroup.com/articles/progressive-disclosure/'],
+ rec:['NN/g: reconhecer x lembrar','https://www.nngroup.com/articles/recognition-and-recall/'],
+ conf:['NN/g: confirmações','https://www.nngroup.com/articles/confirmation-dialog/'],
+ tab:['NN/g: tabelas de dados','https://www.nngroup.com/articles/data-tables/'],
+ ind:['NN/g: indicadores e notificações','https://www.nngroup.com/articles/indicators-validations-notifications/'],
+ tes:['Laws of UX: Tesler','https://lawsofux.com/teslers-law/'],
+ hick:['Laws of UX: Hick','https://lawsofux.com/hicks-law/'],
+ von:['Laws of UX: Von Restorff','https://lawsofux.com/von-restorff-effect/'],
+ jak:['Laws of UX: Jakob','https://lawsofux.com/jakobs-law/'],
+ cog:['Laws of UX: carga cognitiva','https://lawsofux.com/cognitive-load/']
+};
+function link(k){return '<a href="'+S[k][1]+'" target="_blank" rel="noopener">'+S[k][0]+'</a>'}
+var MOM=[
+ ['Ver o que precisa de ação',[
+  ['Avisos que não se perdem','Aviso passageiro é fácil de perder. Informação importante precisa permanecer.','O alerta fica na fila até o problema ser resolvido.','ind'],
+  ['Efeito Von Restorff','O que é diferente chama atenção. Não depender só de cor.','Só quem precisa de ação entra na fila, com a situação escrita.','von'],
+  ['Lei de Hick','Mais opções e mais complexas deixam a decisão mais lenta.','A fila mostra o mais urgente primeiro, com uma ação por linha.','hick']]],
+ ['Dar entrada',[
+  ['Prevenção de deslizes','Limites, sugestões e bons padrões evitam erros de quem repete tarefas.','Duplicados e códigos fora do padrão aparecem antes de salvar.','slips'],
+  ['Revelação progressiva','Mostrar o essencial primeiro e o específico quando necessário.','Os campos de nova recompensa só aparecem quando são necessários.','prog']]],
+ ['Distribuir',[
+  ['Lei de Tesler','Parte da complexidade não some. É melhor o sistema absorvê-la do que a pessoa.','Falar com cada programa vira trabalho do sistema. A pessoa define quantidades.','tes'],
+  ['Reconhecer em vez de lembrar','Mostrar opções é mais fácil do que exigir memória.','Contrato, saldo e mínimo ficam visíveis na hora de decidir.','rec'],
+  ['Confirmação com critério','Confirmar só o que tem impacto, dizendo a consequência.','A revisão mostra o antes e o depois, e o botão nomeia a ação.','conf']]],
+ ['Corrigir e repor',[
+  ['Controle e liberdade','A pessoa precisa de uma saída quando erra.','Desfazer no aviso e devolução ao saldo pelo histórico.','h'],
+  ['Tabelas orientadas a tarefas','Tabelas precisam apoiar buscar, comparar, editar um item e agir sobre itens.','A reposição abre em painel lateral, sem trocar de tela.','tab']]],
+ ['Em todas as telas',[
+  ['Visibilidade do estado do sistema','A pessoa precisa saber o que está acontecendo.','Cada unidade do estoque é desenhada, com o mínimo marcado.','h'],
+  ['Carga cognitiva','Esforço que não vem da tarefa em si deve ser cortado.','Menos trocas de sistema e menos controle paralelo em planilha.','cog'],
+  ['Lei de Jakob','Padrões conhecidos reduzem o aprendizado.','Menu lateral, tabelas e campos seguem convenções comuns de ferramentas de gestão.','jak']]]
+];
+$('#principles').innerHTML=MOM.map(function(m){return '<div class="moment"><h3>'+m[0]+'</h3><ul>'+m[1].map(function(p){return '<li><div><b>'+p[0]+'</b><span class="muted">'+p[1]+'</span><br>'+link(p[3])+'</div><div>'+p[2]+'</div></li>'}).join('')+'</ul></div>'}).join('');
+
+/* ---------- anotações por tela ---------- */
+var NOTES={
+ estoque:{pain:['Alerta no lugar errado e falta de visão do todo.',[3,4]],why:[
+   ['A tela abre pelo que precisa de ação, do mais urgente para o menos.','hick'],
+   ['O alerta fica na fila até ser resolvido. Não depende de um e-mail.','ind'],
+   ['Cada marca é uma unidade, e a linha vermelha é o mínimo. A situação também vem escrita.','h'],
+   ['Repor abre ao lado, sem sair da fila.','tab']],
+   req:[['R5','Programa que chega ao mínimo aparece na fila.'],['R6','Repor já vem preenchido.']]},
+ repor:{pain:['Voltar ao sistema do cliente para repor.',[1,3]],why:[
+   ['Programa, recompensa e quantidade sugerida chegam preenchidos e podem ser editados.','slips'],
+   ['Os números para decidir estão na mesma tela, e a barra mostra o resultado.','rec'],
+   ['Quando o saldo não cobre, a tela explica e leva ao próximo passo.','h']],
+   req:[['R4','Não repõe acima do saldo.'],['R6','Sugestão editável.']]},
+ entrada:{pain:['Cadastro repetido e custo só no Excel.',[1,4]],why:[
+   ['Duplicados e códigos fora do padrão aparecem antes de salvar, com o motivo.','slips'],
+   ['O botão diz quantos códigos vão entrar.','h'],
+   ['Os campos de nova recompensa só aparecem quando são necessários.','prog']],
+   req:[['R1','A recompensa é salva uma vez.'],['R2','Erros aparecem antes da entrada. Custo registrado no lote.']],proto:'No produto, a entrada também deve aceitar um arquivo de planilha (CSV).'},
+ distribuir:{pain:['Cadastro programa por programa e falta de cota.',[1]],why:[
+   ['O sistema fica com o trabalho de falar com cada programa.','tes'],
+   ['Contrato, estoque e mínimo ficam ao lado do campo. A parte laranja mostra o que vai chegar.','rec'],
+   ['Não dá para passar do saldo, e a revisão mostra o antes e o depois.','slips'],
+   ['A confirmação nomeia a ação em vez de perguntar “tem certeza?”.','conf']],
+   req:[['R3','Cota ou estoque compartilhado na mesma tela.'],['R4','Prévia e trava de saldo.'],['R11','Programa com pacote mantém a regra atual.']],proto:'A troca entre cota e compartilhado não pode ser confirmada aqui.'},
+ historico:{pain:['Falta de rastro de quem fez o quê.',[4]],why:[
+   ['Cada movimentação mostra o que, quanto, quem e quando.','h'],
+   ['Uma distribuição errada pode voltar ao saldo, se a integração permitir.','h']],
+   req:[['R9','Histórico completo.'],['R10','Devolver ao saldo (viabilidade a confirmar).']],proto:'A devolução aparece só nas ações feitas neste teste. No produto, valeria apenas para códigos não resgatados.'},
+ cliente:{pain:['Dois administradores no mesmo sistema.',[2]],why:[
+   ['A origem de cada recompensa fica escrita, e a da Soma não é editável pelo cliente.','h'],
+   ['Mostrar como leitura ou esconder é uma decisão em aberto.','h']],
+   req:[['R7','O administrador do cliente não edita o que a Soma administra.']],proto:'Tela ilustrativa, não é o sistema atual. O cliente pode ver como leitura, como aqui, ou não ver.'}
+};
+
+/* ---------- estado do conceito ---------- */
+var PROG=[['sv','Soma Vantagens'],['rc','Recicla Capital'],['pc','Programa C'],['pd','Programa D'],['pe','Programa E'],['pf','Programa F'],['pg','Programa G']];
+var PACOTE={id:'pg',usado:62,limite:100};
+function pname(id){return PROG.filter(function(p){return p[0]===id})[0][1]}
+function initial(){
+ return {
+  rewards:[
+   {id:'shopee',nome:'Cupom Shopee R$ 10',tipo:'Cupom comprado',custo:10,central:60,modo:'cota',q:{sv:[3,10,20],rc:[22,10,25],pc:[8,10,20],pd:[15,10,20],pe:[12,10,20],pf:[14,10,20]}},
+   {id:'alim',nome:'Cupom alimentação R$ 15',tipo:'Cupom comprado',custo:15,central:5,modo:'cota',q:{sv:[18,8,20],rc:[0,8,20]}},
+   {id:'laser',nome:'QR Espaço Laser',tipo:'Parceiro local',custo:0,central:25,modo:'compartilhado',pool:35,poolMin:20,part:['sv','rc','pc','pd','pe','pf']}
+  ],
+  codes:['SHOP-100001','SHOP-100002'],
+  hist:[
+   {quando:'26/11 16:10',tipo:'Distribuição',desc:'15 de Cupom Shopee R$ 10 para Programa D',quem:'Operação Soma'},
+   {quando:'26/11 15:52',tipo:'Entrada de lote',desc:'100 códigos de Cupom Shopee R$ 10 (R$ 10,00 cada)',quem:'Operação Soma'}
+  ]
+ };
+}
+var st=initial(),view='estoque',drawer=null,dialog=null,toast=null,toastT=null,sampleN=200000,lastDrawer=false;
+var form,dist;
+function resetForm(){form={reward:'shopee',nome:'',tipo:'Cupom comprado',custo:'10,00',validade:'',codes:'',saved:null}}
+function R(id){return st.rewards.filter(function(r){return r.id===id})[0]}
+function resetDist(id){var r=R(id||'shopee');dist={reward:r.id,modo:r.modo,qty:{},pool:'',part:(r.part||PROG.filter(function(p){return p[0]!==PACOTE.id}).map(function(p){return p[0]})).slice()}}
+resetForm();resetDist();
+function now(){var d=new Date();function z(n){return ('0'+n).slice(-2)}return z(d.getDate())+'/'+z(d.getMonth()+1)+' '+z(d.getHours())+':'+z(d.getMinutes())}
+function log(tipo,desc,undo){var h={quando:now(),tipo:tipo,desc:desc,quem:'Operação Soma',undo:undo||null};st.hist.unshift(h);return h}
+function alerts(){
+ var a=[];
+ st.rewards.forEach(function(r){
+  if(r.modo==='cota'){Object.keys(r.q).forEach(function(p){var v=r.q[p];if(v[1]&&v[0]<=v[1])a.push({r:r,p:p,disp:v[0],min:v[1],alvo:v[2]})})}
+  else if(r.pool<=r.poolMin)a.push({r:r,p:null,disp:r.pool,min:r.poolMin,alvo:r.poolMin*2});
+ });
+ return a.sort(function(x,y){return x.disp/x.min-y.disp/y.min});
+}
+function situacao(d,m){return d===0?'<span class="tag st t-bad">Zerado</span>':'<span class="tag st t-warn">'+(d<m?'Abaixo do mínimo':'No mínimo')+'</span>'}
+/* uma marca por unidade até 48; acima disso, barras proporcionais */
+function meter(disp,min,alvo,send){
+ send=send||0;var total=Math.max(alvo||0,disp+send,1),o='';
+ if(total<=48){for(var i=0;i<total;i++)o+='<i'+(i<disp?' class="a"':i<disp+send?' class="s"':'')+'></i>'}
+ else{o='<i class="a" style="flex-grow:'+disp+'"></i>'+(send?'<i class="s" style="flex-grow:'+send+'"></i>':'')+(total-disp-send>0?'<i style="flex-grow:'+(total-disp-send)+'"></i>':'')}
+ if(min)o+='<u style="left:calc('+Math.min(100,min/total*100)+'% - 1px)"></u>';
+ return '<div class="meter" role="img" aria-label="'+disp+' disponíveis'+(send?', mais '+send+' a enviar':'')+(min?', mínimo '+min:'')+(alvo?', alvo '+alvo:'')+'">'+o+'</div>';
+}
+/* aviso com "Desfazer" fica até a pessoa fechar; só aviso sem ação some sozinho */
+function showToast(msg,h){toast={msg:msg,h:h};clearTimeout(toastT);if(!(h&&h.undo))toastT=setTimeout(function(){toast=null;overlay()},12000);$('#status').textContent=msg}
+function undoMove(h){
+ if(!h||!h.undo)return;h.undo();h.undo=null;
+ log('Devolução ao saldo','Desfeito: '+h.desc);toast=null;showToast('Códigos devolvidos ao saldo da Central.');render();
+}
+
+/* ---------- telas ---------- */
+function vEstoque(){
+ var a=alerts();
+ var o='<h4>Estoque e alertas</h4><p class="sub">Veja quem precisa de reposição nos programas que a Soma administra.</p>';
+ o+='<div class="sect"><h5>Precisa de ação</h5>'+(a.length?'<span class="tag st t-bad">'+plural(a.length,'alerta','alertas')+'</span>':'')+'</div>';
+ if(!a.length)o+='<div class="msg good">Nenhum programa precisa de reposição. Novos alertas aparecem aqui.</div>';
+ else{o+='<div class="queue">';a.forEach(function(x,i){var nome=x.p?pname(x.p):'Estoque compartilhado';
+   o+='<article class="ticket"><div class="body"><div><strong>'+nome+'</strong><span class="rw">'+esc(x.r.nome)+'</span></div><div>'+meter(x.disp,x.min,x.alvo)+'<div class="mcap"><b>'+x.disp+'</b> '+(x.disp===1?'disponível':'disponíveis')+', mínimo '+x.min+' '+situacao(x.disp,x.min)+'</div></div></div><div class="stub"><button class="btn'+(i?'':' pri')+'" data-act="repor" data-r="'+x.r.id+'" data-p="'+(x.p||'')+'" aria-label="Repor '+esc(x.r.nome)+' em '+nome+'">Repor</button></div></article>'});
+  o+='</div>'}
+ o+='<div class="sect"><h5>Estoque por recompensa</h5></div><div class="box"><table><thead><tr><th>Recompensa</th><th>Divisão</th><th class="n">Saldo da Central</th><th class="n">Estoque nos programas</th><th><span class="sr">Ação</span></th></tr></thead><tbody>';
+ st.rewards.forEach(function(r){
+  var d=r.modo==='cota'?Object.keys(r.q).reduce(function(s,k){return s+r.q[k][0]},0):r.pool;
+  o+='<tr><td><strong>'+esc(r.nome)+'</strong><br><span class="muted small">'+r.tipo+'</span></td><td>'+(r.modo==='cota'?'Cota por programa':'Compartilhado')+'</td><td class="n"><strong>'+r.central+'</strong>'+(r.custo?'<br><span class="muted small num">R$ '+(r.central*r.custo).toLocaleString('pt-BR')+'</span>':'')+'</td><td class="n">'+d+'</td><td><button class="btn" data-act="dist" data-r="'+r.id+'" aria-label="Distribuir '+esc(r.nome)+'">Distribuir</button></td></tr>';
+ });
+ o+='</tbody></table></div><div class="box"><div class="sect" style="margin-bottom:8px"><h5>'+pname(PACOTE.id)+', pacote</h5><span class="tag t-mute">'+PACOTE.usado+' de '+PACOTE.limite+' usados</span></div>'+meter(PACOTE.usado,0,PACOTE.limite)+'<p class="help">O programa usa qualquer recompensa até chegar ao limite contratado.</p></div>';
+ return o;
+}
+function parseCodes(){
+ var seen={},ok=[],bad=[];
+ form.codes.split(/\n/).forEach(function(raw,i){
+  var c=raw.trim().toUpperCase();if(!c)return;
+  if(!/^[A-Z0-9-]{6,}$/.test(c))bad.push([i+1,c,'Use ao menos 6 letras, números ou hífen']);
+  else if(seen[c])bad.push([i+1,c,'Repetido nesta lista']);
+  else if(st.codes.indexOf(c)>-1)bad.push([i+1,c,'Já está no estoque']);
+  else{seen[c]=1;ok.push(c)}
+ });
+ return {ok:ok,bad:bad};
+}
+function costValue(){var t=String(form.custo).trim();if(!t)return null;var v=Number(t.replace(/\./g,'').replace(',','.'));return isNaN(v)?null:v}
+function entryStatus(){
+ var p=parseCodes(),miss=[];
+ if(form.reward==='new'&&!form.nome.trim())miss.push('dê um nome à recompensa');
+ if(costValue()===null||costValue()<0)miss.push('informe o custo unitário');
+ if(!p.ok.length)miss.push('adicione ao menos um código válido');
+ return {p:p,miss:miss};
+}
+function entryResult(){
+ var s=entryStatus(),p=s.p,o='';
+ if(form.codes.trim()){
+  o+='<div class="row" style="margin-top:12px"><span class="tag st t-good">'+plural(p.ok.length,'válido','válidos')+'</span>'+(p.bad.length?'<span class="tag st t-bad">'+plural(p.bad.length,'rejeitado','rejeitados')+'</span>':'')+'</div>';
+  if(p.bad.length)o+='<div class="msg bad">Estes códigos não vão entrar. Corrija a lista ou dê entrada só nos válidos.<ul class="codes">'+p.bad.map(function(b){return '<li>Linha '+b[0]+': <code>'+esc(b[1])+'</code>. '+b[2]+'.</li>'}).join('')+'</ul></div>';
+ }
+ o+='<div class="row" style="margin-top:16px"><button class="btn pri" data-act="save" '+(s.miss.length?'disabled':'')+'>'+(p.ok.length?'Dar entrada em '+plural(p.ok.length,'código','códigos'):'Dar entrada')+'</button>'+(s.miss.length?'<span class="small muted">Para continuar: '+s.miss.join(', ')+'.</span>':'')+'</div>';
+ return o;
+}
+function vEntrada(){
+ if(form.saved){var r=R(form.saved.id);
+  return '<h4>Entrada de lote</h4><p class="sub">Códigos adicionados.</p><div class="box"><div class="msg good" style="margin-top:0"><strong>'+plural(form.saved.n,'código entrou','códigos entraram')+' no saldo da Central.</strong> '+esc(r.nome)+' agora tem '+r.central+' disponíveis para distribuir.</div><div class="row"><button class="btn pri" data-act="dist" data-r="'+r.id+'">Distribuir agora</button><button class="btn" data-act="newentry">Dar outra entrada</button></div></div>'}
+ var o='<h4>Entrada de lote</h4><p class="sub">Cadastre a recompensa uma vez. A cada compra, adicione só os códigos.</p>';
+ o+='<div class="box"><div class="sect"><h5>1. Recompensa</h5></div><div class="two"><div><label class="l" for="f-reward">Qual recompensa?</label><select class="field" id="f-reward" data-f="reward">'+st.rewards.map(function(r){return '<option value="'+r.id+'"'+(form.reward===r.id?' selected':'')+'>'+esc(r.nome)+'</option>'}).join('')+'<option value="new"'+(form.reward==='new'?' selected':'')+'>+ Nova recompensa</option></select></div>';
+ o+='<div><label class="l" for="f-custo">Custo unitário (R$)</label><input class="field" id="f-custo" data-f="custo" inputmode="decimal" value="'+esc(form.custo)+'" aria-describedby="h-custo"><p class="help" id="h-custo">Use 0 quando o parceiro não cobra.</p></div>';
+ if(form.reward==='new')o+='<div><label class="l" for="f-nome">Nome da recompensa</label><input class="field" id="f-nome" data-f="nome" value="'+esc(form.nome)+'" placeholder="Ex.: Cupom parceiro R$ 20"></div><div><label class="l" for="f-tipo">Tipo</label><select class="field" id="f-tipo" data-f="tipo"><option'+(form.tipo==='Cupom comprado'?' selected':'')+'>Cupom comprado</option><option'+(form.tipo==='Parceiro local'?' selected':'')+'>Parceiro local</option></select></div>';
+ o+='<div><label class="l" for="f-val">Validade (opcional)</label><input class="field" type="date" id="f-val" data-f="validade" value="'+form.validade+'"></div></div></div>';
+ o+='<div class="box"><div class="sect"><h5>2. Códigos</h5><button class="btn" data-act="sample">Preencher com exemplo</button></div><label class="l" for="f-codes">Cole um código por linha</label><textarea class="field" id="f-codes" data-f="codes" spellcheck="false">'+esc(form.codes)+'</textarea><div id="entry-result">'+entryResult()+'</div></div>';
+ return o;
+}
+function distTotals(){
+ var r=R(dist.reward),tot=0,invalid=false;
+ var vals=dist.modo==='cota'?Object.keys(dist.qty).map(function(k){return dist.qty[k]}):[dist.pool];
+ vals.forEach(function(v){if(v===''||v===undefined)return;if(!/^\d+$/.test(String(v)))invalid=true;else tot+=Number(v)});
+ return {r:r,tot:tot,after:r.central-tot,invalid:invalid};
+}
+function distFoot(){
+ var t=distTotals(),why='';
+ if(t.invalid)why='Use apenas números inteiros, a partir de zero.';
+ else if(t.after<0)why='Faltam '+(-t.after)+' códigos no saldo da Central. Reduza as quantidades ou dê entrada em um novo lote.';
+ else if(!t.tot)why='Informe ao menos uma quantidade.';
+ else if(dist.modo==='compartilhado'&&!dist.part.length)why='Marque ao menos um programa.';
+ var hard=t.after<0||t.invalid;
+ var o='<div class="stat"><div><b>'+t.r.central+'</b><span>saldo da Central</span></div><div><b>'+t.tot+'</b><span>a distribuir</span></div><div'+(t.after<0?' class="neg"':'')+'><b>'+t.after+'</b><span>saldo depois</span></div></div>';
+ if(why&&hard)o+='<div class="msg bad" role="alert">'+why+(t.after<0?'<br><button class="btn" style="margin-top:8px" data-act="toentry" data-r="'+t.r.id+'">Dar entrada em um lote</button>':'')+'</div>';
+ o+='<div class="row" style="margin-top:16px"><button class="btn pri" data-act="review" '+(why?'disabled':'')+'>Revisar distribuição</button>'+(why&&!hard?'<span class="small muted">'+why+'</span>':'')+'</div>';
+ return o;
+}
+function rowMeter(k){
+ var r=R(dist.reward),v=r.q[k]||[0,0,0],raw=dist.qty[k],s=/^\d+$/.test(raw||'')?+raw:0;
+ return meter(v[0],v[1],v[2],s)+'<div class="mcap"><b>'+v[0]+'</b>'+(s?' + '+s+' = <b>'+(v[0]+s)+'</b>':' disponíveis')+(v[1]?', mínimo '+v[1]+', alvo '+v[2]:', sem regra de mínimo')+'</div>';
+}
+function vDistribuir(){
+ var r=R(dist.reward);
+ var o='<h4>Distribuir</h4><p class="sub">Defina quanto cada programa recebe.</p><div class="box"><div class="two"><div><label class="l" for="d-reward">Recompensa</label><select class="field" id="d-reward" data-d="reward">'+st.rewards.map(function(x){return '<option value="'+x.id+'"'+(x.id===r.id?' selected':'')+'>'+esc(x.nome)+'</option>'}).join('')+'</select></div><div><span class="l" id="lbl-modo">Divisão do estoque</span><div class="seg" role="group" aria-labelledby="lbl-modo"><button data-act="modo" data-m="cota" aria-pressed="'+(dist.modo==='cota')+'">Cota</button><button data-act="modo" data-m="compartilhado" aria-pressed="'+(dist.modo==='compartilhado')+'">Compartilhado</button></div></div></div>';
+ if(dist.modo!==r.modo)o+='<div class="msg warn">Esta recompensa usa '+(r.modo==='cota'?'cota por programa':'estoque compartilhado')+'. A troca depende de uma regra de migração ainda não definida.</div>';
+ o+='</div>';
+ if(dist.modo!==r.modo)return o+'<div class="box"><button class="btn" data-act="modo" data-m="'+r.modo+'">Manter '+(r.modo==='cota'?'cota por programa':'estoque compartilhado')+'</button></div>';
+ if(dist.modo==='cota'){
+  o+='<div class="box"><div class="sect"><h5>Quantidade por programa</h5><div class="row"><button class="btn" data-act="suggest">Sugerir quantidades</button><button class="btn flat" data-act="clear">Limpar</button></div></div><p class="help" style="margin:0 0 8px">A sugestão leva cada programa até o alvo, a quantidade ideal. Começa pelo mais urgente e não passa do saldo.</p><table><thead><tr><th>Programa</th><th style="width:48%">Estoque do programa</th><th>Quantidade</th></tr></thead><tbody>';
+  PROG.forEach(function(p){
+   if(p[0]===PACOTE.id){o+='<tr><td><strong>'+p[1]+'</strong><br><span class="tag t-mute">Pacote</span></td><td colspan="2"><span class="small muted">Não usa cota. Segue o limite do pacote: '+PACOTE.usado+' de '+PACOTE.limite+' usados.</span></td></tr>';return}
+   o+='<tr><td><strong>'+p[1]+'</strong><br><span class="muted small">Gestão</span></td><td id="m-'+p[0]+'">'+rowMeter(p[0])+'</td><td><input class="field qty" inputmode="numeric" aria-label="Quantidade para '+p[1]+'" id="q-'+p[0]+'" data-q="'+p[0]+'" value="'+esc(dist.qty[p[0]]===undefined?'':dist.qty[p[0]])+'" placeholder="0"></td></tr>';
+  });
+  o+='</tbody></table></div>';
+ }else{
+  o+='<div class="box"><div class="sect"><h5>Estoque compartilhado</h5></div><p class="help" style="margin:0">Os programas marcados usam o mesmo estoque. Quem resgata primeiro consome. Disponível agora: '+r.pool+'.</p><div class="row" style="margin:12px 0;gap:4px 24px">'+PROG.filter(function(p){return p[0]!==PACOTE.id}).map(function(p){return '<label class="row small" style="min-height:44px"><input type="checkbox" style="width:20px;height:20px;accent-color:var(--text-primary)" data-part="'+p[0]+'"'+(dist.part.indexOf(p[0])>-1?' checked':'')+'> '+p[1]+'</label>'}).join('')+'</div><label class="l" for="d-pool">Quantidade a adicionar</label><input class="field qty" id="d-pool" data-d="pool" inputmode="numeric" placeholder="0" value="'+esc(dist.pool)+'"></div>';
+ }
+ return o+'<div class="box" id="dist-foot">'+distFoot()+'</div>';
+}
+function vHistorico(){
+ var o='<h4>Histórico</h4><p class="sub">Veja quem fez o quê, quando e quanto.</p><div class="box"><table><thead><tr><th>Quando</th><th>Ação</th><th>Detalhe</th><th>Quem</th><th><span class="sr">Correção</span></th></tr></thead><tbody>';
+ st.hist.forEach(function(h,i){o+='<tr><td class="num">'+h.quando+'</td><td><strong>'+h.tipo+'</strong></td><td>'+esc(h.desc)+'</td><td>'+h.quem+'</td><td>'+(h.undo?'<button class="btn" data-act="undo" data-i="'+i+'">Devolver ao saldo</button>':'')+'</td></tr>'});
+ return o+'</tbody></table></div>';
+}
+function vCliente(){
+ return '<h4>Visão do cliente</h4><p class="sub">Como o administrador do programa veria as recompensas. <span class="tag st t-warn wait">Decisão em aberto</span></p><div class="box"><table><thead><tr><th>Recompensa</th><th>Quem administra</th><th><span class="sr">Ação</span></th></tr></thead><tbody><tr><td><strong>Brinde da loja parceira do cliente</strong></td><td><span class="tag t-mute">Cliente</span></td><td><button class="btn" data-act="cedit">Editar</button></td></tr><tr><td><strong>Cupom Shopee R$ 10</strong></td><td><span class="tag t-ink">Administrada pela Soma</span></td><td><span class="small muted">Somente leitura</span></td></tr><tr><td><strong>Cupom alimentação R$ 15</strong></td><td><span class="tag t-ink">Administrada pela Soma</span></td><td><span class="small muted">Somente leitura</span></td></tr></tbody></table></div>';
+}
+function reporState(){var r=R(drawer.r),v=drawer.p?r.q[drawer.p]:[r.pool,r.poolMin,r.poolMin*2],q=drawer.qty,valid=/^\d+$/.test(q)&&+q>0;return {r:r,v:v,q:q,valid:valid,over:valid&&+q>r.central}}
+function reporMeter(){var s=reporState(),n=s.valid&&!s.over?+s.q:0;return meter(s.v[0],s.v[1],s.v[2],n)+'<div class="mcap"><b>'+s.v[0]+'</b>'+(n?' + '+n+' = <b>'+(s.v[0]+n)+'</b>':' disponíveis')+', mínimo '+s.v[1]+', alvo '+s.v[2]+'</div>'}
+function reporFoot(){
+ var s=reporState(),o='';
+ if(s.over)o+='<div class="msg bad" role="alert">'+(s.r.central?'Use no máximo '+s.r.central+', o saldo da Central.':'O saldo da Central está zerado. Dê entrada em um novo lote.')+'</div>';
+ else if(s.valid)o+='<p class="help">Saldo da Central depois: <strong>'+(s.r.central-+s.q)+'</strong></p>';
+ else if(s.q!=='')o+='<div class="msg bad" role="alert">Informe um número inteiro maior que zero.</div>';
+ return o+'<div class="row" style="margin-top:16px"><button class="btn pri" data-act="dorepor" '+(s.valid&&!s.over?'':'disabled')+'>'+(s.valid&&!s.over?'Repor '+plural(+s.q,'código','códigos'):'Repor')+'</button><button class="btn" data-act="toentry" data-r="'+s.r.id+'">Dar entrada em um lote</button></div>';
+}
+function vRepor(){
+ if(!drawer)return '';
+ var s=reporState(),r=s.r,need=s.v[2]-s.v[0];
+ var o='<div class="drawer'+(lastDrawer?'':' enter')+'" role="dialog" aria-label="Repor estoque"><div class="sect"><h4 style="font-size:18px">Repor estoque</h4><button class="btn" data-act="close">Repor depois</button></div><p style="font-weight:600">'+(drawer.p?pname(drawer.p):'Estoque compartilhado')+'</p><p class="small muted" style="margin-bottom:16px">'+esc(r.nome)+'. Saldo da Central: <strong>'+r.central+'</strong></p><div id="r-meter">'+reporMeter()+'</div>';
+ if(r.central<need)o+='<div class="msg warn">O saldo não chega ao alvo de '+s.v[2]+'. '+(r.central?'Reponha uma parte agora ou dê entrada em um novo lote.':'Dê entrada em um novo lote para repor.')+'</div>';
+ return o+'<div style="margin-top:24px"><label class="l" for="r-qty">Quantidade</label><input class="field'+(s.over?' err':'')+'" id="r-qty" data-rq="1" inputmode="numeric" value="'+esc(s.q)+'" aria-describedby="h-rq"><p class="help" id="h-rq">Sugestão: o que falta para o alvo, até o limite do saldo.</p></div><div id="r-foot">'+reporFoot()+'</div></div>';
+}
+function vDialog(){
+ if(!dialog)return '';
+ var t=distTotals(),lines;
+ if(dist.modo==='cota')lines=Object.keys(dist.qty).filter(function(k){return +dist.qty[k]>0}).map(function(k){var b=(t.r.q[k]||[0])[0];return '<div class="line"><span>'+pname(k)+'</span><span class="num">'+b+' → <strong>'+(b+ +dist.qty[k])+'</strong></span></div>'}).join('');
+ else lines='<div class="line"><span>Compartilhado entre '+plural(dist.part.length,'programa','programas')+'</span><span class="num">'+t.r.pool+' → <strong>'+(t.r.pool+t.tot)+'</strong></span></div>';
+ return '<div class="veil"><div class="receipt" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t"><div class="head"><h4 id="dlg-t" style="font-size:18px">Revisar distribuição</h4><p class="small muted" style="margin-bottom:8px">'+esc(t.r.nome)+'</p>'+lines+'</div><div class="tear"><p class="small" style="margin-bottom:12px">Saldo da Central: '+t.r.central+' → <strong>'+t.after+'</strong></p><div class="row"><button class="btn pri" data-act="confirm">Distribuir '+plural(t.tot,'código','códigos')+'</button><button class="btn" data-act="close">Voltar e ajustar</button></div></div></div></div>';
+}
+function notes(){
+ var n=NOTES[drawer?'repor':view];
+ $('#notes').innerHTML='<section><h3>Dor que resolve</h3><p class="small">'+n.pain[0]+'</p><div class="row" style="margin-top:8px">'+n.pain[1].map(function(i){return '<span class="stamp sm" aria-label="Dor '+i+'">'+i+'</span>'}).join('')+'</div></section><section><h3>Por que assim</h3><ul>'+n.why.map(function(w){return '<li>'+w[0]+'<br>'+link(w[1])+'</li>'}).join('')+'</ul></section><section><h3>Requisitos do PRD</h3><ul>'+n.req.map(function(q){return '<li><button type="button" class="rid" data-req="'+q[0]+'" aria-label="Ver '+q[0]+' no PRD">'+q[0]+'</button> '+q[1]+'</li>'}).join('')+'</ul></section>'+(n.proto?'<section><h3>Sobre o protótipo</h3><p class="small">'+n.proto+'</p></section>':'')+'<section><p class="small muted">Em todas as telas, o acesso é por perfil: quem tem permissão entra sem pedir ativação (R8, dor 5).</p></section>';
+}
+function overlay(){
+ var focusId=document.activeElement&&document.activeElement.id;
+ var o=vRepor()+vDialog();lastDrawer=!!drawer;
+ if(toast)o+='<div class="toast'+(toast.h===undefined&&/protótipo|zerado/i.test(toast.msg)?' info':'')+'"><span>'+esc(toast.msg)+'</span>'+(toast.h&&toast.h.undo?'<button data-act="toastundo">Desfazer</button>':'')+'<button data-act="toastx">Fechar</button></div>';
+ $('#overlay').innerHTML=o;
+ $('#main').inert=!!dialog;$('.side').inert=!!dialog;
+ $('#main').classList.toggle('with-toast',!!toast);
+ if(focusId){var f=document.getElementById(focusId);if(f&&$('#overlay').contains(f))f.focus({preventScroll:true})}
+}
+var lastView=null;
+/* a tela é redesenhada a cada ação: devolve o foco ao mesmo controle ou ao título */
+function focusKey(el){
+ if(!el)return null;if(el.id)return '#'+el.id;
+ var a=el.getAttribute('data-act');if(!a)return null;
+ return '#main [data-act="'+a+'"]'+['data-m','data-r','data-p','data-i'].map(function(k){return el.hasAttribute(k)?'['+k+'="'+el.getAttribute(k)+'"]':''}).join('');
+}
+function focusTitle(){var h=$('#main h4');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+function render(){
+ var act=document.activeElement,had=$('#main').contains(act)||$('#overlay').contains(act),key=$('#main').contains(act)?focusKey(act):null,same=view===lastView;
+ var V={estoque:vEstoque,entrada:vEntrada,distribuir:vDistribuir,historico:vHistorico,cliente:vCliente};
+ $('#main').innerHTML=V[view]();
+ all('#main table').forEach(function(tb){var hs=[].map.call(tb.querySelectorAll('th'),function(h){return h.querySelector('.sr')?'':h.textContent});[].forEach.call(tb.querySelectorAll('tbody tr'),function(tr){[].forEach.call(tr.children,function(td,i){if(hs[i]&&!td.hasAttribute('colspan'))td.setAttribute('data-l',hs[i])})})});
+ all('.side .nav').forEach(function(b){var on=b.getAttribute('data-go')===view;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ all('.route [data-go]').forEach(function(b){if(b.getAttribute('data-go')===view)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ overlay();notes();
+ if(had){var t=key&&same?$(key):null;if(t&&!t.disabled)t.focus({preventScroll:true});else focusTitle()}
+ lastView=view;
+}
+function go(v){if(v==='entrada'&&form.saved)resetForm();view=v;drawer=null;dialog=null;render()}
+var opener=null;
+function closeLayers(){drawer=null;dialog=null;overlay();notes();if(opener){var el=$(opener);if(el)el.focus({preventScroll:true});opener=null}}
+
+$('#v-conceito').addEventListener('click',function(ev){
+ var g=ev.target.closest('[data-go]');if(g){go(g.getAttribute('data-go'));return}
+ if(ev.target.closest('#reset')){st=initial();resetForm();resetDist();toast=null;go('estoque');return}
+ var b=ev.target.closest('[data-act]');if(!b||b.disabled)return;
+ var a=b.getAttribute('data-act'),rid=b.getAttribute('data-r');
+ if(a==='repor'){opener='[data-act="repor"][data-r="'+rid+'"][data-p="'+(b.getAttribute('data-p')||'')+'"]';var r=R(rid),p=b.getAttribute('data-p')||null;var v=p?r.q[p]:[r.pool,r.poolMin,r.poolMin*2];drawer={r:rid,p:p,qty:String(Math.max(0,Math.min(v[2]-v[0],r.central))||'')};overlay();notes();var f=$('#r-qty');if(f)f.focus({preventScroll:true})}
+ else if(a==='close')closeLayers();
+ else if(a==='dist'){resetDist(rid);go('distribuir')}
+ else if(a==='toentry'){resetForm();form.reward=rid;form.custo=R(rid).custo.toFixed(2).replace('.',',');go('entrada')}
+ else if(a==='newentry'){resetForm();render()}
+ else if(a==='sample'){sampleN+=100;var L=[];for(var i=0;i<12;i++)L.push('EXEMPLO-'+(sampleN+i));L.push(L[2]);L.push('AB12');form.codes=L.join('\n');render()}
+ else if(a==='save'){var s=entryStatus();if(s.miss.length)return;var rw;
+   if(form.reward==='new'){rw={id:'n'+Date.now(),nome:form.nome.trim(),tipo:form.tipo,custo:costValue(),central:0,modo:'cota',q:{}};st.rewards.push(rw)}else{rw=R(form.reward);rw.custo=costValue()}
+   rw.central+=s.p.ok.length;st.codes=st.codes.concat(s.p.ok);log('Entrada de lote',plural(s.p.ok.length,'código','códigos')+' de '+rw.nome+' (R$ '+costValue().toFixed(2).replace('.',',')+' cada)');form.saved={id:rw.id,n:s.p.ok.length};render()}
+ else if(a==='modo'){dist.modo=b.getAttribute('data-m');render()}
+ else if(a==='suggest'){var rr=R(dist.reward),left=rr.central;dist.qty={};Object.keys(rr.q).sort(function(x,y){return rr.q[x][0]/(rr.q[x][1]||1)-rr.q[y][0]/(rr.q[y][1]||1)}).forEach(function(k){var n=Math.max(0,Math.min(rr.q[k][2]-rr.q[k][0],left));if(n){dist.qty[k]=String(n);left-=n}});render();if(!Object.keys(dist.qty).length){showToast(rr.central?'Nada a sugerir: todos estão no alvo ou sem regra definida.':'O saldo da Central está zerado. Não há o que sugerir.');overlay()}}
+ else if(a==='clear'){dist.qty={};render()}
+ else if(a==='review'){opener='[data-act="review"]';dialog=true;overlay();var c1=$('#overlay [data-act="close"]');if(c1)c1.focus({preventScroll:true})}
+ else if(a==='confirm'){var t=distTotals();if(t.after<0||!t.tot)return;var rw2=t.r,h;
+   if(dist.modo==='cota'){var snap={};Object.keys(dist.qty).forEach(function(k){var n=+dist.qty[k];if(!n)return;snap[k]=n;if(!rw2.q[k])rw2.q[k]=[0,0,0];rw2.q[k][0]+=n});
+     var names=Object.keys(snap);h=log('Distribuição',t.tot+' de '+rw2.nome+' para '+(names.length===1?pname(names[0]):names.length+' programas'),function(){rw2.central+=t.tot;names.forEach(function(k){rw2.q[k][0]-=snap[k]})})}
+   else{var before=rw2.part.slice();rw2.pool+=t.tot;rw2.part=dist.part.slice();h=log('Distribuição',t.tot+' de '+rw2.nome+' no estoque compartilhado',function(){rw2.central+=t.tot;rw2.pool-=t.tot;rw2.part=before})}
+   rw2.central-=t.tot;resetDist(rw2.id);view='estoque';dialog=null;showToast(plural(t.tot,'código distribuído','códigos distribuídos')+'.',h);render()}
+ else if(a==='dorepor'){var r3=R(drawer.r),q=+drawer.qty,p3=drawer.p;if(!q||q>r3.central)return;r3.central-=q;if(p3)r3.q[p3][0]+=q;else r3.pool+=q;
+   var h3=log('Reposição',q+' de '+r3.nome+' para '+(p3?pname(p3):'o estoque compartilhado'),function(){r3.central+=q;if(p3)r3.q[p3][0]-=q;else r3.pool-=q});drawer=null;showToast('Reposição feita: '+plural(q,'código','códigos')+'.',h3);render()}
+ else if(a==='undo')undoMove(st.hist[+b.getAttribute('data-i')]);
+ else if(a==='toastundo')undoMove(toast&&toast.h);
+ else if(a==='toastx'){toast=null;overlay();focusTitle()}
+ else if(a==='cedit'){showToast('Neste protótipo, só as telas da Soma funcionam.');overlay()}
+});
+$('#v-conceito').addEventListener('input',function(ev){
+ var t=ev.target;
+ if(t.hasAttribute('data-f')&&t.tagName!=='SELECT'){form[t.getAttribute('data-f')]=t.value;var er=$('#entry-result');if(er)er.innerHTML=entryResult()}
+ else if(t.hasAttribute('data-q')){var k=t.getAttribute('data-q');dist.qty[k]=t.value.trim();$('#m-'+k).innerHTML=rowMeter(k);$('#dist-foot').innerHTML=distFoot()}
+ else if(t.getAttribute('data-d')==='pool'){dist.pool=t.value.trim();$('#dist-foot').innerHTML=distFoot()}
+ else if(t.hasAttribute('data-rq')){drawer.qty=t.value.trim();t.classList.toggle('err',reporState().over);$('#r-meter').innerHTML=reporMeter();$('#r-foot').innerHTML=reporFoot()}
+});
+$('#v-conceito').addEventListener('change',function(ev){
+ var t=ev.target;
+ if(t.tagName==='SELECT'&&t.hasAttribute('data-f')){var k=t.getAttribute('data-f');form[k]=t.value;if(k==='reward'){var r=R(t.value);form.custo=r?r.custo.toFixed(2).replace('.',','):''}render()}
+ else if(t.getAttribute('data-d')==='reward'){resetDist(t.value);render()}
+ else if(t.hasAttribute('data-part')){var p=t.getAttribute('data-part'),i=dist.part.indexOf(p);if(t.checked&&i<0)dist.part.push(p);if(!t.checked&&i>-1)dist.part.splice(i,1);$('#dist-foot').innerHTML=distFoot()}
+});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&(drawer||dialog))closeLayers();
+ if(e.key==='Tab'&&dialog){var f=all('.receipt button');if(!f.length)return;var i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}
+});
+
+/* ---------- abas ---------- */
+var TABS=['prd','hoje','futuro','conceito','porque'];
+function route(){
+ var h=(location.hash||'').slice(1);if(TABS.indexOf(h)<0)h='prd';
+ TABS.forEach(function(t){document.getElementById('v-'+t).classList.toggle('on',t===h)});
+ all('.tabs a').forEach(function(a){if(a.getAttribute('href')==='#'+h){a.setAttribute('aria-current','page');var n=a.parentNode;n.scrollLeft=Math.max(0,a.offsetLeft-n.offsetLeft-24)}else a.removeAttribute('aria-current')});
+ if(h==='hoje')count();if(h==='prd')draw();
+}
+var after=null;
+function show(tab,then){after=then||null;if(location.hash==='#'+tab){route();flush()}else location.hash=tab}
+function flush(){if(after){var fn=after;after=null;fn()}}
+window.addEventListener('hashchange',function(){if(location.hash==='#conteudo')return;route();window.scrollTo(0,0);flush()});
+$('.skip').addEventListener('click',function(e){e.preventDefault();$('#conteudo').focus()});
+/* ligação nos dois sentidos: requisito do PRD <-> tela do conceito */
+$('#v-prd').addEventListener('click',function(e){var a=e.target.closest('[data-see]');if(!a)return;e.preventDefault();var v=a.getAttribute('data-see');go(v);show('conceito',function(){$('#app').scrollIntoView({block:'start'})})});
+$('#notes').addEventListener('click',function(e){var b=e.target.closest('[data-req]');if(!b)return;var id='req-'+b.getAttribute('data-req');show('prd',function(){var tr=document.getElementById(id);if(!tr)return;all('#v-prd tr.hit').forEach(function(x){x.classList.remove('hit')});tr.classList.add('hit');tr.setAttribute('tabindex','-1');tr.scrollIntoView({block:'center'});tr.focus({preventScroll:true})})});
+/* PRD */
+/* carimbos nas dores dos requisitos */
+[].forEach.call(document.querySelectorAll('td[data-p]'),function(td){
+  var t=td.textContent;td.innerHTML='<span class="pains">'+td.getAttribute('data-p').split(',').map(function(n){return '<span class="stamp sm" aria-label="Dor '+n+'">'+n+'</span>'}).join('')+'</span><span class="small">'+t+'</span>';
+});
+[].forEach.call(document.querySelectorAll('.reqs table'),function(tb){
+  var hs=[].map.call(tb.querySelectorAll('th'),function(h){return h.textContent});
+  [].forEach.call(tb.querySelectorAll('tbody tr'),function(tr){[].forEach.call(tr.children,function(td,i){if(i>1)td.setAttribute('data-l',hs[i])})});
+});
+/* índice: dentro do artifact, âncoras rolam sem trocar a página */
+[].forEach.call(document.querySelectorAll('.index a'),function(a){a.addEventListener('click',function(e){var s=document.querySelector(a.getAttribute('href'));if(s){e.preventDefault();s.scrollIntoView({block:'start'})}})});
+/* escala: mesmo tamanho de célula nas três matrizes */
+var mob=null;
+function draw(){
+  var narrow=window.innerWidth<600;if(narrow===mob)return;mob=narrow;
+  var P=6,C=4.6,W=600,y=0,o='',fs=narrow?24:14,head=fs+12;
+  [[7,'70'],[20,'200'],[100,'1.000']].forEach(function(r){
+    o+='<text x="0" y="'+(y+fs)+'" font-size="'+fs+'" fill="#21344E"><tspan font-weight="700">'+r[1]+' cadastros</tspan><tspan fill="#5C7089"> com '+r[0]+' programas</tspan></text>';
+    y+=head;
+    var d='';for(var c=0;c<r[0];c++)for(var k=0;k<10;k++)d+='M'+(c*P)+' '+(y+k*P)+'h'+C+'v'+C+'h-'+C+'z';
+    o+='<path d="'+d+'" fill="#9B1C1C"/>';
+    y+=10*P+24;
+  });
+  document.getElementById('scale').innerHTML='<svg viewBox="0 0 '+W+' '+(y-24)+'" role="img" aria-label="Para 10 recompensas diferentes: 70 cadastros com 7 programas, 200 com 20 e 1.000 com 100">'+o+'</svg>';
+}
+window.addEventListener('resize',draw);draw();
+route();count();render();
+})();
+</script>
+
+</body>
+</html>
