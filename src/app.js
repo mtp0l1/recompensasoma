@@ -275,19 +275,21 @@ var NOTES = {
   cliente: { pain: ['Dois administradores.', [2]], req: ['R7'], proto: 'Tela ilustrativa. O cliente pode ver como leitura ou não ver.', why: [['A origem de cada recompensa fica escrita.', 'h10']] }
 };
 
+/* o que a pessoa fez no teste fica guardado no App: trocar de aba principal não reinicia; recarregar a página, sim */
+function useKept(keep, key, init) { var s = useState(function () { return key in keep ? keep[key] : init(); }); keep[key] = s[0]; return s; }
 function Concept(props) {
-  var store = useRef(null); if (!store.current) store.current = initial();
-  var st = store.current, bumpS = useState(0), bump = function () { bumpS[1](function (v) { return v + 1; }); };
+  var keep = props.keep; if (!keep.data) keep.data = initial();
+  var st = keep.data, bumpS = useState(0), bump = function () { bumpS[1](function (v) { return v + 1; }); };
   var view = props.view, setView = props.setView;
   var fb = useState(null), feedback = fb[0], setFeedback = fb[1];
   var dr = useState(null), drawer = dr[0], setDrawer = dr[1];
   var dg = useState(false), dialog = dg[0], setDialog = dg[1];
   function blankForm(rid) { var r = rid && st.rewards.filter(function (x) { return x.id === rid; })[0]; return { reward: rid || 'shopee', nome: '', tipo: 'Cupom comprado', custo: r ? r.custo.toFixed(2).replace('.', ',') : '10,00', validade: '', codes: '', saved: null }; }
-  var fm = useState(function () { return blankForm(); }), form = fm[0], setFormRaw = fm[1];
+  var fm = useKept(keep, 'form', function () { return blankForm(); }), form = fm[0], setFormRaw = fm[1];
   function setForm(patch) { setFormRaw(function (f) { return Object.assign({}, f, patch); }); }
   function R(id) { return st.rewards.filter(function (r) { return r.id === id; })[0]; }
   function blankDist(id) { var r = R(id || 'shopee'); return { reward: r.id, modo: r.modo, qty: {}, pool: '', part: (r.part || managed()).slice() }; }
-  var ds = useState(function () { return blankDist(); }), dist = ds[0], setDistRaw = ds[1];
+  var ds = useKept(keep, 'dist', function () { return blankDist(); }), dist = ds[0], setDistRaw = ds[1];
   function setDist(patch) { setDistRaw(function (d) { return Object.assign({}, d, patch); }); }
   var titleRef = useRef(null), opener = useRef(null), wantTitle = useRef(false);
   /* se o controle que tinha o foco saiu da tela, o foco vai para o título */
@@ -469,7 +471,7 @@ function Concept(props) {
   var SCREENS = { estoque: vEstoque, entrada: vEntrada, distribuir: vDistribuir, historico: vHistorico, cliente: vCliente };
   var n = NOTES[drawer ? 'repor' : view];
   return h('div', null,
-    h('section', null, H2('Teste a Central'), h('div', { className: 'row between' }, P('Dados de exemplo.'), h(Button, { hierarchy: 'quiet', size: 'compact', onClick: function () { store.current = initial(); setFormRaw(blankForm()); setDistRaw({ reward: 'shopee', modo: 'cota', qty: {}, pool: '', part: managed() }); setFeedback(null); setDrawer(null); setDialog(false); setView('estoque'); bump(); } }, 'Reiniciar exemplo'))),
+    h('section', null, H2('Teste a Central'), h('div', { className: 'row between' }, P('Dados de exemplo.'), h(Button, { hierarchy: 'quiet', size: 'compact', onClick: function () { keep.data = initial(); setFormRaw(blankForm()); setDistRaw({ reward: 'shopee', modo: 'cota', qty: {}, pool: '', part: managed() }); setFeedback(null); setDrawer(null); setDialog(false); setView('estoque'); bump(); } }, 'Reiniciar exemplo'))),
     h('div', { className: 'concept' },
       h('div', { className: 'app' },
         h(PillTabs, { className: 'appnav', label: 'Telas da Central', value: view, onChange: go, items: VIEWS.map(function (v) { return { id: v[0], label: v[1] }; }) },
@@ -503,7 +505,7 @@ var TABS = [['prd', 'Proposta (PRD)'], ['hoje', 'Como é hoje'], ['futuro', 'Com
 function fromHash() { var k = (location.hash || '').slice(1); return TABS.some(function (t) { return t[0] === k; }) ? k : 'prd'; }
 function App() {
   var t = useState(fromHash), tab = t[0], setTab = t[1];
-  var cv = useState('estoque'), hit = useState(null), after = useRef(null);
+  var cv = useState('estoque'), hit = useState(null), after = useRef(null), keep = useRef({}).current;
   useEffect(function () { function on() { setTab(fromHash()); window.scrollTo(0, 0); } window.addEventListener('hashchange', on); return function () { window.removeEventListener('hashchange', on); }; }, []);
   useEffect(function () {
     if (after.current) { var fn = after.current; after.current = null; setTimeout(fn, 60); }
@@ -515,7 +517,7 @@ function App() {
   var next = { prd: ['hoje', 'A seguir: como é hoje'], hoje: ['futuro', 'A seguir: como deve ser'], futuro: ['conceito', 'A seguir: testar o conceito'], conceito: ['porque', 'A seguir: por que assim'] }[tab];
   var body = tab === 'prd' ? h(Prd, { hit: hit[0], onSee: function (view) { cv[1](view); show('conceito', function () { var el = document.querySelector('.app'); el.scrollIntoView({ block: 'start' }); var tt = el.querySelector('.screen-h'); if (tt) tt.focus({ preventScroll: true }); }); } })
     : tab === 'hoje' ? h(Today) : tab === 'futuro' ? h(Future)
-    : tab === 'conceito' ? h(Concept, { view: cv[0], setView: cv[1], onReq: function (id) { hit[1](id); show('prd', focusEl('req-' + id, 'center')); } })
+    : tab === 'conceito' ? h(Concept, { keep: keep, view: cv[0], setView: cv[1], onReq: function (id) { hit[1](id); show('prd', focusEl('req-' + id, 'center')); } })
     : h(Why, { onQuestions: function () { show('prd', focusEl('perguntas')); } });
   return h(F, null,
     h('a', { href: '#conteudo', className: 'skip label', onClick: function (e) { e.preventDefault(); document.getElementById('conteudo').focus(); } }, 'Pular para o conteúdo'),
