@@ -322,6 +322,17 @@ h1.h2{font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
 
 /* ===== Campana: componentes ===== */
 :root{--ease:cubic-bezier(.23,1,.32,1);--ico-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");--ico-x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m15 9-6 6'/%3E%3Cpath d='m9 9 6 6'/%3E%3C/svg%3E");--ico-alert:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");--ico-clock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");--ico-info:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");}
+.main h4+*:not(.sub){margin-top:20px}
+/* conteúdo sob demanda */
+.more summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:14px;font-weight:600;color:var(--text-link);text-decoration:underline;text-underline-offset:3px}
+#v-prd .more{margin-top:16px}
+.legend-pains{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0 0;padding:0;list-style:none;font-size:14px}
+.legend-pains li{display:flex;align-items:center;gap:8px}
+.slim table{min-width:0}
+.notes .more ul{margin-top:4px}
+.moment li{grid-template-columns:minmax(0,4fr) minmax(0,7fr)!important}
+.moment li a{align-self:start}
+@media(max-width:860px){.moment li{grid-template-columns:minmax(0,1fr)!important}}
 /* abre espaço para o aviso não cobrir o botão principal */
 .main.with-toast{padding-bottom:96px}
 @media(max-width:760px){.main.with-toast{padding-bottom:144px}}
@@ -443,8 +454,9 @@ textarea.field{font:400 14px/24px var(--font-sans)}
   #v-prd .terms dt,#v-prd .terms dd{font-size:12px}#v-prd .terms div{padding:6px 0}#v-prd .terms{grid-template-columns:repeat(2,minmax(0,1fr))}
   #v-prd .principle{break-after:avoid}
   #v-prd #proposta{break-before:page}
-  #v-prd .journey{break-inside:avoid}
-  #v-prd #requisitos,#v-prd #tech{break-before:page}
+  #v-prd .journey,#v-prd .more{break-inside:avoid}
+  #v-prd article>section{margin-bottom:16px}#v-prd .list li{margin-bottom:3px}#v-prd article h3{margin:14px 0 6px}
+  #v-prd .more summary{text-decoration:none;color:var(--text-primary)}#v-prd .more::details-content{content-visibility:visible;display:block}
   #v-prd .small,#v-prd figcaption,#v-prd .steps small,#v-prd .phases p,footer p{font-size:12px}
   #v-prd .steps li{padding-bottom:10px}#v-prd .steps b{line-height:20px}#v-prd .steps i{width:24px;height:24px;font-size:12px}#v-prd .steps li{grid-template-columns:24px minmax(0,1fr) auto}#v-prd .steps li:not(:last-child)::before{left:11px;top:24px}
   #v-prd .scale{padding:16px}#v-prd .scale svg{width:80%}
@@ -456,7 +468,7 @@ textarea.field{font:400 14px/24px var(--font-sans)}
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><span class="logo">so<i>+</i>ma</span><span>Central de Recompensas: PRD e conceito para discussão</span></div>
+    <div class="brand"><span class="logo">so<i>+</i>ma</span><span>Central de Recompensas, em discussão</span></div>
   </header>
   <nav class="tabs" aria-label="Seções">
     <a href="#prd">Proposta (PRD)</a>
@@ -477,233 +489,183 @@ textarea.field{font:400 14px/24px var(--font-sans)}
   <section class="ticket summary" aria-labelledby="resumo-t">
     <div class="body">
       <h2 id="resumo-t">Resumo em 1 minuto</h2>
-      <p class="big">Levar o CBS, o módulo de controle de benefícios, para o portal Soma Negócios e transformá-lo na <strong>Central de Recompensas</strong>. A Soma cadastra cada recompensa uma vez, distribui para os programas e acompanha o estoque em um só lugar.</p>
+      <p class="big">Levar o CBS (controle de benefícios) para o portal Soma Negócios como a <strong>Central de Recompensas</strong>: cadastrar uma vez, distribuir aos programas e controlar o estoque em um só lugar.</p>
       <dl>
-        <div><dt>Problema</dt><dd>A Soma vende a gestão de recompensas digitais, mas faz o trabalho à mão: controla no Excel e cadastra sistema por sistema.</dd></div>
-        <div><dt>Impacto</dt><dd>Cada programa novo repete o trabalho. Vender mais gestão tende a exigir mais gente.</dd></div>
-        <div><dt>Ganho esperado</dt><dd>Vender gestão e pacotes com escala, ver os custos e ter um único responsável por cada recompensa.</dd></div>
+        <div><dt>Problema</dt><dd>A Soma vende gestão de recompensas, mas opera à mão: Excel e cadastro em cada sistema.</dd></div>
+        <div><dt>Impacto</dt><dd>Cada programa novo repete o trabalho. Vender mais tende a exigir mais gente.</dd></div>
+        <div><dt>Ganho esperado</dt><dd>Escala para vender, custos visíveis e um responsável por recompensa.</dd></div>
       </dl>
     </div>
     <div class="stub"><h3>Decisão pedida</h3><p>Aprovar o diagnóstico técnico e prever a Central no plano do portal.</p><span class="small">A construção só começa com a viabilidade definida.</span></div>
   </section>
 
-  <div class="jump"><a class="toplink" href="#hoje">Ver o fluxo de hoje</a><a class="toplink" href="#conceito">Testar o conceito</a></div>
 
   <div class="layout">
     <nav class="index" aria-label="Neste documento">
-      <a href="#problema">O problema</a><a href="#objetivos">Objetivos e métricas</a><a href="#proposta">Proposta e escopo</a><a href="#requisitos">Requisitos</a><a href="#tech">Caminho até Tecnologia</a><a href="#time">Equipe, riscos e passos</a>
+      <a href="#problema">O problema</a><a href="#objetivos">Objetivos e métricas</a><a href="#proposta">Proposta e escopo</a><a href="#requisitos">Requisitos</a><a href="#tech">Caminho até Tecnologia</a><a href="#time">Perguntas, riscos e equipe</a>
     </nav>
     <article>
       <section id="problema">
         <h2>O problema</h2>
-        <p>A Soma passou a administrar recompensas por dentro do sistema de cada cliente. Com isso, o mesmo estoque ficou com dois administradores, e a operação ficou manual.</p>
+        <p>Soma e cliente administram o estoque no mesmo sistema, e a operação é manual.</p>
         <div class="sheet" style="margin-top:16px"><table>
-          <thead><tr><th>Recompensa digital</th><th>Como a operação funciona hoje</th><th>Limitação</th></tr></thead>
+          <thead><tr><th>Recompensa digital</th><th>Hoje</th><th>Limitação</th></tr></thead>
           <tbody>
-            <tr><td>Cupom comprado de fornecedor (ex.: Shopee; fornecedores como Carpe Diem e Smash)</td><td>Controle no Excel e, em cada sistema, cadastro ou envio de planilha (CSV)</td><td><strong>Repete a cada programa</strong></td></tr>
-            <tr><td>QR code de parceiro local fechado pela Soma (ex.: Espaço Laser)</td><td>CBS, com um estoque comum aos programas</td><td><strong>Sem cota: quem resgata primeiro leva</strong></td></tr>
-            <tr><td>Pacote com limite de consumo (um cliente)</td><td>Soma sobe as recompensas no CBS e o cliente usa até o limite</td><td><strong>Formato usado com um só cliente</strong></td></tr>
+            <tr><td>Cupom comprado (ex.: Shopee; fornecedores Carpe Diem e Smash)</td><td>Excel e cadastro ou planilha em cada sistema</td><td><strong>Repete a cada programa</strong></td></tr>
+            <tr><td>QR code de parceiro da Soma (ex.: Espaço Laser)</td><td>Estoque comum no CBS</td><td><strong>Sem cota: leva quem resgata primeiro</strong></td></tr>
+            <tr><td>Pacote com limite</td><td>Soma abastece o CBS; o cliente usa até o limite</td><td><strong>Só um cliente usa</strong></td></tr>
           </tbody>
         </table></div>
 
         <h3>As 5 dores</h3>
         <ol class="dores">
-          <li><span class="stamp">1</span><b>Retrabalho</b><span>Cada compra é cadastrada programa por programa, hoje em cerca de 7 sistemas.</span></li>
-          <li><span class="stamp">2</span><b>Conflito</b><span>Soma e cliente administram o estoque no mesmo sistema, que é do cliente.</span></li>
-          <li><span class="stamp">3</span><b>Alerta no lugar errado</b><span>A Soma recebe o aviso de estoque pelo sistema do cliente. Há relatos de falha no disparo.</span></li>
-          <li><span class="stamp">4</span><b>Custo invisível</b><span>Quantidades e valores são controlados só em planilha.</span></li>
-          <li><span class="stamp">5</span><b>Dependência</b><span>Para usar o CBS, Tecnologia precisa ativar e desativar o acesso. Sem essa ativação, o cadastro no CBS não acontece.</span></li>
+          <li><span class="stamp">1</span><b>Retrabalho</b><span>Cada compra é cadastrada em cada um dos cerca de 7 sistemas.</span></li>
+          <li><span class="stamp">2</span><b>Conflito</b><span>Dois administradores no sistema do cliente.</span></li>
+          <li><span class="stamp">3</span><b>Alerta no lugar errado</b><span>O aviso chega à Soma pelo sistema do cliente, com relatos de falha.</span></li>
+          <li><span class="stamp">4</span><b>Custo invisível</b><span>Quantidade e valor só no Excel.</span></li>
+          <li><span class="stamp">5</span><b>Dependência</b><span>Sem Tecnologia ativar o acesso, não há cadastro no CBS.</span></li>
         </ol>
 
-        <h3>Por que resolver agora</h3>
+        <h3>Por que agora</h3>
         <ul class="list">
-          <li>São <strong>7 programas</strong> hoje, e a ambição é chegar a <strong>100</strong>. Mudar agora, com poucos programas, é mais simples do que mudar depois.</li>
-          <li>O <strong>portal Soma Negócios</strong> está em desenvolvimento: é a janela para trazer o CBS junto.</li>
+          <li>Com 10 recompensas diferentes, são <strong>70 cadastros</strong> nos 7 programas de hoje e <strong>1.000</strong> com os 100 que a Soma quer ter.</li>
+          <li>O portal Soma Negócios está em construção: é a hora de levar o CBS junto.</li>
         </ul>
-        <figure class="scale">
-          <div id="scale"></div>
-          <figcaption>Conta ilustrativa: 10 recompensas diferentes oferecidas em todos os programas. Cada quadrado é um cadastro. Com a Central, são 10 entradas, uma por recompensa, e a distribuição.</figcaption>
-        </figure>
       </section>
 
       <section id="objetivos">
-        <h2>Objetivos e como medir</h2>
+        <h2>Objetivos e métricas</h2>
         <div class="goals" style="margin-top:24px">
-          <div><h3>Objetivos de negócio</h3><ol>
-            <li>Vender mais gestão de recompensas, por gestão ou por pacote, sem travar a operação.</li>
-            <li>Aumentar o número de programas sem aumentar a equipe na mesma proporção.</li>
-            <li>Saber quanto custa e quanto é consumido por cliente.</li>
-            <li>Evoluir a base que o CBS já tem, sem começar do zero.</li></ol></div>
-          <div><h3>Objetivos de experiência</h3><ol>
-            <li>Cadastrar uma vez e distribuir para vários programas.</li>
-            <li>Ver o que precisa de ação sem entrar em cada sistema.</li>
-            <li>Ter um único responsável por cada recompensa.</li>
+          <div><h3>De negócio</h3><ol>
+            <li>Vender mais gestão e pacotes.</li>
+            <li>Crescer em programas sem crescer a equipe na mesma proporção.</li>
+            <li>Saber custo e consumo por cliente.</li></ol></div>
+          <div><h3>De experiência</h3><ol>
+            <li>Cadastrar uma vez.</li>
+            <li>Ter um responsável por recompensa.</li>
+            <li>Ver tudo o que precisa de ação em um lugar.</li>
             <li>Impedir erros antes que aconteçam.</li>
-            <li>Operar no dia a dia sem depender de Tecnologia.</li></ol></div>
+            <li>Operar sem depender de Tecnologia.</li></ol></div>
         </div>
         <h3>Métricas</h3>
         <div class="sheet"><table>
-          <thead><tr><th>Métrica</th><th>Hoje</th><th>Meta proposta</th></tr></thead>
+          <thead><tr><th>Métrica</th><th>Hoje</th><th>Meta</th></tr></thead>
           <tbody>
-            <tr><td>Sistemas acessados para distribuir uma compra</td><td>Até 7 (um por programa)</td><td><strong>1</strong></td></tr>
-            <tr><td>Cadastros de uma recompensa que vai para vários programas</td><td>1 por programa</td><td><strong>1 no total</strong></td></tr>
-            <tr><td>Controle de estoque e custo</td><td>Excel</td><td><strong>Na Central</strong></td></tr>
-            <tr><td>Pedidos a Tecnologia para usar o CBS</td><td>A cada uso (ativar e desativar)</td><td><strong>0</strong></td></tr>
-            <tr><td>Horas por mês em gestão de recompensas</td><td><span class="tag st t-mute">A medir</span></td><td>Definir após a linha de base</td></tr>
-            <tr><td>Vezes que um programa fica sem estoque por mês</td><td><span class="tag st t-mute">A medir</span></td><td>Definir após a linha de base</td></tr>
-            <tr><td>Tempo entre o alerta e a reposição</td><td><span class="tag st t-mute">A medir</span></td><td>Definir após a linha de base</td></tr>
+            <tr><td>Sistemas acessados para distribuir uma compra</td><td>Até 7</td><td><strong>1</strong></td></tr>
+            <tr><td>Cadastros de uma recompensa</td><td>1 por programa</td><td><strong>1 no total</strong></td></tr>
+            <tr><td>Pedidos a Tecnologia para usar o CBS</td><td>A cada uso</td><td><strong>0</strong></td></tr>
           </tbody>
         </table></div>
+        <p style="margin-top:12px"><strong>A medir antes de definir meta:</strong> horas por mês, programas sem estoque e tempo entre alerta e reposição.</p>
         <div class="formula">
-          <strong>Impacto em dinheiro</strong>
-          <p class="eq">horas por mês = (cadastros e reposições no mês × programas por item × minutos por cadastro) ÷ 60</p>
-          <p class="small">Multiplicando pelo custo da hora, temos o custo atual. Os números ainda não foram levantados: a proposta é medir com a operação antes de estimar o retorno.</p>
+          <strong>Custo atual</strong>
+          <p class="eq">cadastros por mês × programas × minutos por cadastro ÷ 60 × custo da hora</p>
+          <p class="small">Falta medir com a operação. “Cadastros” inclui reposições.</p>
         </div>
       </section>
 
       <section id="proposta">
         <h2>Proposta e escopo</h2>
         <p class="principle">Uma recompensa, um dono.</p>
-        <p>O que a Soma administra fica na Central, no portal Soma Negócios. O que o cliente administra continua no sistema dele. Para o participante, o resgate segue igual.</p>
+        <p>A Soma administra na Central; o cliente, no próprio sistema. O resgate não muda.</p>
         <h3>Oportunidades</h3>
-        <div class="sheet"><table>
-          <thead><tr><th style="width:42%">Oportunidade</th><th>O que destrava</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Cadastro único com distribuição por programa</strong></td><td>Fim do retrabalho. O CBS já tem uma tela que lista os programas e as quantidades</td></tr>
-            <tr><td><strong>Estoque e alertas de todos os programas juntos</strong></td><td>Reposição planejada, sem entrar em cada sistema</td></tr>
-            <tr><td><strong>Gestão fora do sistema do cliente</strong></td><td>Um único administrador para cada recompensa</td></tr>
-            <tr><td><strong>Pacotes (ex.: 5, 10 ou 100 recompensas)</strong></td><td>Uma oferta que o comercial pode vender com regra clara</td></tr>
-            <tr><td><strong>Custo e consumo por cliente</strong></td><td>Base para precificar e calcular margem</td></tr>
-          </tbody>
-        </table></div>
+        <ul class="list">
+          <li><strong>Vender com escala:</strong> mais clientes sem novo trabalho manual para cada um.</li>
+          <li><strong>Pacote como produto:</strong> limites como 5, 10 ou 100 recompensas.</li>
+          <li><strong>Margem por cliente:</strong> preço baseado em custo e consumo.</li>
+          <li><strong>Base pronta:</strong> o CBS já tem uma tela com os programas e as quantidades.</li>
+          <li><strong>Cobrir ausências:</strong> outra pessoa autorizada consegue operar.</li>
+        </ul>
         <h3>Fases</h3>
         <ol class="phases">
-          <li><b>0. Entender</b><p>Telas atuais, linha de base das métricas e diagnóstico técnico.</p><p class="gate"><span>Avança quando</span>A viabilidade e o caminho técnico estiverem definidos.</p></li>
-          <li><b>1. Central essencial</b><p>Catálogo, lotes, distribuição por programa, estoque, alertas, acesso do time Soma e o pacote já vendido.</p><p class="gate"><span>Avança quando</span>Um piloto operar sem Excel e sem cadastrar no sistema do cliente.</p></li>
-          <li><b>2. Escala e receita</b><p>Pacotes como produto, custo e relatórios, reposição por regra.</p><p class="gate"><span>Começa quando</span>A Fase 1 estiver em uso em todos os programas.</p></li>
+          <li><b>0. Entender</b><p>Telas atuais, linha de base e diagnóstico técnico.</p><p class="gate"><span>Avança quando</span>A viabilidade e o caminho técnico estiverem definidos.</p></li>
+          <li><b>1. Central essencial</b><p>Requisitos R1 a R11.</p><p class="gate"><span>Avança quando</span>Um piloto operar sem Excel e sem cadastrar no sistema do cliente.</p></li>
+          <li><b>2. Escala e receita</b><p><span id="req-R12">R12: pacotes como produto.</span> <span id="req-R13">R13: custo e consumo por cliente, com exportação.</span> <span id="req-R14">R14: reposição automática.</span></p><p class="gate"><span>Começa quando</span>A Fase 1 estiver em todos os programas.</p></li>
         </ol>
         <h3>Fora do escopo</h3>
-        <ul class="list">
-          <li>Recompensas físicas.</li>
-          <li>Recompensas que o próprio cliente cadastra e administra no sistema dele.</li>
-          <li>Jornada de resgate do participante.</li>
-          <li>Melhorias no alerta usado pelo cliente (trilha separada).</li>
-          <li>Travas de edição e remoção de campanhas (demanda separada).</li>
-        </ul>
+        <p>Recompensas físicas e as do próprio cliente, o resgate do participante, o alerta usado pelo cliente e as travas de campanha (demanda separada).</p>
       </section>
 
       <section id="requisitos">
-        <h2>Experiência esperada e requisitos</h2>
-        <p>A operação faz tudo em um lugar:</p>
-        <ol class="journey"><li><span>Comprar</span></li><li><span>Dar entrada no lote</span></li><li><span>Distribuir por programa</span></li><li><span>Acompanhar alertas</span></li><li><span>Repor</span></li></ol>
-        <h3>Termos usados</h3>
-        <p class="small muted">Os mesmos nomes valem para o documento, as telas e a conversa com Tecnologia.</p>
-        <dl class="terms">
-          <div><dt>Recompensa</dt><dd>O benefício cadastrado, como o cupom Shopee de R$ 10. O cadastro é feito uma vez.</dd></div>
-          <div><dt>Código</dt><dd>Cada unidade de uma recompensa que pode ser resgatada.</dd></div>
-          <div><dt>Lote</dt><dd>Os códigos que entram de uma vez, a cada compra.</dd></div>
-          <div><dt>Saldo da Central</dt><dd>Códigos que ainda não foram para nenhum programa.</dd></div>
-          <div><dt>Estoque do programa</dt><dd>Códigos disponíveis para resgate em um programa.</dd></div>
-          <div><dt>Distribuir e repor</dt><dd>Distribuir leva códigos do saldo aos programas. Repor é distribuir a partir de um alerta.</dd></div>
-          <div><dt>Cota ou compartilhado</dt><dd>Na cota, cada programa tem a sua quantidade. No compartilhado, quem resgata primeiro leva.</dd></div>
-          <div><dt>Mínimo e alvo</dt><dd>O mínimo dispara o alerta. O alvo é a quantidade ideal no programa (proposta do conceito).</dd></div>
-          <div><dt>Pacote</dt><dd>Limite de recompensas contratado pelo cliente.</dd></div>
-        </dl>
-        <h3>Fase 1: requisitos essenciais</h3>
-        <p class="small muted">Os carimbos são os mesmos números das 5 dores.</p>
+        <h2>Requisitos</h2>
+        <p>Jornada em um só lugar:</p>
+        <ol class="journey"><li><span>Comprar</span></li><li><span>Dar entrada no lote</span></li><li><span>Distribuir</span></li><li><span>Acompanhar alertas</span></li><li><span>Repor</span></li></ol>
+        <details class="more" id="termos">
+          <summary>Termos usados</summary>
+          <dl class="terms">
+            <div><dt>Recompensa</dt><dd>O benefício cadastrado. Ex.: cupom Shopee de R$ 10.</dd></div>
+            <div><dt>Código e lote</dt><dd>Cada unidade resgatável; o lote é o que entra a cada compra.</dd></div>
+            <div><dt>Saldo da Central</dt><dd>Códigos ainda sem programa.</dd></div>
+            <div><dt>Estoque do programa</dt><dd>Códigos disponíveis para resgate nele.</dd></div>
+            <div><dt>Distribuir e repor</dt><dd>Levar do saldo ao programa; repor é fazer isso a partir de um alerta.</dd></div>
+            <div><dt>Cota ou compartilhado</dt><dd>Cada programa com sua quantidade, ou um estoque comum.</dd></div>
+            <div><dt>Mínimo e alvo</dt><dd>O mínimo dispara o alerta; o alvo é a quantidade ideal (proposta).</dd></div>
+            <div><dt>Pacote</dt><dd>Limite de recompensas contratado.</dd></div>
+          </dl>
+        </details>
+        <h3>Fase 1</h3>
         <div class="sheet reqs"><table>
-          <thead><tr><th>ID</th><th>Requisito</th><th class="why">Dor que resolve</th><th>Pronto quando</th></tr></thead>
+          <thead><tr><th>ID</th><th>Requisito</th><th class="why">Dor</th><th>Pronto quando</th></tr></thead>
           <tbody>
-            <tr id="req-R1"><td><span class="rid">R1</span></td><td><strong>Catálogo único</strong> (parceiro, tipo, validade e regras)</td><td data-p="1">Retrabalho</td><td>A recompensa é salva uma vez e pode ir para qualquer programa<br><a class="see" href="#conceito" data-see="entrada">Ver na tela</a></td></tr>
-            <tr id="req-R2"><td><span class="rid">R2</span></td><td><strong>Entrada de lote</strong> com códigos e custo unitário</td><td data-p="1,4">Retrabalho e custo invisível</td><td>Duplicados e erros aparecem antes de salvar<br><a class="see" href="#conceito" data-see="entrada">Ver na tela</a></td></tr>
-            <tr id="req-R3"><td><span class="rid">R3</span></td><td><strong>Distribuição</strong> por cota ou estoque compartilhado</td><td data-p="1">Retrabalho</td><td>As quantidades de todos os programas são definidas na mesma tela<br><a class="see" href="#conceito" data-see="distribuir">Ver na tela</a></td></tr>
-            <tr id="req-R4"><td><span class="rid">R4</span></td><td><strong>Prévia e trava de saldo</strong></td><td>Prevenção de erro</td><td>Não é possível distribuir acima do saldo, e o saldo final aparece antes de confirmar<br><a class="see" href="#conceito" data-see="distribuir">Ver na tela</a></td></tr>
-            <tr id="req-R5"><td><span class="rid">R5</span></td><td><strong>Estoque mínimo e fila de alertas</strong> na Central</td><td data-p="3">Alerta no lugar errado</td><td>O programa que chega ao mínimo aparece na fila<br><a class="see" href="#conceito" data-see="estoque">Ver na tela</a></td></tr>
-            <tr id="req-R6"><td><span class="rid">R6</span></td><td><strong>Repor a partir do alerta</strong></td><td data-p="3">Alerta no lugar errado</td><td>Programa e recompensa já vêm preenchidos, com quantidade sugerida e editável<br><a class="see" href="#conceito" data-see="estoque">Ver na tela</a></td></tr>
-            <tr id="req-R7"><td><span class="rid">R7</span></td><td><strong>Um dono por recompensa</strong></td><td data-p="2">Conflito</td><td>O administrador do cliente não edita o que a Soma administra<br><a class="see" href="#conceito" data-see="cliente">Ver na tela</a></td></tr>
-            <tr id="req-R8"><td><span class="rid">R8</span></td><td><strong>Acesso por perfil</strong> para o time Soma</td><td data-p="5">Dependência</td><td>Quem tem permissão entra sem ativação manual a cada uso</td></tr>
-            <tr id="req-R9"><td><span class="rid">R9</span></td><td><strong>Histórico de movimentações</strong></td><td data-p="4">Custo invisível</td><td>Cada entrada, distribuição e reposição mostra quem, quando e quanto<br><a class="see" href="#conceito" data-see="historico">Ver na tela</a></td></tr>
-            <tr id="req-R10"><td><span class="rid">R10</span></td><td><strong>Devolver ao saldo</strong> o que não foi resgatado</td><td>Prevenção de erro</td><td>Uma distribuição errada pode ser corrigida (viabilidade a confirmar)<br><a class="see" href="#conceito" data-see="historico">Ver na tela</a></td></tr>
-            <tr id="req-R11"><td><span class="rid">R11</span></td><td><strong>Manter o pacote já vendido</strong></td><td>Continuidade</td><td>O cliente atual segue com a mesma regra de limite<br><a class="see" href="#conceito" data-see="distribuir">Ver na tela</a></td></tr>
+            <tr id="req-R1"><td><span class="rid">R1</span></td><td><strong>Catálogo único</strong> (parceiro, tipo, validade e regras)</td><td data-p="1">Retrabalho</td><td>Salva uma vez e vale para qualquer programa<br><a class="see" href="#conceito" data-see="entrada">Ver na tela</a></td></tr>
+            <tr id="req-R2"><td><span class="rid">R2</span></td><td><strong>Entrada de lote com custo unitário</strong></td><td data-p="1,4">Retrabalho e custo invisível</td><td>Duplicados e erros aparecem antes da entrada<br><a class="see" href="#conceito" data-see="entrada">Ver na tela</a></td></tr>
+            <tr id="req-R3"><td><span class="rid">R3</span></td><td><strong>Distribuição por cota ou compartilhada</strong></td><td data-p="1">Retrabalho</td><td>Todos os programas são definidos na mesma tela<br><a class="see" href="#conceito" data-see="distribuir">Ver na tela</a></td></tr>
+            <tr id="req-R4"><td><span class="rid">R4</span></td><td><strong>Prévia e trava de saldo</strong></td><td>Evitar erro</td><td>Mostra o saldo final e não deixa ultrapassar<br><a class="see" href="#conceito" data-see="distribuir">Ver na tela</a></td></tr>
+            <tr id="req-R5"><td><span class="rid">R5</span></td><td><strong>Mínimo e fila de alertas</strong></td><td data-p="3">Alerta no lugar errado</td><td>Quem chega ao mínimo entra na fila<br><a class="see" href="#conceito" data-see="estoque">Ver na tela</a></td></tr>
+            <tr id="req-R6"><td><span class="rid">R6</span></td><td><strong>Repor pelo alerta</strong></td><td data-p="3">Alerta no lugar errado</td><td>Programa e recompensa vêm preenchidos; a quantidade sugerida é editável<br><a class="see" href="#conceito" data-see="estoque">Ver na tela</a></td></tr>
+            <tr id="req-R7"><td><span class="rid">R7</span></td><td><strong>Um dono por recompensa</strong></td><td data-p="2">Conflito</td><td>O cliente não edita o que a Soma administra<br><a class="see" href="#conceito" data-see="cliente">Ver na tela</a></td></tr>
+            <tr id="req-R8"><td><span class="rid">R8</span></td><td><strong>Acesso por perfil, só do time Soma</strong></td><td data-p="5">Dependência</td><td>Sem ativação manual a cada uso</td></tr>
+            <tr id="req-R9"><td><span class="rid">R9</span></td><td><strong>Histórico</strong></td><td data-p="4">Custo invisível</td><td>Mostra quem, quando e quanto<br><a class="see" href="#conceito" data-see="historico">Ver na tela</a></td></tr>
+            <tr id="req-R10"><td><span class="rid">R10</span></td><td><strong>Devolver o não resgatado ao saldo</strong></td><td>Evitar erro</td><td>Corrige distribuição errada (viabilidade a confirmar)<br><a class="see" href="#conceito" data-see="historico">Ver na tela</a></td></tr>
+            <tr id="req-R11"><td><span class="rid">R11</span></td><td><strong>Manter o pacote atual</strong></td><td>Continuidade</td><td>Mesma regra de limite para o cliente<br><a class="see" href="#conceito" data-see="distribuir">Ver na tela</a></td></tr>
           </tbody>
         </table></div>
-        <h3>Fase 2: escala e receita</h3>
-        <div class="sheet reqs"><table>
-          <thead><tr><th>ID</th><th>Requisito</th></tr></thead>
-          <tbody>
-            <tr id="req-R12"><td><span class="rid">R12</span></td><td>Pacotes como produto, com limite e consumo visíveis.</td></tr>
-            <tr id="req-R13"><td><span class="rid">R13</span></td><td>Custo e consumo por cliente, com exportação.</td></tr>
-            <tr id="req-R14"><td><span class="rid">R14</span></td><td>Reposição automática por regra, a partir do saldo da Central.</td></tr>
-          </tbody>
-        </table></div>
-        <h3>Regras de negócio propostas (validar com a operação)</h3>
+        <h3>Regras propostas (validar com a operação)</h3>
         <ul class="list">
-          <li>No modo cota, cada código pertence a um único programa por vez.</li>
-          <li>A soma das cotas nunca passa do saldo da Central.</li>
-          <li>Código resgatado não volta ao saldo.</li>
-          <li>No pacote, qualquer recompensa conta para o limite. Ao atingir o limite, o consumo para.</li>
-          <li>A Central é de uso exclusivo do time Soma.</li>
+          <li>Na cota, cada código pertence a um programa por vez.</li>
+          <li>No pacote, qualquer recompensa conta para o limite; ao atingi-lo, o consumo para.</li>
         </ul>
       </section>
 
       <section id="tech">
-        <h2>Como isso segue para Tecnologia</h2>
-        <p>Cada requisito nasce de uma dor, aparece no fluxo conceito e tem um critério de pronto. Assim, o refinamento com Tecnologia começa com o mesmo entendimento.</p>
+        <h2>Caminho até Tecnologia</h2>
+        <p>Cada requisito tem uma dor, uma tela e um critério de pronto.</p>
         <ol class="steps">
-          <li class="done"><i>1</i><div><b>Descoberta</b><small>Reunião com a operação em 26/11/2026</small></div><span class="tag st t-good">Feita</span></li>
-          <li class="review"><i>2</i><div><b>Problema e requisitos</b><small>Este PRD</small></div><span class="tag st t-warn wait">Em revisão</span></li>
-          <li class="review"><i>3</i><div><b>Fluxos e conceito</b><small>Fluxo atual, fluxo proposto e telas conceito</small></div><span class="tag st t-warn wait">Em revisão</span></li>
-          <li><i>4</i><div><b>Validação com a operação</b><small>Telas atuais, demonstração e linha de base</small></div><span class="tag st t-mute">Próxima</span></li>
-          <li><i>5</i><div><b>Refinamento com Tecnologia</b><small>Viabilidade, integrações e estimativa</small></div><span class="tag st t-mute">A agendar</span></li>
-          <li><i>6</i><div><b>Design final e entrega ao desenvolvimento</b><small>Protótipo, estados, regras e critérios de aceite</small></div><span class="tag st t-mute">Depois da etapa 5</span></li>
-          <li><i>7</i><div><b>Revisão de design</b><small>Conferência do que foi desenvolvido</small></div><span class="tag st t-mute">Depois da entrega</span></li>
+          <li class="done"><i>1</i><div><b>Descoberta</b><small>Reunião com a operação, 26/11</small></div><span class="tag st t-good">Feita</span></li>
+          <li class="review"><i>2</i><div><b>PRD, fluxos e conceito</b><small>Tatiana e Matheus revisam</small></div><span class="tag st t-warn wait">Em revisão</span></li>
+          <li><i>3</i><div><b>Validação com a operação</b><small>Stefany envia as telas e demonstra o cadastro (depende do acesso); Matheus atualiza o fluxo; operação mede a linha de base</small></div><span class="tag st t-mute">Próxima</span></li>
+          <li><i>4</i><div><b>Diagnóstico e refinamento</b><small>Time e Tecnologia: viabilidade, integrações e estimativa</small></div><span class="tag st t-mute">A agendar</span></li>
+          <li><i>5</i><div><b>Design final e entrega</b><small>Protótipo, estados, regras e critérios de aceite</small></div><span class="tag st t-mute">Depois</span></li>
+          <li><i>6</i><div><b>Revisão de design</b><small>Conferência do que foi desenvolvido</small></div><span class="tag st t-mute">Após o desenvolvimento</span></li>
         </ol>
       </section>
 
       <section id="time">
-        <h2>Equipe, riscos e próximos passos</h2>
-        <h3>Equipe</h3>
-        <div class="sheet"><table>
-          <thead><tr><th style="width:32%">Quem</th><th>Papel</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Tatiana Leonelli</strong></td><td>Lidera a iniciativa, define as regras da operação e leva a proposta ao comitê</td></tr>
-            <tr><td><strong>Stefany Barreto</strong></td><td>Opera as recompensas hoje e será a principal usuária da Central</td></tr>
-            <tr><td><strong>Matheus Policarpo</strong></td><td>Design e produto: PRD, fluxos e protótipo</td></tr>
-            <tr><td><strong>Marco (Tecnologia)</strong></td><td>CBS e portal: viabilidade e implementação</td></tr>
-            <tr><td><strong>Comitê</strong></td><td>Decide a prioridade</td></tr>
-          </tbody>
-        </table></div>
-        <h3>Riscos</h3>
-        <div class="sheet"><table>
-          <thead><tr><th style="width:50%">Risco</th><th>Como reduzir</th></tr></thead>
-          <tbody>
-            <tr><td>A distribuição por programa exigir mais do que o CBS suporta hoje</td><td>Reavaliar no contexto do portal, com alternativas, na Fase 0</td></tr>
-            <tr><td>Integração entre a Central e o sistema de cada programa</td><td>Mapear antes de estimar e começar com um programa piloto</td></tr>
-            <tr><td>Visão incompleta do fluxo atual (o passo a passo de junho de 2025 não cobre a distribuição por programa)</td><td>Capturas e demonstração do cadastro</td></tr>
-            <tr><td>Perder saldo ou afetar o pacote atual na mudança</td><td>Plano de migração com conferência de saldo</td></tr>
-            <tr><td>O alerta não chegar</td><td>Testar o disparo e manter a fila visível na Central, sem depender só de e-mail</td></tr>
-          </tbody>
-        </table></div>
-        <h3>Perguntas em aberto</h3>
-        <div class="goals">
-          <div><p><strong>Para Tecnologia</strong></p><ol style="margin-top:8px">
-            <li>Como a Central entrega a recompensa ao sistema de cada programa?</li>
-            <li>O que hoje impede a distribuição por programa?</li>
-            <li>Códigos não resgatados podem voltar ao saldo da Central?</li></ol></div>
-          <div><p><strong>Para negócio e operação</strong></p><ol style="margin-top:8px">
-            <li>Vamos cobrar por gestão, por pacote ou pelos dois?</li>
-            <li>O cliente deve ver, sem editar, as recompensas administradas pela Soma?</li>
-            <li>O que fazer com cupons que vencem sem resgate?</li>
-            <li>Quem mais precisa de acesso à Central?</li></ol></div>
+        <h2>Perguntas, riscos e equipe</h2>
+        <div class="goals" id="perguntas">
+          <div><h3>Para Tecnologia</h3><ol>
+            <li>A cota por programa é viável? O que impede hoje?</li>
+            <li>Como a Central entrega os códigos a cada sistema?</li>
+            <li>O que não foi resgatado pode voltar ao saldo?</li></ol></div>
+          <div><h3>Para negócio e operação</h3><ol>
+            <li>Cobrar por gestão, pacote ou os dois?</li>
+            <li>O cliente vê, sem editar, o que a Soma administra?</li>
+            <li>O que fazer com cupom vencido?</li>
+            <li>Quem mais precisa de acesso?</li></ol></div>
         </div>
-        <h3>Próximos passos</h3>
-        <ul class="todo">
-          <li class="ok"><div><span class="sr">Feito. </span><strong>Tatiana:</strong> compartilhar o passo a passo do CBS de junho de 2025.</div></li>
-          <li><div><strong>Stefany:</strong> enviar capturas das telas e demonstrar o cadastro (depende da liberação do acesso).</div></li>
-          <li><div><strong>Matheus:</strong> atualizar o fluxo com as telas reais.</div></li>
-          <li><div><strong>Tatiana e Matheus:</strong> revisar o PRD e o conceito.</div></li>
-          <li><div><strong>Operação:</strong> medir a linha de base das métricas.</div></li>
-          <li><div><strong>Time e Tecnologia:</strong> agendar o diagnóstico técnico.</div></li>
+        <h3>Riscos</h3>
+        <ul class="list">
+          <li><strong>Migração:</strong> perder saldo ou afetar o pacote atual. Conferir saldos antes e depois.</li>
+          <li><strong>Alerta falhar:</strong> testar o disparo e manter a fila na Central.</li>
+          <li><strong>Cota inviável no CBS atual:</strong> reavaliar no portal, na Fase 0, com alternativas.</li>
+          <li><strong>Integração complexa:</strong> mapear antes de estimar; começar com um programa piloto.</li>
+        </ul>
+        <h3>Equipe</h3>
+        <ul class="list">
+          <li><strong>Tatiana Leonelli:</strong> lidera e leva ao comitê, que decide a prioridade.</li>
+          <li><strong>Stefany Barreto:</strong> opera hoje; principal usuária.</li>
+          <li><strong>Matheus Policarpo:</strong> design e produto.</li>
+          <li><strong>Marco:</strong> Tecnologia, CBS e portal.</li>
         </ul>
       </section>
     </article>
@@ -718,7 +680,7 @@ textarea.field{font:400 14px/24px var(--font-sans)}
         <h1 id="count-h"></h1>
         <p class="lede" id="count-p"></p>
         <div class="switches">
-          <div><span class="lbl" id="lbl-n">Programas (hoje são 7, a ambição é 100)</span><div class="seg" role="group" aria-labelledby="lbl-n"><button data-n="7">7</button><button data-n="20">20</button><button data-n="100">100</button></div></div>
+          <div><span class="lbl" id="lbl-n">Programas</span><div class="seg" role="group" aria-labelledby="lbl-n"><button data-n="7">7</button><button data-n="20">20</button><button data-n="100">100</button></div></div>
           <div><span class="lbl" id="lbl-m">Cenário</span><div class="seg" role="group" aria-labelledby="lbl-m"><button data-mode="hoje">Hoje</button><button data-mode="central">Central</button></div></div>
         </div>
       </div>
@@ -726,31 +688,19 @@ textarea.field{font:400 14px/24px var(--font-sans)}
         <div class="origin"><span class="units" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="origin-t"></span></div>
         <div class="progs" id="progs" role="img"></div>
         <div class="legend" id="legend"></div>
-        <figcaption class="help small muted" style="margin-top:12px">Conta ilustrativa: 10 recompensas diferentes oferecidas em todos os programas.</figcaption>
+        <figcaption class="help small muted" style="margin-top:12px">Conta ilustrativa: todas em todos os programas.</figcaption>
       </figure>
     </div>
 
     <div class="block">
-      <h2>Cupom comprado: o trabalho se repete a cada programa</h2>
-      <p>Os carimbos marcam as 5 dores. Os mesmos números aparecem na aba Proposta (PRD).</p>
+      <h2>Cupom comprado: o trabalho se repete</h2>
+      <ul class="legend-pains" aria-label="As 5 dores"><li><span class="stamp sm">1</span>Retrabalho</li><li><span class="stamp sm">2</span>Conflito</li><li><span class="stamp sm">3</span>Alerta no lugar errado</li><li><span class="stamp sm">4</span>Custo invisível</li><li><span class="stamp sm">5</span>Dependência</li></ul>
       <div class="flow" id="flowA"></div>
-      <span class="swipe">Arraste para o lado para ver o fluxo inteiro.</span>
     </div>
     <div class="block">
-      <h2>Parceiro local no CBS (controle de benefícios): estoque comum e acesso liberado por Tecnologia</h2>
-      <p>É o caso de parceiros que a Soma fecha, como o Espaço Laser. Há ainda um pacote, vendido a um cliente: ele usa qualquer recompensa até o limite.</p>
+      <h2>Parceiro local: estoque sem cota</h2>
+      <p>CBS é o módulo de controle de benefícios. Ex.: Espaço Laser.</p>
       <div class="flow" id="flowB"></div>
-      <span class="swipe">Arraste para o lado para ver o fluxo inteiro.</span>
-    </div>
-    <div class="block">
-      <h2>As 5 dores e o que a Central faz com cada uma</h2>
-      <div class="ledger">
-        <div><span class="stamp">1</span><h3>Retrabalho</h3><p>A mesma compra é cadastrada em cada programa, hoje em cerca de 7 sistemas.</p><p class="res small"><b>Na Central</b>Entrada única e distribuição em uma tela.</p></div>
-        <div><span class="stamp">2</span><h3>Conflito</h3><p>Soma e cliente administram o estoque no mesmo sistema.</p><p class="res small"><b>Na Central</b>Cada recompensa tem um único dono.</p></div>
-        <div><span class="stamp">3</span><h3>Alerta no lugar errado</h3><p>A Soma recebe o aviso pelo sistema do cliente. Há relatos de falha no disparo.</p><p class="res small"><b>Na Central</b>Uma fila de alertas que fica até ser resolvida.</p></div>
-        <div><span class="stamp">4</span><h3>Custo invisível</h3><p>Quantidade e valor ficam só no Excel.</p><p class="res small"><b>Na Central</b>Custo registrado em cada lote.</p></div>
-        <div><span class="stamp">5</span><h3>Dependência</h3><p>O acesso ao CBS precisa ser ativado e desativado por Tecnologia.</p><p class="res small"><b>Na Central</b>Acesso por perfil para o time Soma.</p></div>
-      </div>
     </div>
     <p class="next"><a class="toplink go" href="#futuro">A seguir: como deve ser</a></p>
   </section>
@@ -759,36 +709,25 @@ textarea.field{font:400 14px/24px var(--font-sans)}
   <section class="view" id="v-futuro">
     <div class="block" style="margin-top:40px">
       <h1 class="h2">Uma recompensa, um dono</h1>
-      <p>O que a Soma administra fica na Central. O que o cliente administra continua no sistema dele. A faixa laranja mostra o que passa a acontecer na Central.</p>
+      <p>O que a Soma administra fica na Central; o que é do cliente, no sistema dele.</p>
       <div class="flow" id="flowC"></div>
-      <span class="swipe">Arraste para o lado para ver o fluxo inteiro.</span>
-      <p class="small">A entrega da Central para cada programa depende de integração, a confirmar com Tecnologia.</p>
+      <p class="small">A integração com cada programa ainda precisa ser confirmada.</p>
     </div>
     <div class="block">
       <h2>O que precisa mudar</h2>
-      <div class="sheet">
-        <table>
-          <thead><tr><th>Frente</th><th>Hoje</th><th>Como deve ser</th><th>Mudança necessária</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Processo</strong></td><td><span class="was">Comprar, controlar no Excel e cadastrar em cada sistema</span></td><td>Comprar, dar entrada uma vez e distribuir</td><td>Definir a nova rotina da operação e quem faz cada etapa</td></tr>
-            <tr><td><strong>CBS</strong></td><td><span class="was">Módulo no sistema antigo, usado só em parte dos casos</span></td><td>Central dentro do portal Soma Negócios</td><td>Levar e evoluir o CBS no portal</td></tr>
-            <tr><td><strong>Distribuição</strong></td><td><span class="was">Estoque comum no CBS ou cadastro repetido</span></td><td>Cota por programa, com opção compartilhada</td><td>Reavaliar a viabilidade da cota por programa</td></tr>
-            <tr><td><strong>Integração</strong></td><td><span class="was">Entrada manual em cada sistema</span></td><td>A Central abastece os programas</td><td>Definir como cada programa recebe os códigos</td></tr>
-            <tr><td><strong>Alertas</strong></td><td><span class="was">Aviso do sistema do cliente chega à Soma</span></td><td>Fila única na Central</td><td>Estoque mínimo por programa e disparo verificado</td></tr>
-            <tr><td><strong>Sistema do cliente</strong></td><td><span class="was">Dois administradores</span></td><td>Só o cliente administra o que é dele</td><td>Bloquear a edição do que a Soma administra</td></tr>
-            <tr><td><strong>Acesso</strong></td><td><span class="was">Ativação e desativação a cada uso</span></td><td>Perfil de acesso do time Soma</td><td>Criar permissões por perfil</td></tr>
-            <tr><td><strong>Financeiro</strong></td><td><span class="was">Custo em planilha</span></td><td>Custo registrado em cada lote</td><td>Guardar o custo desde a entrada e depois gerar relatórios</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div class="block">
-      <h2>Oportunidades que a mudança abre</h2>
-      <div class="opps">
-        <div><h3>Receita</h3><dl><dt>Vender com escala</dt><dd>O comercial pode oferecer gestão a mais clientes sem criar um novo trabalho manual para cada um.</dd><dt>Pacote como produto</dt><dd>Limites como 5, 10 ou 100 recompensas, com consumo visível. A forma de cobrar segue em aberto.</dd><dt>Margem por cliente</dt><dd>Com custo e consumo no mesmo lugar, dá para precificar com base em dados.</dd></dl></div>
-        <div><h3>Operação</h3><dl><dt>Reposição por regra</dt><dd>Depois do básico, o sistema pode repor sozinho quando um programa chegar ao mínimo.</dd><dt>Cobertura de ausências</dt><dd>Outra pessoa autorizada consegue operar seguindo a própria tela.</dd></dl></div>
-        <div><h3>Plataforma</h3><dl><dt>Portal mais completo</dt><dd>Cadastro de programas, resultados e recompensas no mesmo ambiente.</dd><dt>Base aproveitada</dt><dd>O CBS já tem uma tela com os programas e as quantidades, que serve de ponto de partida.</dd></dl></div>
-      </div>
+      <div class="sheet slim"><table>
+        <thead><tr><th>Frente</th><th>Mudança</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Processo</strong></td><td>Entrada única e depois distribuição; definir quem faz cada etapa.</td></tr>
+          <tr><td><strong>CBS</strong></td><td>Levar ao portal Soma Negócios e evoluir.</td></tr>
+          <tr><td><strong>Distribuição</strong></td><td>Cota por programa; reavaliar a viabilidade.</td></tr>
+          <tr><td><strong>Integração</strong></td><td>A Central abastece os programas; definir como.</td></tr>
+          <tr><td><strong>Alertas</strong></td><td>Mínimo por programa, fila única e disparo testado.</td></tr>
+          <tr><td><strong>Sistema do cliente</strong></td><td>Bloquear a edição do que a Soma administra.</td></tr>
+          <tr><td><strong>Acesso</strong></td><td>Permissão por perfil, sem ativação a cada uso.</td></tr>
+          <tr><td><strong>Financeiro</strong></td><td>Registrar o custo em cada lote.</td></tr>
+        </tbody>
+      </table></div>
     </div>
     <p class="next"><a class="toplink go" href="#conceito">A seguir: testar o conceito</a></p>
   </section>
@@ -797,16 +736,9 @@ textarea.field{font:400 14px/24px var(--font-sans)}
   <section class="view" id="v-conceito">
     <div class="block" style="margin-top:40px">
       <h1 class="h2">Teste a Central</h1>
-      <p>Use os botões e os campos. Todos os dados são <strong>de exemplo</strong>. As anotações de cada tela mostram a dor que ela resolve, o motivo do desenho e os requisitos.</p>
+      <p>Dados de exemplo. Use o menu para testar.</p>
     </div>
-    <ol class="route" aria-label="Roteiro de teste">
-      <li><button data-go="estoque"><i>1</i>Ver o que precisa de ação</button></li>
-      <li><button data-go="entrada"><i>2</i>Dar entrada em um lote</button></li>
-      <li><button data-go="distribuir"><i>3</i>Distribuir</button></li>
-      <li><button data-go="historico"><i>4</i>Conferir e corrigir</button></li>
-      <li><button data-go="cliente"><i>5</i>Ver o lado do cliente</button></li>
-      <li><button class="reset" id="reset">Reiniciar exemplo</button></li>
-    </ol>
+    <p style="margin:16px 0"><button class="btn" id="reset">Reiniciar exemplo</button></p>
     <div class="concept">
       <div class="app" id="app">
         <div class="side">
@@ -818,8 +750,6 @@ textarea.field{font:400 14px/24px var(--font-sans)}
           <button class="nav" data-go="historico">Histórico</button>
           <span class="group">Para comparar</span>
           <button class="nav" data-go="cliente">Visão do cliente</button>
-          <span class="group">Fora deste conceito</span>
-          <span class="off">Programas</span><span class="off">Resultados</span>
         </div>
         <div class="main" id="main"></div>
         <div id="overlay"></div>
@@ -833,53 +763,42 @@ textarea.field{font:400 14px/24px var(--font-sans)}
   <!-- PORQUE -->
   <section class="view" id="v-porque">
     <div class="block" style="margin-top:40px">
-      <h1 class="h2">Uma recompensa nova, antes e depois</h1>
-      <p>A mesma recompensa precisa chegar a 7 programas.</p>
+      <h1 class="h2">Uma recompensa em 7 programas</h1>
       <div class="receipts">
         <div class="slip"><span class="tag st t-bad">Hoje</span>
           <ol><li>Anotar a compra no Excel</li><li>Entrar no sistema do programa 1</li><li>Cadastrar ou subir o arquivo</li><li>Sair e repetir nos outros 6</li><li>Esperar o alerta de cada sistema</li><li>Voltar ao sistema certo para repor</li><li>Atualizar o Excel</li></ol></div>
         <div class="slip"><span class="tag st t-good">Com a Central</span>
           <ol><li>Cadastrar a recompensa e dar entrada no lote</li><li>Definir a quantidade de cada programa em uma tela</li><li>Revisar e confirmar</li><li>Repor direto da fila de alertas</li></ol>
-          <p class="small muted" style="margin-top:12px">O custo e o histórico são registrados nas próprias ações.</p></div>
+          <p class="small muted" style="margin-top:12px">Custo e histórico ficam registrados sozinhos.</p></div>
       </div>
     </div>
     <div class="block">
       <h2>Por que cada tela foi desenhada assim</h2>
-      <p>Cada decisão parte de um princípio de usabilidade ou de psicologia. Eles orientam o desenho, mas não substituem o teste com quem opera.</p>
+      <p>Princípios de usabilidade e psicologia. Não substituem o teste com quem opera.</p>
       <div id="principles"></div>
     </div>
     <div class="block">
       <h2>Como validar antes de desenvolver</h2>
-      <p>Um teste moderado com a operação, usando o conceito. Se possível, com mais uma pessoa que nunca usou o CBS.</p>
+      <p>Teste moderado com a operação e, se possível, alguém que nunca usou o CBS.</p>
       <div class="sheet"><table>
-        <thead><tr><th>Tarefa</th><th>O que observar</th><th>Sinal de que precisa ajustar</th></tr></thead>
+        <thead><tr><th>Tarefa</th><th>Ajustar se a pessoa</th></tr></thead>
         <tbody>
-          <tr><td>Descobrir quem precisa de reposição</td><td>Se acha a fila sem ajuda</td><td>Procura programa por programa</td></tr>
-          <tr><td>Dar entrada em um lote com erros</td><td>Se entende o que foi rejeitado e por quê</td><td>Salva sem perceber os rejeitados</td></tr>
-          <tr><td>Distribuir seguindo os contratos</td><td>Se usa a sugestão ou digita</td><td>Falta informação de contrato na tela</td></tr>
-          <tr><td>Repor quando o saldo não cobre</td><td>Se entende o próximo passo</td><td>Não sabe que precisa dar entrada em um lote</td></tr>
-          <tr><td>Corrigir uma distribuição errada</td><td>Se encontra o desfazer</td><td>Tenta entrar no sistema do cliente</td></tr>
+          <tr><td>Achar quem precisa de reposição</td><td>Procurar programa por programa</td></tr>
+          <tr><td>Dar entrada em um lote com erros</td><td>Salvar sem ver os rejeitados</td></tr>
+          <tr><td>Distribuir seguindo os contratos</td><td>Sentir falta de informação de contrato</td></tr>
+          <tr><td>Repor sem saldo suficiente</td><td>Não saber que precisa dar entrada</td></tr>
+          <tr><td>Corrigir uma distribuição</td><td>Ir ao sistema do cliente</td></tr>
         </tbody>
       </table></div>
     </div>
-    <div class="block">
-      <h2>O que ainda não sabemos</h2>
-      <ul class="plain">
-        <li>Se a cota por programa é viável e como a Central entrega os códigos a cada sistema.</li>
-        <li>Se códigos não resgatados podem voltar ao saldo.</li>
-        <li>Se o cliente verá as recompensas da Soma como leitura ou não verá.</li>
-        <li>Se a cobrança será por gestão, por pacote ou pelos dois.</li>
-        <li>Quanto tempo e dinheiro o fluxo atual consome. Falta medir a linha de base.</li>
-      </ul>
-    </div>
     <section class="ticket ask" aria-labelledby="ask-t">
       <div class="body"><h2 id="ask-t" style="font-size:18px">Decisão pedida</h2><p>Aprovar o diagnóstico técnico e prever a Central no plano do portal.</p></div>
-      <div class="stub"><a class="toplink" href="#prd">Voltar à proposta</a></div>
+      <div class="stub"><a class="toplink" href="#prd" data-ir="perguntas">Ver perguntas em aberto</a></div>
     </section>
   </section>
 
   </main>
-  <footer><p>Base: reunião “Alinhamentos sobre Fluxo de Recompensas”, 26/11/2026, e fontes de usabilidade consultadas em 27/11/2026. Os fluxos de hoje seguem o relato da reunião e serão ajustados com as telas atuais.</p></footer>
+  <footer><p>Base: reunião de 26/11/2026 e fontes de usabilidade (27/11/2026). O fluxo de hoje será ajustado com as telas atuais.</p></footer>
 </div>
 
 <script>
@@ -896,8 +815,8 @@ function count(){
  var central=cMode==='central',total=cN*10;
  var fmt=total.toLocaleString('pt-BR');
  $('#count-h').innerHTML=central?'<b>10</b> entradas na Central, uma por recompensa.':'<b class="is-pain">'+fmt+'</b> cadastros à mão para 10 recompensas diferentes.';
- $('#count-p').textContent=central?'O número não muda com 7 nem com 100 programas. A quantidade de cada um é definida na própria Central.':'Cada uma precisa ser cadastrada em cada sistema. Um programa novo soma mais 10 cadastros.';
- $('#origin-t').textContent=central?'Central: cada recompensa entra uma vez':'10 recompensas anotadas no Excel, ainda fora dos sistemas';
+ $('#count-p').textContent=central?'Com 7 ou 100 programas.':'Cada programa novo soma mais 10.';
+ $('#origin-t').textContent=central?'Entrada única na Central':'Controle no Excel';
  var wide=window.innerWidth>700;
  var cols=cN===7?(wide?7:4):cN===20?(wide?10:5):(wide?10:5);
  var el=$('#progs');el.style.setProperty('--cols',cols);el.style.setProperty('--tc',cN===100?5:cN===20?2:2);
@@ -984,6 +903,7 @@ flow('flowC',{label:'Fluxo proposto: entrada única na Central, distribuição p
  edges:[['a','b','v'],['b','c'],['c','d'],['d','e'],['k','e','v'],['e','f'],['f','g'],['g','h'],['h','d','loop']],
  notes:[{x:520,y:592,t:'A reposição volta à distribuição, sem entrar no sistema do cliente'}]});
 
+window.addEventListener('beforeprint',function(){var t=document.getElementById('termos');if(t)t.open=true});
 var mq=window.matchMedia('(max-width:760px)');
 function syncFlow(){all('.flowtext').forEach(function(d){d.open=mq.matches})}
 if(mq.addEventListener)mq.addEventListener('change',syncFlow);syncFlow();
@@ -1005,59 +925,44 @@ var S={
 };
 function link(k){return '<a href="'+S[k][1]+'" target="_blank" rel="noopener">'+S[k][0]+'</a>'}
 var MOM=[
- ['Ver o que precisa de ação',[
-  ['Avisos que não se perdem','Aviso passageiro é fácil de perder. Informação importante precisa permanecer.','O alerta fica na fila até o problema ser resolvido.','ind'],
-  ['Efeito Von Restorff','O que é diferente chama atenção. Não depender só de cor.','Só quem precisa de ação entra na fila, com a situação escrita.','von'],
-  ['Lei de Hick','Mais opções e mais complexas deixam a decisão mais lenta.','A fila mostra o mais urgente primeiro, com uma ação por linha.','hick']]],
- ['Dar entrada',[
-  ['Prevenção de deslizes','Limites, sugestões e bons padrões evitam erros de quem repete tarefas.','Duplicados e códigos fora do padrão aparecem antes de salvar.','slips'],
-  ['Revelação progressiva','Mostrar o essencial primeiro e o específico quando necessário.','Os campos de nova recompensa só aparecem quando são necessários.','prog']]],
- ['Distribuir',[
-  ['Lei de Tesler','Parte da complexidade não some. É melhor o sistema absorvê-la do que a pessoa.','Falar com cada programa vira trabalho do sistema. A pessoa define quantidades.','tes'],
-  ['Reconhecer em vez de lembrar','Mostrar opções é mais fácil do que exigir memória.','Contrato, saldo e mínimo ficam visíveis na hora de decidir.','rec'],
-  ['Confirmação com critério','Confirmar só o que tem impacto, dizendo a consequência.','A revisão mostra o antes e o depois, e o botão nomeia a ação.','conf']]],
- ['Corrigir e repor',[
-  ['Controle e liberdade','A pessoa precisa de uma saída quando erra.','Desfazer no aviso e devolução ao saldo pelo histórico.','h'],
-  ['Tabelas orientadas a tarefas','Tabelas precisam apoiar buscar, comparar, editar um item e agir sobre itens.','A reposição abre em painel lateral, sem trocar de tela.','tab']]],
- ['Em todas as telas',[
-  ['Visibilidade do estado do sistema','A pessoa precisa saber o que está acontecendo.','Cada unidade do estoque é desenhada, com o mínimo marcado.','h'],
-  ['Carga cognitiva','Esforço que não vem da tarefa em si deve ser cortado.','Menos trocas de sistema e menos controle paralelo em planilha.','cog'],
-  ['Lei de Jakob','Padrões conhecidos reduzem o aprendizado.','Menu lateral, tabelas e campos seguem convenções comuns de ferramentas de gestão.','jak']]]
+ ['Ver o que precisa de ação',[['Lei de Hick','hick','O mais urgente vem primeiro, com uma ação por linha.'],['Efeito Von Restorff','von','Só quem precisa de ação entra na fila, com a situação escrita.'],['Aviso que não se perde','ind','O alerta fica até ser resolvido.']]],
+ ['Dar entrada',[['Prevenção de deslizes','slips','Erros e duplicados aparecem antes de salvar.'],['Revelação progressiva','prog','Campos extras só quando necessários.']]],
+ ['Distribuir e corrigir',[['Lei de Tesler','tes','O sistema fala com cada programa; a pessoa só define quantidades.'],['Reconhecer em vez de lembrar','rec','Estoque, mínimo e saldo ficam à vista.'],['Confirmação com critério','conf','A revisão mostra o antes e o depois.'],['Controle e liberdade','h','Dá para desfazer.']]]
 ];
-$('#principles').innerHTML=MOM.map(function(m){return '<div class="moment"><h3>'+m[0]+'</h3><ul>'+m[1].map(function(p){return '<li><div><b>'+p[0]+'</b><span class="muted">'+p[1]+'</span><br>'+link(p[3])+'</div><div>'+p[2]+'</div></li>'}).join('')+'</ul></div>'}).join('');
+$('#principles').innerHTML=MOM.map(function(m){return '<div class="moment"><h3>'+m[0]+'</h3><ul>'+m[1].map(function(p){return '<li><a href="'+S[p[1]][1]+'" target="_blank" rel="noopener">'+p[0]+'</a><span>'+p[2]+'</span></li>'}).join('')+'</ul></div>'}).join('');
 
 /* ---------- anotações por tela ---------- */
 var NOTES={
- estoque:{pain:['Alerta no lugar errado e falta de visão do todo.',[3,4]],why:[
+ estoque:{pain:['Alerta no lugar errado e custo invisível.',[3,4]],why:[
    ['A tela abre pelo que precisa de ação, do mais urgente para o menos.','hick'],
    ['O alerta fica na fila até ser resolvido. Não depende de um e-mail.','ind'],
    ['Cada marca é uma unidade, e a linha vermelha é o mínimo. A situação também vem escrita.','h'],
    ['Repor abre ao lado, sem sair da fila.','tab']],
    req:[['R5','Programa que chega ao mínimo aparece na fila.'],['R6','Repor já vem preenchido.']]},
- repor:{pain:['Voltar ao sistema do cliente para repor.',[1,3]],why:[
+ repor:{pain:['Repor sem voltar ao sistema do cliente.',[1,3]],why:[
    ['Programa, recompensa e quantidade sugerida chegam preenchidos e podem ser editados.','slips'],
    ['Os números para decidir estão na mesma tela, e a barra mostra o resultado.','rec'],
    ['Quando o saldo não cobre, a tela explica e leva ao próximo passo.','h']],
    req:[['R4','Não repõe acima do saldo.'],['R6','Sugestão editável.']]},
- entrada:{pain:['Cadastro repetido e custo só no Excel.',[1,4]],why:[
+ entrada:{pain:['Cadastro repetido e custo no Excel.',[1,4]],why:[
    ['Duplicados e códigos fora do padrão aparecem antes de salvar, com o motivo.','slips'],
    ['O botão diz quantos códigos vão entrar.','h'],
    ['Os campos de nova recompensa só aparecem quando são necessários.','prog']],
-   req:[['R1','A recompensa é salva uma vez.'],['R2','Erros aparecem antes da entrada. Custo registrado no lote.']],proto:'No produto, a entrada também deve aceitar um arquivo de planilha (CSV).'},
- distribuir:{pain:['Cadastro programa por programa e falta de cota.',[1]],why:[
+   req:[['R1','A recompensa é salva uma vez.'],['R2','Erros aparecem antes da entrada. Custo registrado no lote.']],proto:'O produto também deve aceitar planilha (CSV).'},
+ distribuir:{pain:['Cadastro repetido e falta de cota.',[1]],why:[
    ['O sistema fica com o trabalho de falar com cada programa.','tes'],
    ['Contrato, estoque e mínimo ficam ao lado do campo. A parte laranja mostra o que vai chegar.','rec'],
    ['Não dá para passar do saldo, e a revisão mostra o antes e o depois.','slips'],
    ['A confirmação nomeia a ação em vez de perguntar “tem certeza?”.','conf']],
    req:[['R3','Cota ou estoque compartilhado na mesma tela.'],['R4','Prévia e trava de saldo.'],['R11','Programa com pacote mantém a regra atual.']],proto:'A troca entre cota e compartilhado não pode ser confirmada aqui.'},
- historico:{pain:['Falta de rastro de quem fez o quê.',[4]],why:[
+ historico:{pain:['Sem rastro de quem fez o quê.',[4]],why:[
    ['Cada movimentação mostra o que, quanto, quem e quando.','h'],
    ['Uma distribuição errada pode voltar ao saldo, se a integração permitir.','h']],
-   req:[['R9','Histórico completo.'],['R10','Devolver ao saldo (viabilidade a confirmar).']],proto:'A devolução aparece só nas ações feitas neste teste. No produto, valeria apenas para códigos não resgatados.'},
- cliente:{pain:['Dois administradores no mesmo sistema.',[2]],why:[
+   req:[['R9','Histórico completo.'],['R10','Devolver ao saldo (viabilidade a confirmar).']],proto:'Só dá para devolver o que foi feito neste teste.'},
+ cliente:{pain:['Dois administradores.',[2]],why:[
    ['A origem de cada recompensa fica escrita, e a da Soma não é editável pelo cliente.','h'],
    ['Mostrar como leitura ou esconder é uma decisão em aberto.','h']],
-   req:[['R7','O administrador do cliente não edita o que a Soma administra.']],proto:'Tela ilustrativa, não é o sistema atual. O cliente pode ver como leitura, como aqui, ou não ver.'}
+   req:[['R7','O administrador do cliente não edita o que a Soma administra.']],proto:'Tela ilustrativa. O cliente pode ver como leitura ou não ver.'}
 };
 
 /* ---------- estado do conceito ---------- */
@@ -1113,7 +1018,7 @@ function undoMove(h){
 /* ---------- telas ---------- */
 function vEstoque(){
  var a=alerts();
- var o='<h4>Estoque e alertas</h4><p class="sub">Veja quem precisa de reposição nos programas que a Soma administra.</p>';
+ var o='<h4>Estoque e alertas</h4>';
  o+='<div class="sect"><h5>Precisa de ação</h5>'+(a.length?'<span class="tag st t-bad">'+plural(a.length,'alerta','alertas')+'</span>':'')+'</div>';
  if(!a.length)o+='<div class="msg good">Nenhum programa precisa de reposição. Novos alertas aparecem aqui.</div>';
  else{o+='<div class="queue">';a.forEach(function(x,i){var nome=x.p?pname(x.p):'Estoque compartilhado';
@@ -1124,7 +1029,7 @@ function vEstoque(){
   var d=r.modo==='cota'?Object.keys(r.q).reduce(function(s,k){return s+r.q[k][0]},0):r.pool;
   o+='<tr><td><strong>'+esc(r.nome)+'</strong><br><span class="muted small">'+r.tipo+'</span></td><td>'+(r.modo==='cota'?'Cota por programa':'Compartilhado')+'</td><td class="n"><strong>'+r.central+'</strong>'+(r.custo?'<br><span class="muted small num">R$ '+(r.central*r.custo).toLocaleString('pt-BR')+'</span>':'')+'</td><td class="n">'+d+'</td><td><button class="btn" data-act="dist" data-r="'+r.id+'" aria-label="Distribuir '+esc(r.nome)+'">Distribuir</button></td></tr>';
  });
- o+='</tbody></table></div><div class="box"><div class="sect" style="margin-bottom:8px"><h5>'+pname(PACOTE.id)+', pacote</h5><span class="tag t-mute">'+PACOTE.usado+' de '+PACOTE.limite+' usados</span></div>'+meter(PACOTE.usado,0,PACOTE.limite)+'<p class="help">O programa usa qualquer recompensa até chegar ao limite contratado.</p></div>';
+ o+='</tbody></table></div><div class="box"><div class="sect" style="margin-bottom:8px"><h5>'+pname(PACOTE.id)+', pacote</h5><span class="tag t-mute">'+PACOTE.usado+' de '+PACOTE.limite+' usados</span></div>'+meter(PACOTE.usado,0,PACOTE.limite)+'<p class="help">Usa qualquer recompensa até o limite.</p></div>';
  return o;
 }
 function parseCodes(){
@@ -1158,7 +1063,7 @@ function entryResult(){
 function vEntrada(){
  if(form.saved){var r=R(form.saved.id);
   return '<h4>Entrada de lote</h4><p class="sub">Códigos adicionados.</p><div class="box"><div class="msg good" style="margin-top:0"><strong>'+plural(form.saved.n,'código entrou','códigos entraram')+' no saldo da Central.</strong> '+esc(r.nome)+' agora tem '+r.central+' disponíveis para distribuir.</div><div class="row"><button class="btn pri" data-act="dist" data-r="'+r.id+'">Distribuir agora</button><button class="btn" data-act="newentry">Dar outra entrada</button></div></div>'}
- var o='<h4>Entrada de lote</h4><p class="sub">Cadastre a recompensa uma vez. A cada compra, adicione só os códigos.</p>';
+ var o='<h4>Entrada de lote</h4><p class="sub">Recompensa uma vez; códigos a cada compra.</p>';
  o+='<div class="box"><div class="sect"><h5>1. Recompensa</h5></div><div class="two"><div><label class="l" for="f-reward">Qual recompensa?</label><select class="field" id="f-reward" data-f="reward">'+st.rewards.map(function(r){return '<option value="'+r.id+'"'+(form.reward===r.id?' selected':'')+'>'+esc(r.nome)+'</option>'}).join('')+'<option value="new"'+(form.reward==='new'?' selected':'')+'>+ Nova recompensa</option></select></div>';
  o+='<div><label class="l" for="f-custo">Custo unitário (R$)</label><input class="field" id="f-custo" data-f="custo" inputmode="decimal" value="'+esc(form.custo)+'" aria-describedby="h-custo"><p class="help" id="h-custo">Use 0 quando o parceiro não cobra.</p></div>';
  if(form.reward==='new')o+='<div><label class="l" for="f-nome">Nome da recompensa</label><input class="field" id="f-nome" data-f="nome" value="'+esc(form.nome)+'" placeholder="Ex.: Cupom parceiro R$ 20"></div><div><label class="l" for="f-tipo">Tipo</label><select class="field" id="f-tipo" data-f="tipo"><option'+(form.tipo==='Cupom comprado'?' selected':'')+'>Cupom comprado</option><option'+(form.tipo==='Parceiro local'?' selected':'')+'>Parceiro local</option></select></div>';
@@ -1190,15 +1095,15 @@ function rowMeter(k){
 }
 function vDistribuir(){
  var r=R(dist.reward);
- var o='<h4>Distribuir</h4><p class="sub">Defina quanto cada programa recebe.</p><div class="box"><div class="two"><div><label class="l" for="d-reward">Recompensa</label><select class="field" id="d-reward" data-d="reward">'+st.rewards.map(function(x){return '<option value="'+x.id+'"'+(x.id===r.id?' selected':'')+'>'+esc(x.nome)+'</option>'}).join('')+'</select></div><div><span class="l" id="lbl-modo">Divisão do estoque</span><div class="seg" role="group" aria-labelledby="lbl-modo"><button data-act="modo" data-m="cota" aria-pressed="'+(dist.modo==='cota')+'">Cota</button><button data-act="modo" data-m="compartilhado" aria-pressed="'+(dist.modo==='compartilhado')+'">Compartilhado</button></div></div></div>';
+ var o='<h4>Distribuir</h4><div class="box"><div class="two"><div><label class="l" for="d-reward">Recompensa</label><select class="field" id="d-reward" data-d="reward">'+st.rewards.map(function(x){return '<option value="'+x.id+'"'+(x.id===r.id?' selected':'')+'>'+esc(x.nome)+'</option>'}).join('')+'</select></div><div><span class="l" id="lbl-modo">Divisão do estoque</span><div class="seg" role="group" aria-labelledby="lbl-modo"><button data-act="modo" data-m="cota" aria-pressed="'+(dist.modo==='cota')+'">Cota</button><button data-act="modo" data-m="compartilhado" aria-pressed="'+(dist.modo==='compartilhado')+'">Compartilhado</button></div></div></div>';
  if(dist.modo!==r.modo)o+='<div class="msg warn">Esta recompensa usa '+(r.modo==='cota'?'cota por programa':'estoque compartilhado')+'. A troca depende de uma regra de migração ainda não definida.</div>';
  o+='</div>';
  if(dist.modo!==r.modo)return o+'<div class="box"><button class="btn" data-act="modo" data-m="'+r.modo+'">Manter '+(r.modo==='cota'?'cota por programa':'estoque compartilhado')+'</button></div>';
  if(dist.modo==='cota'){
-  o+='<div class="box"><div class="sect"><h5>Quantidade por programa</h5><div class="row"><button class="btn" data-act="suggest">Sugerir quantidades</button><button class="btn flat" data-act="clear">Limpar</button></div></div><p class="help" style="margin:0 0 8px">A sugestão leva cada programa até o alvo, a quantidade ideal. Começa pelo mais urgente e não passa do saldo.</p><table><thead><tr><th>Programa</th><th style="width:48%">Estoque do programa</th><th>Quantidade</th></tr></thead><tbody>';
+  o+='<div class="box"><div class="sect"><h5>Quantidade por programa</h5><div class="row"><button class="btn" data-act="suggest">Sugerir quantidades</button><button class="btn flat" data-act="clear">Limpar</button></div></div><p class="help" style="margin:0 0 8px">A sugestão completa até o alvo, começando pelo mais urgente.</p><table><thead><tr><th>Programa</th><th style="width:48%">Estoque do programa</th><th>Quantidade</th></tr></thead><tbody>';
   PROG.forEach(function(p){
-   if(p[0]===PACOTE.id){o+='<tr><td><strong>'+p[1]+'</strong><br><span class="tag t-mute">Pacote</span></td><td colspan="2"><span class="small muted">Não usa cota. Segue o limite do pacote: '+PACOTE.usado+' de '+PACOTE.limite+' usados.</span></td></tr>';return}
-   o+='<tr><td><strong>'+p[1]+'</strong><br><span class="muted small">Gestão</span></td><td id="m-'+p[0]+'">'+rowMeter(p[0])+'</td><td><input class="field qty" inputmode="numeric" aria-label="Quantidade para '+p[1]+'" id="q-'+p[0]+'" data-q="'+p[0]+'" value="'+esc(dist.qty[p[0]]===undefined?'':dist.qty[p[0]])+'" placeholder="0"></td></tr>';
+   if(p[0]===PACOTE.id){o+='<tr><td><strong>'+p[1]+'</strong><br><span class="tag t-mute">Pacote</span></td><td colspan="2"><span class="small muted">Sem cota. Pacote: '+PACOTE.usado+' de '+PACOTE.limite+' usados.</span></td></tr>';return}
+   o+='<tr><td><strong>'+p[1]+'</strong></td><td id="m-'+p[0]+'">'+rowMeter(p[0])+'</td><td><input class="field qty" inputmode="numeric" aria-label="Quantidade para '+p[1]+'" id="q-'+p[0]+'" data-q="'+p[0]+'" value="'+esc(dist.qty[p[0]]===undefined?'':dist.qty[p[0]])+'" placeholder="0"></td></tr>';
   });
   o+='</tbody></table></div>';
  }else{
@@ -1207,7 +1112,7 @@ function vDistribuir(){
  return o+'<div class="box" id="dist-foot">'+distFoot()+'</div>';
 }
 function vHistorico(){
- var o='<h4>Histórico</h4><p class="sub">Veja quem fez o quê, quando e quanto.</p><div class="box"><table><thead><tr><th>Quando</th><th>Ação</th><th>Detalhe</th><th>Quem</th><th><span class="sr">Correção</span></th></tr></thead><tbody>';
+ var o='<h4>Histórico</h4><div class="box"><table><thead><tr><th>Quando</th><th>Ação</th><th>Detalhe</th><th>Quem</th><th><span class="sr">Correção</span></th></tr></thead><tbody>';
  st.hist.forEach(function(h,i){o+='<tr><td class="num">'+h.quando+'</td><td><strong>'+h.tipo+'</strong></td><td>'+esc(h.desc)+'</td><td>'+h.quem+'</td><td>'+(h.undo?'<button class="btn" data-act="undo" data-i="'+i+'">Devolver ao saldo</button>':'')+'</td></tr>'});
  return o+'</tbody></table></div>';
 }
@@ -1228,7 +1133,7 @@ function vRepor(){
  var s=reporState(),r=s.r,need=s.v[2]-s.v[0];
  var o='<div class="drawer'+(lastDrawer?'':' enter')+'" role="dialog" aria-label="Repor estoque"><div class="sect"><h4 style="font-size:18px">Repor estoque</h4><button class="btn" data-act="close">Repor depois</button></div><p style="font-weight:600">'+(drawer.p?pname(drawer.p):'Estoque compartilhado')+'</p><p class="small muted" style="margin-bottom:16px">'+esc(r.nome)+'. Saldo da Central: <strong>'+r.central+'</strong></p><div id="r-meter">'+reporMeter()+'</div>';
  if(r.central<need)o+='<div class="msg warn">O saldo não chega ao alvo de '+s.v[2]+'. '+(r.central?'Reponha uma parte agora ou dê entrada em um novo lote.':'Dê entrada em um novo lote para repor.')+'</div>';
- return o+'<div style="margin-top:24px"><label class="l" for="r-qty">Quantidade</label><input class="field'+(s.over?' err':'')+'" id="r-qty" data-rq="1" inputmode="numeric" value="'+esc(s.q)+'" aria-describedby="h-rq"><p class="help" id="h-rq">Sugestão: o que falta para o alvo, até o limite do saldo.</p></div><div id="r-foot">'+reporFoot()+'</div></div>';
+ return o+'<div style="margin-top:24px"><label class="l" for="r-qty">Quantidade</label><input class="field'+(s.over?' err':'')+'" id="r-qty" data-rq="1" inputmode="numeric" value="'+esc(s.q)+'" aria-describedby="h-rq"><p class="help" id="h-rq">Sugestão: o que falta para o alvo.</p></div><div id="r-foot">'+reporFoot()+'</div></div>';
 }
 function vDialog(){
  if(!dialog)return '';
@@ -1237,9 +1142,11 @@ function vDialog(){
  else lines='<div class="line"><span>Compartilhado entre '+plural(dist.part.length,'programa','programas')+'</span><span class="num">'+t.r.pool+' → <strong>'+(t.r.pool+t.tot)+'</strong></span></div>';
  return '<div class="veil"><div class="receipt" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t"><div class="head"><h4 id="dlg-t" style="font-size:18px">Revisar distribuição</h4><p class="small muted" style="margin-bottom:8px">'+esc(t.r.nome)+'</p>'+lines+'</div><div class="tear"><p class="small" style="margin-bottom:12px">Saldo da Central: '+t.r.central+' → <strong>'+t.after+'</strong></p><div class="row"><button class="btn pri" data-act="confirm">Distribuir '+plural(t.tot,'código','códigos')+'</button><button class="btn" data-act="close">Voltar e ajustar</button></div></div></div></div>';
 }
+var whyOpen=false;
 function notes(){
  var n=NOTES[drawer?'repor':view];
- $('#notes').innerHTML='<section><h3>Dor que resolve</h3><p class="small">'+n.pain[0]+'</p><div class="row" style="margin-top:8px">'+n.pain[1].map(function(i){return '<span class="stamp sm" aria-label="Dor '+i+'">'+i+'</span>'}).join('')+'</div></section><section><h3>Por que assim</h3><ul>'+n.why.map(function(w){return '<li>'+w[0]+'<br>'+link(w[1])+'</li>'}).join('')+'</ul></section><section><h3>Requisitos do PRD</h3><ul>'+n.req.map(function(q){return '<li><button type="button" class="rid" data-req="'+q[0]+'" aria-label="Ver '+q[0]+' no PRD">'+q[0]+'</button> '+q[1]+'</li>'}).join('')+'</ul></section>'+(n.proto?'<section><h3>Sobre o protótipo</h3><p class="small">'+n.proto+'</p></section>':'')+'<section><p class="small muted">Em todas as telas, o acesso é por perfil: quem tem permissão entra sem pedir ativação (R8, dor 5).</p></section>';
+ $('#notes').innerHTML='<section><h3>Dor que resolve</h3><div class="row">'+n.pain[1].map(function(i){return '<span class="stamp sm" aria-hidden="true">'+i+'</span>'}).join('')+'</div><p class="small" style="margin-top:8px">'+n.pain[0]+'</p></section><section><h3>Requisitos no PRD</h3><div class="row">'+n.req.map(function(q){return '<button type="button" class="rid" data-req="'+q[0]+'" title="'+esc(q[1])+'" aria-label="Ver '+q[0]+' no PRD: '+esc(q[1])+'">'+q[0]+'</button>'}).join('')+'</div></section>'+(n.proto?'<section><h3>Sobre o protótipo</h3><p class="small">'+n.proto+'</p></section>':'')+'<details class="more"'+(whyOpen?' open':'')+'><summary>Por que a tela é assim</summary><ul>'+n.why.map(function(w){return '<li>'+w[0]+'<br>'+link(w[1])+'</li>'}).join('')+'</ul></details>';
+ $('#notes details').addEventListener('toggle',function(){whyOpen=this.open});
 }
 function overlay(){
  var focusId=document.activeElement&&document.activeElement.id;
@@ -1327,7 +1234,7 @@ function route(){
  var h=(location.hash||'').slice(1);if(TABS.indexOf(h)<0)h='prd';
  TABS.forEach(function(t){document.getElementById('v-'+t).classList.toggle('on',t===h)});
  all('.tabs a').forEach(function(a){if(a.getAttribute('href')==='#'+h){a.setAttribute('aria-current','page');var n=a.parentNode;n.scrollLeft=Math.max(0,a.offsetLeft-n.offsetLeft-24)}else a.removeAttribute('aria-current')});
- if(h==='hoje')count();if(h==='prd')draw();
+ if(h==='hoje')count();
 }
 var after=null;
 function show(tab,then){after=then||null;if(location.hash==='#'+tab){route();flush()}else location.hash=tab}
@@ -1336,11 +1243,12 @@ window.addEventListener('hashchange',function(){if(location.hash==='#conteudo')r
 $('.skip').addEventListener('click',function(e){e.preventDefault();$('#conteudo').focus()});
 /* ligação nos dois sentidos: requisito do PRD <-> tela do conceito */
 $('#v-prd').addEventListener('click',function(e){var a=e.target.closest('[data-see]');if(!a)return;e.preventDefault();var v=a.getAttribute('data-see');go(v);show('conceito',function(){$('#app').scrollIntoView({block:'start'})})});
+$('#v-porque').addEventListener('click',function(e){var a=e.target.closest('[data-ir]');if(!a)return;e.preventDefault();show('prd',function(){document.getElementById(a.getAttribute('data-ir')).scrollIntoView({block:'start'})})});
 $('#notes').addEventListener('click',function(e){var b=e.target.closest('[data-req]');if(!b)return;var id='req-'+b.getAttribute('data-req');show('prd',function(){var tr=document.getElementById(id);if(!tr)return;all('#v-prd tr.hit').forEach(function(x){x.classList.remove('hit')});tr.classList.add('hit');tr.setAttribute('tabindex','-1');tr.scrollIntoView({block:'center'});tr.focus({preventScroll:true})})});
 /* PRD */
 /* carimbos nas dores dos requisitos */
 [].forEach.call(document.querySelectorAll('td[data-p]'),function(td){
-  var t=td.textContent;td.innerHTML='<span class="pains">'+td.getAttribute('data-p').split(',').map(function(n){return '<span class="stamp sm" aria-label="Dor '+n+'">'+n+'</span>'}).join('')+'</span><span class="small">'+t+'</span>';
+  var t=td.textContent;td.innerHTML='<span class="pains">'+td.getAttribute('data-p').split(',').map(function(n){return '<span class="stamp sm" aria-label="Dor '+n+'">'+n+'</span>'}).join('')+'</span><span class="sr">'+t+'</span>';
 });
 [].forEach.call(document.querySelectorAll('.reqs table'),function(tb){
   var hs=[].map.call(tb.querySelectorAll('th'),function(h){return h.textContent});
@@ -1348,21 +1256,7 @@ $('#notes').addEventListener('click',function(e){var b=e.target.closest('[data-r
 });
 /* índice: dentro do artifact, âncoras rolam sem trocar a página */
 [].forEach.call(document.querySelectorAll('.index a'),function(a){a.addEventListener('click',function(e){var s=document.querySelector(a.getAttribute('href'));if(s){e.preventDefault();s.scrollIntoView({block:'start'})}})});
-/* escala: mesmo tamanho de célula nas três matrizes */
-var mob=null;
-function draw(){
-  var narrow=window.innerWidth<600;if(narrow===mob)return;mob=narrow;
-  var P=6,C=4.6,W=600,y=0,o='',fs=narrow?24:14,head=fs+12;
-  [[7,'70'],[20,'200'],[100,'1.000']].forEach(function(r){
-    o+='<text x="0" y="'+(y+fs)+'" font-size="'+fs+'" fill="#21344E"><tspan font-weight="700">'+r[1]+' cadastros</tspan><tspan fill="#5C7089"> com '+r[0]+' programas</tspan></text>';
-    y+=head;
-    var d='';for(var c=0;c<r[0];c++)for(var k=0;k<10;k++)d+='M'+(c*P)+' '+(y+k*P)+'h'+C+'v'+C+'h-'+C+'z';
-    o+='<path d="'+d+'" fill="#9B1C1C"/>';
-    y+=10*P+24;
-  });
-  document.getElementById('scale').innerHTML='<svg viewBox="0 0 '+W+' '+(y-24)+'" role="img" aria-label="Para 10 recompensas diferentes: 70 cadastros com 7 programas, 200 com 20 e 1.000 com 100">'+o+'</svg>';
-}
-window.addEventListener('resize',draw);draw();
+
 route();count();render();
 })();
 </script>
